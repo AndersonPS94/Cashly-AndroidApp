@@ -37,10 +37,14 @@ class CurrencyRepositoryImpl @Inject constructor(
         if (isExpired) {
             try {
                 val remoteRates = fetchFromNetwork(baseCurrency)
-                exchangeRateDao.clearExchangeRates()
-                exchangeRateDao.insertExchangeRates(remoteRates)
+                if (remoteRates.isNotEmpty()) {
+                    exchangeRateDao.clearExchangeRates()
+                    exchangeRateDao.insertExchangeRates(remoteRates)
+                }
             } catch (e: Exception) {
-                // Error handling
+                // Silently fail as we have cache, or we could emit an error state
+                // but usually for exchange rates, cache is fine.
+                e.printStackTrace()
             }
         }
 

@@ -1,6 +1,7 @@
 package com.andersonps.cashly.presentation.screens.add_transaction
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -68,8 +69,15 @@ fun AddTransactionScreen(
     val isDark = LocalIsDark.current
     val context = LocalContext.current
     val dateFormatter = remember { DateTimeFormatter.ofPattern("MMMM dd, yyyy", Locale.getDefault()) }
+    val snackbarHostState = remember { SnackbarHostState() }
 
     var showDatePicker by remember { mutableStateOf(false) }
+
+    LaunchedEffect(uiState.error) {
+        uiState.error?.let {
+            snackbarHostState.showSnackbar(it.asString(context))
+        }
+    }
 
     val filePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -93,21 +101,28 @@ fun AddTransactionScreen(
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
-                TextButton(onClick = {
-                    datePickerState.selectedDateMillis?.let {
-                        val date = LocalDateTime.ofInstant(Instant.ofEpochMilli(it), ZoneId.systemDefault())
-                        viewModel.onDateChange(date)
-                    }
-                    showDatePicker = false
-                }) {
-                    Text(stringResource(android.R.string.ok))
+                Button(
+                    onClick = {
+                        datePickerState.selectedDateMillis?.let {
+                            val date = LocalDateTime.ofInstant(Instant.ofEpochMilli(it), ZoneId.systemDefault())
+                            viewModel.onDateChange(date)
+                        }
+                        showDatePicker = false
+                    },
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text(stringResource(android.R.string.ok), fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) {
-                    Text(stringResource(android.R.string.cancel))
+                    Text(stringResource(android.R.string.cancel), fontWeight = FontWeight.Medium)
                 }
-            }
+            },
+            shape = RoundedCornerShape(24.dp),
+            colors = DatePickerDefaults.colors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+            )
         ) {
             DatePicker(state = datePickerState)
         }
@@ -120,6 +135,7 @@ fun AddTransactionScreen(
 
     Scaffold(
         containerColor = if (isDark) Color(0xFF121212) else Color(0xFFF8F9FA),
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             CenterAlignedTopAppBar(
                 title = { 
@@ -275,7 +291,7 @@ fun AddTransactionScreen(
                         Icon(Icons.Default.Refresh, contentDescription = null, tint = Color.Gray)
                         Spacer(modifier = Modifier.width(16.dp))
                         Text(
-                            text = "Recurring Transaction",
+                            text = stringResource(R.string.recurring_transaction),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.weight(1f)
@@ -292,15 +308,39 @@ fun AddTransactionScreen(
                     if (uiState.isRecurring) {
                         Spacer(modifier = Modifier.height(16.dp))
                         Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             RecurrenceInterval.entries.filter { it != RecurrenceInterval.NONE }.forEach { interval ->
+                                val label = when (interval) {
+                                    RecurrenceInterval.DAILY -> stringResource(R.string.daily)
+                                    RecurrenceInterval.WEEKLY -> stringResource(R.string.weekly)
+                                    RecurrenceInterval.MONTHLY -> stringResource(R.string.monthly)
+                                    RecurrenceInterval.YEARLY -> stringResource(R.string.yearly)
+                                    else -> ""
+                                }
                                 FilterChip(
                                     selected = uiState.recurrenceInterval == interval,
                                     onClick = { viewModel.onIntervalChange(interval) },
-                                    label = { Text(interval.name.lowercase().replaceFirstChar { it.uppercase() }) },
-                                    shape = CircleShape
+                                    label = { 
+                                        Text(
+                                            text = label,
+                                            maxLines = 1,
+                                            softWrap = false
+                                        ) 
+                                    },
+                                    shape = CircleShape,
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = if (isDark) Color(0xFF2ECC71).copy(alpha = 0.2f) else Color(0xFF1B5E20).copy(alpha = 0.1f),
+                                        selectedLabelColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20),
+                                        selectedLeadingIconColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)
+                                    ),
+                                    border = FilterChipDefaults.filterChipBorder(
+                                        enabled = true,
+                                        selected = uiState.recurrenceInterval == interval,
+                                        borderColor = Color.Gray.copy(alpha = 0.2f),
+                                        selectedBorderColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)
+                                    )
                                 )
                             }
                         }

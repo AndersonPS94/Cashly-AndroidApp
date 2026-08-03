@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -47,11 +48,19 @@ fun CategoriesScreen(
     viewModel: CategoriesViewModel = hiltViewModel()
 ) {
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
     val isDark = LocalIsDark.current
+    val snackbarHostState = remember { SnackbarHostState() }
     
     var categoryToEdit by remember { mutableStateOf<Category?>(null) }
     var showBudgetDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(uiState.error) {
+        uiState.error?.let {
+            snackbarHostState.showSnackbar(it.asString(context))
+        }
+    }
 
     if (showBudgetDialog && categoryToEdit != null) {
         BudgetEditDialog(
@@ -65,6 +74,7 @@ fun CategoriesScreen(
     }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             CenterAlignedTopAppBar(
                 title = { 

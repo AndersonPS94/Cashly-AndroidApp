@@ -11,6 +11,7 @@ import com.andersonps.cashly.domain.model.Transaction
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.domain.usecase.*
 import com.andersonps.cashly.presentation.util.ReminderWorker
+import com.andersonps.cashly.presentation.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.*
@@ -33,7 +34,8 @@ data class AddTransactionUiState(
     val isSaving: Boolean = false,
     val isSaved: Boolean = false,
     val amountError: Int? = null,
-    val titleError: Int? = null
+    val titleError: Int? = null,
+    val error: UiText? = null
 )
 
 @HiltViewModel
@@ -59,28 +61,32 @@ class AddTransactionViewModel @Inject constructor(
 
     private fun loadData() {
         viewModelScope.launch {
-            // Load categories first
-            getCategoriesUseCase().collect { categories ->
-                allCategories = categories
-                
-                // If editing, load transaction
-                if (transactionId != -1) {
-                    val transaction = getTransactionByIdUseCase(transactionId)
-                    transaction?.let { tx ->
-                        _uiState.update { it.copy(
-                            id = tx.id,
-                            title = tx.title,
-                            amount = tx.amount.toString(),
-                            note = tx.note ?: "",
-                            date = tx.date,
-                            type = tx.type,
-                            attachmentPath = tx.attachmentPath,
-                            isRecurring = tx.isRecurring,
-                            recurrenceInterval = tx.recurrenceInterval
-                        ) }
+            try {
+                // Load categories first
+                getCategoriesUseCase().collect { categories ->
+                    allCategories = categories
+                    
+                    // If editing, load transaction
+                    if (transactionId != -1) {
+                        val transaction = getTransactionByIdUseCase(transactionId)
+                        transaction?.let { tx ->
+                            _uiState.update { it.copy(
+                                id = tx.id,
+                                title = tx.title,
+                                amount = tx.amount.toString(),
+                                note = tx.note ?: "",
+                                date = tx.date,
+                                type = tx.type,
+                                attachmentPath = tx.attachmentPath,
+                                isRecurring = tx.isRecurring,
+                                recurrenceInterval = tx.recurrenceInterval
+                            ) }
+                        }
                     }
+                    updateFilteredCategories()
                 }
-                updateFilteredCategories()
+            } catch (e: Exception) {
+                _uiState.update { it.copy(error = UiText.StringResource(R.string.unknown_error)) }
             }
         }
     }
@@ -185,33 +191,37 @@ class AddTransactionViewModel @Inject constructor(
         val categoryId = state.selectedCategory?.id ?: 0
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isSaving = true) }
-            val transaction = Transaction(
-                id = state.id ?: 0,
-                title = state.title,
-                amount = amountValue!!,
-                date = state.date,
-                type = state.type,
-                categoryId = categoryId,
-                note = state.note,
-                attachmentPath = state.attachmentPath,
-                isRecurring = state.isRecurring,
-                recurrenceInterval = state.recurrenceInterval,
-                nextOccurrence = if (state.isRecurring) calculateNextOccurrence(state.date, state.recurrenceInterval) else null
-            )
-            
-            if (state.id == null) {
-                addTransactionUseCase(transaction)
-            } else {
-                updateTransactionUseCase(transaction)
-            }
+            try {
+                _uiState.update { it.copy(isSaving = true) }
+                val transaction = Transaction(
+                    id = state.id ?: 0,
+                    title = state.title,
+                    amount = amountValue!!,
+                    date = state.date,
+                    type = state.type,
+                    categoryId = categoryId,
+                    note = state.note,
+                    attachmentPath = state.attachmentPath,
+                    isRecurring = state.isRecurring,
+                    recurrenceInterval = state.recurrenceInterval,
+                    nextOccurrence = if (state.isRecurring) calculateNextOccurrence(state.date, state.recurrenceInterval) else null
+                )
+                
+                if (state.id == null) {
+                    addTransactionUseCase(transaction)
+                } else {
+                    updateTransactionUseCase(transaction)
+                }
 
-            // Ensure reminders are scheduled if enabled
-            if (isNotificationsEnabledUseCase().first()) {
-                ReminderWorker.scheduleAll(context)
-            }
+                // Ensure reminders are scheduled if enabled
+                if (isNotificationsEnabledUseCase().first()) {
+                    ReminderWorker.scheduleAll(context)
+                }
 
-            _uiState.update { it.copy(isSaving = false, isSaved = true) }
+                _uiState.update { it.copy(isSaving = false, isSaved = true) }
+            } catch (e: Exception) {
+                _uiState.update { it.copy(isSaving = false, error = UiText.StringResource(R.string.unknown_error)) }
+            }
         }
     }
 }

@@ -223,4 +223,11 @@
     <string name="nav_prev_month">Mês Anterior</string>
     <string name="nav_next_month">Próximo Mês</string>
     <string name="budget_placeholder">ex. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Transação Recorrente</string>
+    <string name="daily">Diário</string>
+    <string name="weekly">Semanal</string>
+    <string name="monthly">Mensal</string>
+    <string name="yearly">Anual</string>
 </resources>

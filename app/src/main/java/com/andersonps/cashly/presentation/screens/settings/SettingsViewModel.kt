@@ -7,12 +7,11 @@ import com.andersonps.cashly.domain.model.Currency
 import com.andersonps.cashly.domain.model.supportedCurrencies
 import com.andersonps.cashly.domain.usecase.*
 import com.andersonps.cashly.presentation.util.ReminderWorker
+import com.andersonps.cashly.presentation.util.UiText
+import com.andersonps.cashly.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -22,10 +21,10 @@ data class SettingsUiState(
     val isBiometricEnabled: Boolean = false,
     val isBalanceVisible: Boolean = true,
     val isNotificationsEnabled: Boolean = true,
-    val selectedLanguage: String = "en",
     val budgetThreshold: Float = 0.8f,
     val isSensitiveInfoMasked: Boolean = false,
-    val currencies: List<Currency> = supportedCurrencies
+    val currencies: List<Currency> = supportedCurrencies,
+    val error: UiText? = null
 )
 
 @HiltViewModel
@@ -40,8 +39,6 @@ class SettingsViewModel @Inject constructor(
     private val setBalanceVisibilityUseCase: SetBalanceVisibilityUseCase,
     private val isNotificationsEnabledUseCase: IsNotificationsEnabledUseCase,
     private val setNotificationsEnabledUseCase: SetNotificationsEnabledUseCase,
-    private val getLanguageUseCase: GetLanguageUseCase,
-    private val setLanguageUseCase: SetLanguageUseCase,
     private val getBudgetThresholdUseCase: GetBudgetThresholdUseCase,
     private val setBudgetThresholdUseCase: SetBudgetThresholdUseCase,
     private val isSensitiveInfoMaskedUseCase: IsSensitiveInfoMaskedUseCase,
@@ -62,11 +59,10 @@ class SettingsViewModel @Inject constructor(
         },
         combine(
             isNotificationsEnabledUseCase(),
-            getLanguageUseCase(),
             getBudgetThresholdUseCase(),
             isSensitiveInfoMaskedUseCase()
-        ) { notifications, language, threshold, masked ->
-            listOf(notifications, language, threshold, masked)
+        ) { notifications, threshold, masked ->
+            listOf(notifications, threshold, masked)
         }
     ) { firstList, secondList ->
         SettingsUiState(
@@ -75,16 +71,17 @@ class SettingsViewModel @Inject constructor(
             isBiometricEnabled = firstList[2] as Boolean,
             isBalanceVisible = firstList[3] as Boolean,
             isNotificationsEnabled = secondList[0] as Boolean,
-            selectedLanguage = secondList[1] as String,
-            budgetThreshold = secondList[2] as Float,
-            isSensitiveInfoMasked = secondList[3] as Boolean
+            budgetThreshold = secondList[1] as Float,
+            isSensitiveInfoMasked = secondList[2] as Boolean,
+            error = null
         )
-    }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = SettingsUiState()
-        )
+    }.catch {
+        emit(SettingsUiState(error = UiText.StringResource(R.string.unknown_error)))
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = SettingsUiState()
+    )
 
     fun onCurrencySelected(code: String) {
         viewModelScope.launch {
@@ -121,12 +118,6 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    fun onLanguageSelected(language: String) {
-        viewModelScope.launch {
-            setLanguageUseCase(language)
-        }
-    }
-
     fun onBudgetThresholdChanged(threshold: Float) {
         viewModelScope.launch {
             setBudgetThresholdUseCase(threshold)
@@ -141,11 +132,19 @@ class SettingsViewModel @Inject constructor(
 
     fun onClearAllData() {
         viewModelScope.launch {
-            clearAllDataUseCase()
+            try {
+                clearAllDataUseCase()
+            } catch (e: Exception) {
+                // We could add an error event here
+            }
         }
     }
 
     suspend fun exportData(): String {
-        return exportDataUseCase()
+        return try {
+            exportDataUseCase()
+        } catch (e: Exception) {
+            ""
+        }
     }
 }

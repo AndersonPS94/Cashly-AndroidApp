@@ -1,6 +1,7 @@
 package com.andersonps.cashly.presentation.components
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -13,10 +14,39 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.TransactionType
-import com.andersonps.cashly.presentation.theme.ExpenseRed
-import com.andersonps.cashly.presentation.theme.IncomeGreen
-import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
+import com.andersonps.cashly.presentation.theme.*
 import com.andersonps.cashly.presentation.util.CurrencyUtils
+
+@Composable
+fun CashlyAlertDialog(
+    onDismissRequest: () -> Unit,
+    confirmButton: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    dismissButton: @Composable (() -> Unit)? = null,
+    icon: @Composable (() -> Unit)? = null,
+    title: @Composable (() -> Unit)? = null,
+    text: @Composable (() -> Unit)? = null,
+    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(24.dp),
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    titleContentColor: Color = MaterialTheme.colorScheme.onSurface,
+    textContentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+) {
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        confirmButton = confirmButton,
+        modifier = modifier,
+        dismissButton = dismissButton,
+        icon = icon,
+        title = title,
+        text = text,
+        shape = shape,
+        containerColor = containerColor,
+        titleContentColor = titleContentColor,
+        textContentColor = textContentColor,
+        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = true)
+    )
+}
+
 
 @Composable
 fun AmountText(

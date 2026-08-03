@@ -30,8 +30,6 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.activity.result.contract.ActivityResultContracts
 import android.Manifest
 import android.os.Build
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.andersonps.cashly.presentation.util.NotificationHelper
@@ -81,13 +79,7 @@ class MainActivity : FragmentActivity() {
         setContent {
             val currencyCode by viewModel.currencyCode.collectAsState()
             val themeMode by viewModel.themeMode.collectAsState()
-            val language by viewModel.language.collectAsState()
             val isBiometricEnabled by viewModel.isBiometricEnabled.collectAsState()
-
-            LaunchedEffect(language) {
-                val appLocales = LocaleListCompat.forLanguageTags(language)
-                AppCompatDelegate.setApplicationLocales(appLocales)
-            }
             
             var isAuthenticated by remember { mutableStateOf(false) }
             val context = LocalContext.current

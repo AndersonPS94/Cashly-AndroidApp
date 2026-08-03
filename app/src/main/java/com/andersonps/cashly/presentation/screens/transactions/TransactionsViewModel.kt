@@ -8,7 +8,9 @@ import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.domain.usecase.DeleteTransactionUseCase
 import com.andersonps.cashly.domain.usecase.GetCategoriesUseCase
 import com.andersonps.cashly.domain.usecase.GetTransactionsUseCase
+import com.andersonps.cashly.presentation.util.UiText
 import com.andersonps.cashly.util.PdfGenerator
+import com.andersonps.cashly.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -31,7 +33,8 @@ data class TransactionsUiState(
     val selectedDay: Int? = null,
     val selectedCategoryId: Int? = null,
     val selectedType: TransactionType? = null,
-    val searchQuery: String = ""
+    val searchQuery: String = "",
+    val error: UiText? = null
 )
 
 data class FilterParams(
@@ -98,8 +101,11 @@ class TransactionsViewModel @Inject constructor(
             selectedDay = filters.day,
             selectedCategoryId = filters.categoryId,
             selectedType = filters.type,
-            searchQuery = filters.query
+            searchQuery = filters.query,
+            error = null
         )
+    }.catch {
+        emit(TransactionsUiState(error = UiText.StringResource(R.string.unknown_error)))
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -132,7 +138,11 @@ class TransactionsViewModel @Inject constructor(
 
     fun onDeleteTransaction(transaction: Transaction) {
         viewModelScope.launch {
-            deleteTransactionUseCase(transaction)
+            try {
+                deleteTransactionUseCase(transaction)
+            } catch (e: Exception) {
+                _events.emit(TransactionsEvent.ShowError(e.message ?: "Failed to delete transaction"))
+            }
         }
     }
 
@@ -142,18 +152,22 @@ class TransactionsViewModel @Inject constructor(
         val year = state.selectedYear ?: return
 
         viewModelScope.launch {
-            val pdfGenerator = PdfGenerator(context)
-            val file = pdfGenerator.generateMonthlyReport(
-                transactions = state.transactions,
-                categories = state.categories,
-                month = month,
-                year = year
-            )
+            try {
+                val pdfGenerator = PdfGenerator(context)
+                val file = pdfGenerator.generateMonthlyReport(
+                    transactions = state.transactions,
+                    categories = state.categories,
+                    month = month,
+                    year = year
+                )
 
-            if (file != null) {
-                _events.emit(TransactionsEvent.ShareReport(file))
-            } else {
-                _events.emit(TransactionsEvent.ShowError("Failed to generate report"))
+                if (file != null) {
+                    _events.emit(TransactionsEvent.ShareReport(file))
+                } else {
+                    _events.emit(TransactionsEvent.ShowError(context.getString(R.string.unknown_error)))
+                }
+            } catch (e: Exception) {
+                _events.emit(TransactionsEvent.ShowError(e.message ?: "Failed to generate report"))
             }
         }
     }

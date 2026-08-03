@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Currency
+import com.andersonps.cashly.presentation.components.CashlyAlertDialog
 import com.andersonps.cashly.presentation.util.CsvExporter
 import com.andersonps.cashly.presentation.util.hapticClickable
 import kotlinx.coroutines.launch
@@ -36,33 +37,57 @@ fun SettingsScreen(
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
+    val snackbarHostState = remember { SnackbarHostState() }
     var showClearDataDialog by remember { mutableStateOf(false) }
 
+    LaunchedEffect(uiState.error) {
+        uiState.error?.let {
+            snackbarHostState.showSnackbar(it.asString(context))
+        }
+    }
+
     if (showClearDataDialog) {
-        AlertDialog(
+        CashlyAlertDialog(
             onDismissRequest = { showClearDataDialog = false },
-            title = { Text(stringResource(R.string.settings_clear_data)) },
-            text = { Text(stringResource(R.string.settings_clear_data_warning)) },
+            title = {
+                Text(
+                    stringResource(R.string.settings_clear_data),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(
+                    stringResource(R.string.settings_clear_data_warning),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         viewModel.onClearAllData()
                         showClearDataDialog = false
                     },
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    ),
+                    shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text(stringResource(R.string.settings_confirm))
+                    Text(stringResource(R.string.settings_confirm), fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearDataDialog = false }) {
-                    Text(stringResource(R.string.settings_cancel))
+                    Text(stringResource(R.string.settings_cancel), fontWeight = FontWeight.Medium)
                 }
             }
         )
     }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(R.string.settings), fontWeight = FontWeight.Bold) },
@@ -208,28 +233,6 @@ fun SettingsScreen(
                 )
             }
 
-            // Language Section
-            item {
-                SettingsHeader(
-                    title = stringResource(R.string.settings_language),
-                    description = stringResource(R.string.settings_language_description)
-                )
-            }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LanguageOption(
-                        label = stringResource(R.string.settings_english),
-                        isSelected = uiState.selectedLanguage == "en",
-                        onClick = { viewModel.onLanguageSelected("en") }
-                    )
-                    LanguageOption(
-                        label = stringResource(R.string.settings_portuguese),
-                        isSelected = uiState.selectedLanguage == "pt",
-                        onClick = { viewModel.onLanguageSelected("pt") }
-                    )
-                }
-            }
-
             // Data Management
             item {
                 SettingsHeader(
@@ -364,35 +367,6 @@ fun ButtonOption(
                 fontWeight = FontWeight.Bold,
                 color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
             )
-        }
-    }
-}
-
-@Composable
-fun LanguageOption(
-    label: String,
-    isSelected: Boolean,
-    onClick: () -> Unit
-) {
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .hapticClickable(onClick = onClick),
-        color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
-        shape = RoundedCornerShape(16.dp)
-    ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(label, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            if (isSelected) {
-                Icon(
-                    Icons.Default.Check,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
-                )
-            }
         }
     }
 }

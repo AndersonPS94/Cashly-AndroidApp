@@ -6,19 +6,18 @@ import com.andersonps.cashly.domain.model.Category
 import com.andersonps.cashly.domain.usecase.AddCategoryUseCase
 import com.andersonps.cashly.domain.usecase.GetCategoriesUseCase
 import com.andersonps.cashly.domain.model.TransactionType
+import com.andersonps.cashly.presentation.util.UiText
+import com.andersonps.cashly.R
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 data class CategoriesUiState(
     val categories: List<Category> = emptyList(),
     val selectedType: TransactionType = TransactionType.EXPENSE,
-    val isLoading: Boolean = false
+    val isLoading: Boolean = false,
+    val error: UiText? = null
 )
 
 @HiltViewModel
@@ -36,14 +35,16 @@ class CategoriesViewModel @Inject constructor(
         CategoriesUiState(
             categories = categories.filter { it.type == type },
             selectedType = type,
-            isLoading = false
+            isLoading = false,
+            error = null
         )
-    }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = CategoriesUiState(isLoading = true)
-        )
+    }.catch {
+        emit(CategoriesUiState(error = UiText.StringResource(R.string.unknown_error)))
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = CategoriesUiState(isLoading = true)
+    )
 
     fun onTypeSelected(type: TransactionType) {
         _selectedType.value = type
@@ -51,21 +52,29 @@ class CategoriesViewModel @Inject constructor(
 
     fun addCategory(name: String, icon: String, color: Long, type: TransactionType, budget: Double? = null) {
         viewModelScope.launch {
-            addCategoryUseCase(
-                Category(
-                    name = name,
-                    icon = icon,
-                    color = color,
-                    type = type,
-                    monthlyBudget = budget
+            try {
+                addCategoryUseCase(
+                    Category(
+                        name = name,
+                        icon = icon,
+                        color = color,
+                        type = type,
+                        monthlyBudget = budget
+                    )
                 )
-            )
+            } catch (e: Exception) {
+                // Error handling
+            }
         }
     }
 
     fun updateBudget(category: Category, newBudget: Double?) {
         viewModelScope.launch {
-            addCategoryUseCase(category.copy(monthlyBudget = newBudget))
+            try {
+                addCategoryUseCase(category.copy(monthlyBudget = newBudget))
+            } catch (e: Exception) {
+                // Error handling
+            }
         }
     }
 }
