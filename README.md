@@ -102,6 +102,95 @@ git clone https://github.com/AndersonPS94/Cashly-AndroidApp.git
 
 ---
 
+---
+
+## 🔒 Privacy Policy / Política de Privacidade
+
+### 🇺🇸 English
+
+Your privacy is a priority for **Cashly**.
+
+#### Data Collection
+Cashly **does not collect, transmit, or store any personal or financial information on external servers**.
+
+All information entered into the application, including:
+
+- Transactions
+- Categories
+- Budgets
+- Financial goals
+- Preferences
+- Settings
+
+is stored **locally on your device** using Android's secure storage mechanisms (Room Database and DataStore).
+
+#### Internet Connection
+The application **does not require an internet connection** to manage your financial data.
+
+If future versions introduce optional online services (such as cloud backup or synchronization), they will require your explicit consent.
+
+#### Data Sharing
+Cashly:
+
+- ❌ Does not sell your data.
+- ❌ Does not share your data with third parties.
+- ❌ Does not upload your financial information to external servers.
+
+#### Security
+Your data remains under your control on your device.
+
+When biometric authentication is enabled, Android's native **BiometricPrompt** API is used to protect access to the application.
+
+#### Contact
+If you have any questions regarding privacy, please open an Issue on this repository.
+
+---
+
+### 🇧🇷 Português
+
+A sua privacidade é uma prioridade para o **Cashly**.
+
+#### Coleta de Dados
+
+O Cashly **não coleta, transmite ou armazena informações pessoais ou financeiras em servidores externos**.
+
+Todas as informações inseridas no aplicativo, incluindo:
+
+- Transações
+- Categorias
+- Orçamentos
+- Metas financeiras
+- Preferências
+- Configurações
+
+são armazenadas **exclusivamente no próprio dispositivo do usuário**, utilizando os mecanismos seguros de armazenamento do Android (Room Database e DataStore).
+
+#### Conexão com a Internet
+
+O aplicativo **não depende de conexão com a internet** para gerenciar seus dados financeiros.
+
+Caso versões futuras ofereçam recursos opcionais de sincronização ou backup em nuvem, esses recursos serão totalmente opcionais e dependerão do consentimento explícito do usuário.
+
+#### Compartilhamento de Dados
+
+O Cashly:
+
+- ❌ Não vende informações dos usuários.
+- ❌ Não compartilha dados com terceiros.
+- ❌ Não envia informações financeiras para servidores externos.
+
+#### Segurança
+
+Todos os dados permanecem sob o controle do usuário em seu próprio dispositivo.
+
+Quando a autenticação biométrica está habilitada, o aplicativo utiliza a API nativa **Android BiometricPrompt** para proteger o acesso às informações.
+
+#### Contato
+
+Em caso de dúvidas sobre esta Política de Privacidade, abra uma **Issue** neste repositório do GitHub.
+
+---
+
 ## 📄 License / Licença
 Distributed under the MIT License. See `LICENSE` for more information.
 
