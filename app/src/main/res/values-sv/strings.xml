@@ -84,4 +84,66 @@
     <string name="amount">Belopp</string>
     <string name="save">Spara</string>
     <string name="cancel">Avbryt</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">MÅNATLIGA BUDGETAR</string>
+    <string name="spending_by_category">SPENDERANDE PER KATEGORI</string>
+    <string name="financial_evolution">FINANSIELL UTVECKLING</string>
+    <string name="general_category">Allmänt</string>
+    <string name="unknown_error">Okänt fel</string>
+    <string name="settings_security">Säkerhet</string>
+    <string name="settings_security_desc">Skydda dina data med biometri.</string>
+    <string name="lock_with_biometrics">Lås med biometri</string>
+    <string name="export_subject">Cashly Finansiell Dataexport</string>
+    <string name="export_data_chooser">Exportera data</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Dagliga påminnelser</string>
+    <string name="notification_channel_desc">Dagliga finansiella påminnelser och uppdateringar.</string>
+
+    <string name="notification_morning_title">Morgonuppdatering</string>
+    <string name="notification_morning_body">Kolla din ekonomi för dagen!</string>
+
+    <string name="notification_afternoon_title">Eftermiddagsuppdatering</string>
+    <string name="notification_afternoon_body">Hur går det med din budget?</string>
+
+    <string name="notification_evening_title">Kvällsuppdatering</string>
+    <string name="notification_evening_body">Glöm inte att logga dina sista transaktioner!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Generera rapport</string>
+    <string name="monthly_report_title">Månadsrapport: %1$s %2$d</string>
+    <string name="powered_by">DRIVS AV</string>
+    <string name="report_generated_successfully">Rapporten har genererats!</string>
+    <string name="total_income">Total inkomst</string>
+    <string name="total_expenses">Totala utgifter</string>
+    <string name="net_balance">Nettobalans</string>
+
+    <string name="pdf_confidential">KONFIDENTIELLT DOKUMENT</string>
+    <string name="pdf_executive_summary">SAMMANFATTNING</string>
+    <string name="pdf_expense_distribution">UTGIFTSFÖRDELNING</string>
+    <string name="pdf_total_outflow">TOTALT UTFLÖDE</string>
+    <string name="pdf_others">Övrigt</string>
+    <string name="pdf_category_allocation">KATEGORIALOKERING</string>
+    <string name="pdf_top_expenses">PERIODENS STÖRSTA UTGIFTER</string>
+    <string name="pdf_date">DATUM</string>
+    <string name="pdf_description">TRANSAKTIONSBESKRIVNING</string>
+    <string name="pdf_category">KATEGORI</string>
+    <string name="pdf_net_value">NETTOVÄRDE</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Cashly Säkerhet</string>
+    <string name="biometric_subtitle">Vänligen autentisera för att öppna appen</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Föregående månad</string>
+    <string name="nav_next_month">Nästa månad</string>
+    <string name="budget_placeholder">t.ex. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Återkommande transaktion</string>
+    <string name="daily">Dagligen</string>
+    <string name="weekly">Veckovis</string>
+    <string name="monthly">Månadsvis</string>
+    <string name="yearly">Årligen</string>
 </resources>

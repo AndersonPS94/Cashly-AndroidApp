@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Cashly</string>
+
+    <!-- Dashboard -->
     <string name="settings">Настройки</string>
     <string name="add">Добави</string>
     <string name="recent_transactions">Последни транзакции</string>
@@ -7,18 +9,28 @@
     <string name="no_transactions_yet">Все още няма транзакции</string>
     <string name="error">Грешка</string>
     <string name="nothing_here_yet">Все още няма нищо тук</string>
+
+    <!-- Navigation -->
     <string name="nav_dashboard">Начало</string>
     <string name="nav_transactions">Активност</string>
     <string name="nav_categories">Категории</string>
     <string name="nav_settings">Настройки</string>
+    <string name="back">Назад</string>
+    <string name="show_balance_desc">Покажи баланса</string>
+    <string name="hide_balance_desc">Скрий баланса</string>
+
     <string name="splash">Splash</string>
     <string name="welcome">Добре дошли</string>
     <string name="add_transaction">Добави транзакция</string>
     <string name="add_category">Добави категория</string>
+
+    <!-- Balance Card -->
     <string name="total_balance">ОБЩ БАЛАНС</string>
     <string name="income">Приходи</string>
     <string name="expenses">Разходи</string>
     <string name="delete">Изтрий</string>
+
+    <!-- Settings Screen -->
     <string name="preferred_currency">Предпочитана валута</string>
     <string name="currency_description">Изберете валутата за всички ваши транзакции и обменни курсове.</string>
     <string name="app_theme">Тема на приложението</string>
@@ -26,10 +38,65 @@
     <string name="system_default">По подразбиране</string>
     <string name="light_mode">Светъл режим</string>
     <string name="dark_mode">Тъмен режим</string>
-    <string name="back">Назад</string>
+    <string name="settings_back">Назад</string>
+
+    <!-- New Settings -->
+    <string name="settings_display">Дисплей</string>
+    <string name="settings_display_description">Персонализирайте изгледа на вашето табло.</string>
+    <string name="settings_show_balance">Покажи общия баланс</string>
+    <string name="settings_show_balance_desc">Превключете видимостта на вашия общ баланс на таблото.</string>
+    <string name="settings_mask_sensitive_info">Маскиране на чувствителна информация</string>
+    <string name="settings_mask_sensitive_info_desc">Скриване на стойности при заснемане на екран или мултитаскинг.</string>
+
+    <string name="settings_notifications">Известия</string>
+    <string name="settings_notifications_description">Бъдете в течение с вашата финансова активност.</string>
+    <string name="settings_enable_notifications">Активиране на известията</string>
+
+    <string name="settings_budgeting">Бюджетиране</string>
+    <string name="settings_budgeting_description">Задайте правила за бюджетите на вашите категории.</string>
+    <string name="budget_threshold">Праг за известяване</string>
+    <string name="settings_budget_threshold_desc">Известявай ме, когато достигна %1$d%% от бюджета на категория.</string>
+
+    <string name="settings_language">Език</string>
+    <string name="settings_language_description">Изберете предпочитания от вас език за приложението.</string>
+    <string name="settings_english">Английски</string>
+    <string name="settings_portuguese">Португалски</string>
+
+    <string name="settings_data_management">Управление на данни</string>
+    <string name="settings_data_management_description">Управлявайте съхранените си данни и експорти.</string>
+    <string name="settings_export_data">Експортиране на данни (CSV)</string>
+    <string name="settings_clear_data">Изчисти всички данни</string>
+    <string name="settings_clear_data_warning">Сигурни ли сте? Това ще изтрие всички транзакции и категории. Това действие не може да бъде отменено.</string>
+    <string name="settings_confirm">Потвърди</string>
+    <string name="settings_cancel">Откажи</string>
+
+    <string name="settings_about">Относно</string>
+    <string name="settings_version">Версия</string>
+    <string name="settings_developer">Разработено от Anderson P.S.</string>
+    <string name="settings_privacy_policy">Политика за поверителност</string>
+    <string name="settings_terms_of_service">Условия за ползване</string>
+
+    <!-- Categories Screen -->
     <string name="financial_structure">ФИНАНСОВА СТРУКТУРА</string>
     <string name="organize_flows">Организирайте потоците си с точност.</string>
     <string name="no_categories_yet_desc">Все още няма категории. Създайте първата си!</string>
+
+    <!-- Categories -->
+    <string name="category_food">Храна</string>
+    <string name="category_transport">Транспорт</string>
+    <string name="category_shopping">Пазаруване</string>
+    <string name="category_rent">Наем</string>
+    <string name="category_salary">Заплата</string>
+    <string name="category_freelance">Фрийланс</string>
+    <string name="category_investments">Инвестиции</string>
+    <string name="category_gifts">Подаръци</string>
+    <string name="category_bonus">Бонус</string>
+    <string name="category_refund">Възстановяване</string>
+    <string name="category_health">Здраве</string>
+    <string name="category_education">Образование</string>
+    <string name="category_leisure">Свободно време</string>
+
+    <!-- Category Subtitles -->
     <string name="subtitle_food">Ресторанти, барове, хранителни стоки</string>
     <string name="subtitle_transport">Гориво, такси, обществен транспорт</string>
     <string name="subtitle_shopping">Дрехи, електроника, хобита</string>
@@ -41,6 +108,8 @@
     <string name="subtitle_bonus">Бонус в края на годината, резултати, стимули</string>
     <string name="subtitle_refund">Данъци, връщане на покупки, възстановявания</string>
     <string name="subtitle_generic">Управлявайте вашия %1$s поток</string>
+
+    <!-- Add Transaction Screen -->
     <string name="amount_label">СУМА</string>
     <string name="category_label">КАТЕГОРИЯ</string>
     <string name="title_label">ЗАГЛАВИЕ</string>
@@ -48,11 +117,19 @@
     <string name="date_label">ДАТА</string>
     <string name="note_label">НЕЗАДЪЛЖИТЕЛНА БЕЛЕЖКА</string>
     <string name="note_placeholder">Добавете допълнителни подробности...</string>
+    <string name="attachment_label">ПРИКАЧЕН ФАЙЛ (СМЕТКА/БЕЛЕЖКА)</string>
+    <string name="add_attachment">Добави прикачен файл</string>
+    <string name="remove_attachment">Премахни прикачен файл</string>
+    <string name="attachment_added">Прикачен файл е добавен: %1$s</string>
     <string name="sync_active">Автоматичната синхронизация на бюджета е активна</string>
     <string name="save_transaction">Запази транзакция</string>
+
+    <!-- Errors -->
     <string name="error_amount_required">Сумата е задължителна</string>
     <string name="error_invalid_amount">Невалидна сума</string>
     <string name="error_title_required">Заглавието е задължително</string>
+
+    <!-- Transactions Screen -->
     <string name="search_placeholder">Търсене на транзакции...</string>
     <string name="no_transactions_found">Не са намерени транзакции.</string>
     <string name="filters_title">Филтри</string>
@@ -66,22 +143,92 @@
     <string name="today">ДНЕС</string>
     <string name="yesterday">ВЧЕРА</string>
     <string name="filter_icon_desc">Филтър</string>
+
+    <!-- Onboarding Screen -->
     <string name="welcome_title">Добре дошли в Cashly!</string>
     <string name="personalize_title">Персонализирайте вашето преживяване</string>
     <string name="choose_currency_desc">Първо изберете предпочитаната си валута.</string>
     <string name="choose_theme_desc">Сега изберете предпочитаната си тема.</string>
     <string name="continue_btn">Продължи</string>
     <string name="get_started_btn">Започни</string>
+
+    <!-- Add Category Screen -->
     <string name="new_category_title">Нова категория</string>
     <string name="create_category_btn">Създай категория</string>
     <string name="tap_to_change_icon">Докосни за промяна на иконата</string>
     <string name="category_name_label">Име на категорията</string>
     <string name="category_name_placeholder">напр. Месечен наем</string>
+    <string name="monthly_budget_label">Месечен бюджет (по избор)</string>
     <string name="brand_color_label">Цвят на марката</string>
+
+    <!-- Splash Screen -->
     <string name="secure_finance">СИГУРНИ ФИНАНСИ</string>
     <string name="loading">Зареждане...</string>
+
     <string name="edit_budget_title">Редактиране на бюджет: %1$s</string>
     <string name="amount">Сума</string>
     <string name="save">Запазване</string>
     <string name="cancel">Отказ</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">МЕСЕЧНИ БЮДЖЕТИ</string>
+    <string name="spending_by_category">РАЗХОДИ ПО КАТЕГОРИИ</string>
+    <string name="financial_evolution">ФИНАНСОВА ЕВОЛЮЦИЯ</string>
+    <string name="general_category">Общи</string>
+    <string name="unknown_error">Неизвестна грешка</string>
+    <string name="settings_security">Сигурност</string>
+    <string name="settings_security_desc">Защитете данните си с биометрия.</string>
+    <string name="lock_with_biometrics">Заключване с биометрия</string>
+    <string name="export_subject">Експорт на финансови данни от Cashly</string>
+    <string name="export_data_chooser">Експортиране на данни</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Ежедневни напомняния</string>
+    <string name="notification_channel_desc">Ежедневни финансови напомняния и актуализации.</string>
+
+    <string name="notification_morning_title">Сутрешна актуализация</string>
+    <string name="notification_morning_body">Проверете финансите си за деня!</string>
+
+    <string name="notification_afternoon_title">Следобедна актуализация</string>
+    <string name="notification_afternoon_body">Как върви бюджетът ви?</string>
+
+    <string name="notification_evening_title">Вечерна актуализация</string>
+    <string name="notification_evening_body">Не забравяйте да запишете последните си транзакции!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Генериране на отчет</string>
+    <string name="monthly_report_title">Месечен отчет: %1$s %2$d</string>
+    <string name="powered_by">ПРЕДОСТАВЕНО ОТ</string>
+    <string name="report_generated_successfully">Отчетът е генериран успешно!</string>
+    <string name="total_income">Общи приходи</string>
+    <string name="total_expenses">Общи разходи</string>
+    <string name="net_balance">Нетно салдо</string>
+
+    <string name="pdf_confidential">КОНФИДЕНЦИАЛЕН ДОКУМЕНТ</string>
+    <string name="pdf_executive_summary">РЕЗЮМЕ</string>
+    <string name="pdf_expense_distribution">РАЗПРЕДЕЛЕНИЕ НА РАЗХОДИТЕ</string>
+    <string name="pdf_total_outflow">ОБЩ ИЗХОДЯЩ ПОТОК</string>
+    <string name="pdf_others">Други</string>
+    <string name="pdf_category_allocation">РАЗПРЕДЕЛЕНИЕ ПО КАТЕГОРИИ</string>
+    <string name="pdf_top_expenses">НАЙ-ГОЛЕМИ РАЗХОДИ ЗА ПЕРИОДА</string>
+    <string name="pdf_date">ДАТА</string>
+    <string name="pdf_description">ОПИСАНИЕ НА ТРАНЗАКЦИЯТА</string>
+    <string name="pdf_category">КАТЕГОРИЯ</string>
+    <string name="pdf_net_value">НЕТНА СТОЙНОСТ</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Сигурност на Cashly</string>
+    <string name="biometric_subtitle">Моля, удостоверете се, за да отворите приложението</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Предходен месец</string>
+    <string name="nav_next_month">Следващ месец</string>
+    <string name="budget_placeholder">напр. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Повтаряща се транзакция</string>
+    <string name="daily">Ежедневно</string>
+    <string name="weekly">Ежеседмично</string>
+    <string name="monthly">Месечно</string>
+    <string name="yearly">Ежегодно</string>
 </resources>

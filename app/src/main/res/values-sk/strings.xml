@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Cashly</string>
+
+    <!-- Dashboard -->
     <string name="settings">Nastavenia</string>
     <string name="add">Pridať</string>
     <string name="recent_transactions">Nedávne transakcie</string>
@@ -7,18 +9,28 @@
     <string name="no_transactions_yet">Zatiaľ žiadne transakcie</string>
     <string name="error">Chyba</string>
     <string name="nothing_here_yet">Zatiaľ tu nič nie je</string>
+
+    <!-- Navigation -->
     <string name="nav_dashboard">Domov</string>
     <string name="nav_transactions">Aktivita</string>
     <string name="nav_categories">Kategórie</string>
     <string name="nav_settings">Nastavenia</string>
+    <string name="back">Späť</string>
+    <string name="show_balance_desc">Zobraziť zostatok</string>
+    <string name="hide_balance_desc">Skryť zostatok</string>
+
     <string name="splash">Splash</string>
     <string name="welcome">Vitajte</string>
     <string name="add_transaction">Pridať transakciu</string>
     <string name="add_category">Pridať kategóriu</string>
+
+    <!-- Balance Card -->
     <string name="total_balance">CELKOVÝ ZOSTATOK</string>
     <string name="income">Príjmy</string>
     <string name="expenses">Výdavky</string>
     <string name="delete">Vymazať</string>
+
+    <!-- Settings Screen -->
     <string name="preferred_currency">Preferovaná mena</string>
     <string name="currency_description">Vyberte menu pre všetky svoje transakcie a výmenné kurzy.</string>
     <string name="app_theme">Téma aplikácie</string>
@@ -26,10 +38,65 @@
     <string name="system_default">Predvolené systémom</string>
     <string name="light_mode">Svetlý režim</string>
     <string name="dark_mode">Tmavý režim</string>
-    <string name="back">Späť</string>
+    <string name="settings_back">Späť</string>
+
+    <!-- New Settings -->
+    <string name="settings_display">Displej</string>
+    <string name="settings_display_description">Prispôsobte si vzhľad svojho panela.</string>
+    <string name="settings_show_balance">Zobraziť celkový zostatok</string>
+    <string name="settings_show_balance_desc">Prepnúť viditeľnosť celkového zostatku na paneli.</string>
+    <string name="settings_mask_sensitive_info">Maskovať citlivé informácie</string>
+    <string name="settings_mask_sensitive_info_desc">Skryť hodnoty pri snímaní obrazovky alebo multitaskingu.</string>
+
+    <string name="settings_notifications">Oznámenia</string>
+    <string name="settings_notifications_description">Sledujte svoje finančné aktivity.</string>
+    <string name="settings_enable_notifications">Povoliť oznámenia</string>
+
+    <string name="settings_budgeting">Rozpočtovanie</string>
+    <string name="settings_budgeting_description">Nastavte pravidlá pre rozpočty vašich kategórií.</string>
+    <string name="budget_threshold">Prah upozornenia</string>
+    <string name="settings_budget_threshold_desc">Upozorni ma, keď dosiahnem %1$d%% rozpočtu kategórie.</string>
+
+    <string name="settings_language">Jazyk</string>
+    <string name="settings_language_description">Vyberte preferovaný jazyk pre aplikáciu.</string>
+    <string name="settings_english">Angličtina</string>
+    <string name="settings_portuguese">Portugalčina</string>
+
+    <string name="settings_data_management">Správa dát</string>
+    <string name="settings_data_management_description">Spravujte svoje uložené dáta a exporty.</string>
+    <string name="settings_export_data">Exportovať dáta (CSV)</string>
+    <string name="settings_clear_data">Vymazať všetky dáta</string>
+    <string name="settings_clear_data_warning">Ste si istý? Týmto vymažete všetky transakcie a kategórie. Túto akciu nie je možné vrátiť späť.</string>
+    <string name="settings_confirm">Potvrdiť</string>
+    <string name="settings_cancel">Zrušiť</string>
+
+    <string name="settings_about">O aplikácii</string>
+    <string name="settings_version">Verzia</string>
+    <string name="settings_developer">Vyvinul Anderson P.S.</string>
+    <string name="settings_privacy_policy">Zásady ochrany osobných údajov</string>
+    <string name="settings_terms_of_service">Podmienky služby</string>
+
+    <!-- Categories Screen -->
     <string name="financial_structure">FINANČNÁ ŠTRUKTÚRA</string>
     <string name="organize_flows">Precízne organizujte svoje toky.</string>
     <string name="no_categories_yet_desc">Zatiaľ žiadne kategórie. Vytvorte svoju prvú!</string>
+
+    <!-- Categories -->
+    <string name="category_food">Jedlo</string>
+    <string name="category_transport">Doprava</string>
+    <string name="category_shopping">Nakupovanie</string>
+    <string name="category_rent">Nájomné</string>
+    <string name="category_salary">Plat</string>
+    <string name="category_freelance">Freelance</string>
+    <string name="category_investments">Investície</string>
+    <string name="category_gifts">Darčeky</string>
+    <string name="category_bonus">Bonus</string>
+    <string name="category_refund">Vrátenie peňazí</string>
+    <string name="category_health">Zdravie</string>
+    <string name="category_education">Vzdelávanie</string>
+    <string name="category_leisure">Voľný čas</string>
+
+    <!-- Category Subtitles -->
     <string name="subtitle_food">Reštaurácie, bary, potraviny</string>
     <string name="subtitle_transport">Palivo, taxi, verejná doprava</string>
     <string name="subtitle_shopping">Oblečenie, elektronika, hobby</string>
@@ -41,6 +108,8 @@
     <string name="subtitle_bonus">Ročný bonus, výkon, stimuly</string>
     <string name="subtitle_refund">Dane, vrátenie nákupov, náhrady</string>
     <string name="subtitle_generic">Spravujte svoj tok %1$s</string>
+
+    <!-- Add Transaction Screen -->
     <string name="amount_label">SUMA</string>
     <string name="category_label">KATEGÓRIA</string>
     <string name="title_label">NÁZOV</string>
@@ -48,11 +117,19 @@
     <string name="date_label">DÁTUM</string>
     <string name="note_label">VOLITEĽNÁ POZNÁMKA</string>
     <string name="note_placeholder">Pridať ďalšie podrobnosti...</string>
+    <string name="attachment_label">PRÍLOHA (ÚČTENKA/BLOK)</string>
+    <string name="add_attachment">Pridať prílohu</string>
+    <string name="remove_attachment">Odstrániť prílohu</string>
+    <string name="attachment_added">Príloha pridaná: %1$s</string>
     <string name="sync_active">Automatická synchronizácia rozpočtu aktívna</string>
     <string name="save_transaction">Uložiť transakciu</string>
+
+    <!-- Errors -->
     <string name="error_amount_required">Suma je povinná</string>
     <string name="error_invalid_amount">Neplatná suma</string>
     <string name="error_title_required">Názov je povinný</string>
+
+    <!-- Transactions Screen -->
     <string name="search_placeholder">Hľadať transakcie...</string>
     <string name="no_transactions_found">Nenašli sa žiadne transakcie.</string>
     <string name="filters_title">Filtre</string>
@@ -66,22 +143,92 @@
     <string name="today">DNES</string>
     <string name="yesterday">VČERA</string>
     <string name="filter_icon_desc">Filter</string>
+
+    <!-- Onboarding Screen -->
     <string name="welcome_title">Vitajte v Cashly!</string>
     <string name="personalize_title">Personalizujte svoj zážitok</string>
     <string name="choose_currency_desc">Najprv si vyberte preferovanú menu.</string>
     <string name="choose_theme_desc">Teraz si vyberte preferovanú tému.</string>
     <string name="continue_btn">Pokračovať</string>
     <string name="get_started_btn">Začať</string>
+
+    <!-- Add Category Screen -->
     <string name="new_category_title">Nová kategória</string>
     <string name="create_category_btn">Vytvoriť kategóriu</string>
     <string name="tap_to_change_icon">Klepnutím zmeňte ikonu</string>
     <string name="category_name_label">Názov kategórie</string>
     <string name="category_name_placeholder">napr. Mesačné nájomné</string>
+    <string name="monthly_budget_label">Mesačný rozpočet (voliteľné)</string>
     <string name="brand_color_label">Farba značky</string>
+
+    <!-- Splash Screen -->
     <string name="secure_finance">ZABEZPEČENÉ FINANCIE</string>
     <string name="loading">Načítava sa...</string>
+
     <string name="edit_budget_title">Upraviť rozpočet: %1$s</string>
     <string name="amount">Suma</string>
     <string name="save">Uložiť</string>
     <string name="cancel">Zrušiť</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">MESAČNÉ ROZPOČTY</string>
+    <string name="spending_by_category">VÝDAVKY PODĽA KATEGÓRIÍ</string>
+    <string name="financial_evolution">FINANČNÝ VÝVOJ</string>
+    <string name="general_category">Všeobecné</string>
+    <string name="unknown_error">Neznáma chyba</string>
+    <string name="settings_security">Zabezpečenie</string>
+    <string name="settings_security_desc">Chráňte svoje dáta pomocou biometrie.</string>
+    <string name="lock_with_biometrics">Uzamknúť biometriou</string>
+    <string name="export_subject">Export finančných dát Cashly</string>
+    <string name="export_data_chooser">Exportovať dáta</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Denné pripomienky</string>
+    <string name="notification_channel_desc">Denné finančné pripomienky a aktualizácie.</string>
+
+    <string name="notification_morning_title">Ranná aktualizácia</string>
+    <string name="notification_morning_body">Skontrolujte svoje financie na dnešný deň!</string>
+
+    <string name="notification_afternoon_title">Popoludňajšia aktualizácia</string>
+    <string name="notification_afternoon_body">Ako sa vyvíja váš rozpočet?</string>
+
+    <string name="notification_evening_title">Večerná aktualizácia</string>
+    <string name="notification_evening_body">Nezabudnite si zapísať svoje posledné transakcie!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Generovať prehľad</string>
+    <string name="monthly_report_title">Mesačný prehľad: %1$s %2$d</string>
+    <string name="powered_by">POHÁŇANÉ</string>
+    <string name="report_generated_successfully">Prehľad bol úspešne vygenerovaný!</string>
+    <string name="total_income">Celkový príjem</string>
+    <string name="total_expenses">Celkové výdavky</string>
+    <string name="net_balance">Čistý zostatok</string>
+
+    <string name="pdf_confidential">DÔVERNÝ DOKUMENT</string>
+    <string name="pdf_executive_summary">ZHRNUTIE</string>
+    <string name="pdf_expense_distribution">DISTRIBÚCIA VÝDAVKOV</string>
+    <string name="pdf_total_outflow">CELKOVÝ ODLIV</string>
+    <string name="pdf_others">Ostatné</string>
+    <string name="pdf_category_allocation">ALOKÁCIA KATEGÓRIÍ</string>
+    <string name="pdf_top_expenses">NAJVÄČŠIE VÝDAVKY OBDOBIA</string>
+    <string name="pdf_date">DÁTUM</string>
+    <string name="pdf_description">POPIS TRANSAKCIE</string>
+    <string name="pdf_category">KATEGÓRIA</string>
+    <string name="pdf_net_value">ČISTÁ HODNOTA</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Zabezpečenie Cashly</string>
+    <string name="biometric_subtitle">Pre otvorenie aplikácie sa prosím autentizujte</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Predchádzajúci mesiac</string>
+    <string name="nav_next_month">Nasledujúci mesiac</string>
+    <string name="budget_placeholder">napr. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Opakujúca sa transakcia</string>
+    <string name="daily">Denne</string>
+    <string name="weekly">Týždenne</string>
+    <string name="monthly">Mesačne</string>
+    <string name="yearly">Ročne</string>
 </resources>

@@ -84,4 +84,66 @@
     <string name="amount">Сума</string>
     <string name="save">Зберегти</string>
     <string name="cancel">Скасувати</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">МІСЯЧНІ БЮДЖЕТИ</string>
+    <string name="spending_by_category">ВИТРАТИ ЗА КАТЕГОРІЯМИ</string>
+    <string name="financial_evolution">ФІНАНСОВА ЕВОЛЮЦІЯ</string>
+    <string name="general_category">Загальна</string>
+    <string name="unknown_error">Невідома помилка</string>
+    <string name="settings_security">Безпека</string>
+    <string name="settings_security_desc">Захистіть свої дані за допомогою біометрії.</string>
+    <string name="lock_with_biometrics">Блокування біометрією</string>
+    <string name="export_subject">Експорт фінансових даних Cashly</string>
+    <string name="export_data_chooser">Експорт даних</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Щоденні нагадування</string>
+    <string name="notification_channel_desc">Щоденні фінансові нагадування та оновлення.</string>
+
+    <string name="notification_morning_title">Ранкове оновлення</string>
+    <string name="notification_morning_body">Перевірте свої фінанси на сьогодні!</string>
+
+    <string name="notification_afternoon_title">Денне оновлення</string>
+    <string name="notification_afternoon_body">Як справи з вашим бюджетом?</string>
+
+    <string name="notification_evening_title">Вечірнє оновлення</string>
+    <string name="notification_evening_body">Не забудьте записати свої останні транзакції!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Сформувати звіт</string>
+    <string name="monthly_report_title">Місячний звіт: %1$s %2$d</string>
+    <string name="powered_by">ЗА ПІДТРИМКИ</string>
+    <string name="report_generated_successfully">Звіт успішно сформовано!</string>
+    <string name="total_income">Загальний дохід</string>
+    <string name="total_expenses">Загальні витрати</string>
+    <string name="net_balance">Чистий баланс</string>
+
+    <string name="pdf_confidential">КОНФІДЕНЦІЙНИЙ ДОКУМЕНТ</string>
+    <string name="pdf_executive_summary">СТИСЛИЙ ОГЛЯД</string>
+    <string name="pdf_expense_distribution">РОЗПОДІЛ ВИТРАТ</string>
+    <string name="pdf_total_outflow">ЗАГАЛЬНИЙ ВІДТІК</string>
+    <string name="pdf_others">Інше</string>
+    <string name="pdf_category_allocation">РОЗПОДІЛ ЗА КАТЕГОРИЯМИ</string>
+    <string name="pdf_top_expenses">ГОЛОВНІ ВИТРАТИ ПЕРІОДУ</string>
+    <string name="pdf_date">ДАТА</string>
+    <string name="pdf_description">ОПИС ТРАНЗАКЦІЇ</string>
+    <string name="pdf_category">КАТЕГОРІЯ</string>
+    <string name="pdf_net_value">ЧИСТА ВАРТІСТЬ</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Безпека Cashly</string>
+    <string name="biometric_subtitle">Будь ласка, авторизуйтесь для входу в додаток</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Попередній місяць</string>
+    <string name="nav_next_month">Наступний місяць</string>
+    <string name="budget_placeholder">напр. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Повторювана транзакція</string>
+    <string name="daily">Щодня</string>
+    <string name="weekly">Щотижня</string>
+    <string name="monthly">Щомісяця</string>
+    <string name="yearly">Щороку</string>
 </resources>

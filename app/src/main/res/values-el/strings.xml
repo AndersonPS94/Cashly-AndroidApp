@@ -84,4 +84,66 @@
     <string name="amount">Ποσό</string>
     <string name="save">Αποθήκευση</string>
     <string name="cancel">Ακύρωση</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">ΜΗΝΙΑΙΟΙ ΠΡΟΫΠΟΛΟΓΙΣΜΟΙ</string>
+    <string name="spending_by_category">ΔΑΠΑΝΕΣ ΑΝΑ ΚΑΤΗΓΟΡΙΑ</string>
+    <string name="financial_evolution">ΟΙΚΟΝΟΜΙΚΗ ΕΞΕΛΙΞΗ</string>
+    <string name="general_category">Γενικά</string>
+    <string name="unknown_error">Άγνωστο σφάλμα</string>
+    <string name="settings_security">Ασφάλεια</string>
+    <string name="settings_security_desc">Προστατέψτε τα δεδομένα σας με βιομετρικά στοιχεία.</string>
+    <string name="lock_with_biometrics">Κλείδωμα με βιομετρικά στοιχεία</string>
+    <string name="export_subject">Εξαγωγή Οικονομικών Δεδομένων Cashly</string>
+    <string name="export_data_chooser">Εξαγωγή Δεδομένων</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Καθημερινές Υπενθυμίσεις</string>
+    <string name="notification_channel_desc">Καθημερινές οικονομικές υπενθυμίσεις και ενημερώσεις.</string>
+
+    <string name="notification_morning_title">Πρωινή Ενημέρωση</string>
+    <string name="notification_morning_body">Ελέγξτε τα οικονομικά σας για σήμερα!</string>
+
+    <string name="notification_afternoon_title">Απογευματινή Ενημέρωση</string>
+    <string name="notification_afternoon_body">Πώς πάει ο προϋπολογισμός σας;</string>
+
+    <string name="notification_evening_title">Βραδινή Ενημέρωση</string>
+    <string name="notification_evening_body">Μην ξεχάσετε να καταγράψετε τις τελευταίες σας συναλλαγές!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Δημιουργία Αναφοράς</string>
+    <string name="monthly_report_title">Μηνιαία Αναφορά: %1$s %2$d</string>
+    <string name="powered_by">ΜΕ ΤΗΝ ΥΠΟΣΤΗΡΙΞΗ ΤΟΥ</string>
+    <string name="report_generated_successfully">Η αναφορά δημιουργήθηκε επιτυχώς!</string>
+    <string name="total_income">Συνολικά Έσοδα</string>
+    <string name="total_expenses">Συνολικά Έξοδα</string>
+    <string name="net_balance">Καθαρό Υπόλοιπο</string>
+
+    <string name="pdf_confidential">ΕΜΠΙΣΤΕΥΤΙΚΟ ΕΓΓΡΑΦΟ</string>
+    <string name="pdf_executive_summary">ΣΥΝΟΨΗ</string>
+    <string name="pdf_expense_distribution">ΚΑΤΑΝΟΜΗ ΕΞΟΔΩΝ</string>
+    <string name="pdf_total_outflow">ΣΥΝΟΛΙΚΗ ΕΚΡΟΗ</string>
+    <string name="pdf_others">Άλλα</string>
+    <string name="pdf_category_allocation">ΚΑΤΑΝΟΜΗ ΚΑΤΗΓΟΡΙΩΝ</string>
+    <string name="pdf_top_expenses">ΚΟΡΥΦΑΙΑ ΕΞΟΔΑ ΤΗΣ ΠΕΡΙΟΔΟΥ</string>
+    <string name="pdf_date">ΗΜΕΡΟΜΗΝΙΑ</string>
+    <string name="pdf_description">ΠΕΡΙΓΡΑΦΗ ΣΥΝΑΛΛΑΓΗΣ</string>
+    <string name="pdf_category">ΚΑΤΗΓΟΡΙΑ</string>
+    <string name="pdf_net_value">ΚΑΘΑΡΗ ΑΞΙΑ</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Ασφάλεια Cashly</string>
+    <string name="biometric_subtitle">Παρακαλούμε ταυτοποιηθείτε για να ανοίξετε την εφαρμογή</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Προηγούμενος Μήνας</string>
+    <string name="nav_next_month">Επόμενος Μήνας</string>
+    <string name="budget_placeholder">π.χ. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Επαναλαμβανόμενη Συναλλαγή</string>
+    <string name="daily">Καθημερινά</string>
+    <string name="weekly">Εβδομαδιαία</string>
+    <string name="monthly">Μηνιαία</string>
+    <string name="yearly">Ετήσια</string>
 </resources>

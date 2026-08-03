@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Cashly</string>
+
+    <!-- Dashboard -->
     <string name="settings">הגדרות</string>
     <string name="add">הוספה</string>
     <string name="recent_transactions">עסקאות אחרונות</string>
@@ -7,18 +9,28 @@
     <string name="no_transactions_yet">אין עדיין עסקאות</string>
     <string name="error">שגיאה</string>
     <string name="nothing_here_yet">אין כאן כלום עדיין</string>
+
+    <!-- Navigation -->
     <string name="nav_dashboard">בית</string>
     <string name="nav_transactions">פעילות</string>
     <string name="nav_categories">קטגוריות</string>
     <string name="nav_settings">הגדרות</string>
+    <string name="back">חזור</string>
+    <string name="show_balance_desc">הצגת יתרה</string>
+    <string name="hide_balance_desc">הסתרת יתרה</string>
+
     <string name="splash">Splash</string>
     <string name="welcome">ברוכים הבאים</string>
     <string name="add_transaction">הוספת עסקה</string>
     <string name="add_category">הוספת קטגוריה</string>
+
+    <!-- Balance Card -->
     <string name="total_balance">יתרה כוללת</string>
     <string name="income">הכנסות</string>
     <string name="expenses">הוצאות</string>
     <string name="delete">מחיקה</string>
+
+    <!-- Settings Screen -->
     <string name="preferred_currency">מטבע מועדף</string>
     <string name="currency_description">בחר את המטבע עבור כל העסקאות ושערי החליפין שלך.</string>
     <string name="app_theme">ערכת נושא</string>
@@ -26,10 +38,65 @@
     <string name="system_default">ברירת מחדל של המערכת</string>
     <string name="light_mode">מצב בהיר</string>
     <string name="dark_mode">מצב כהה</string>
-    <string name="back">חזור</string>
+    <string name="settings_back">חזור</string>
+
+    <!-- New Settings -->
+    <string name="settings_display">תצוגה</string>
+    <string name="settings_display_description">התאם אישית את מראה לוח הבקרה שלך.</string>
+    <string name="settings_show_balance">הצגת יתרה כוללת</string>
+    <string name="settings_show_balance_desc">שנה את נראות היתרה הכוללת שלך בלוח הבקרה.</string>
+    <string name="settings_mask_sensitive_info">הסתרת מידע רגיש</string>
+    <string name="settings_mask_sensitive_info_desc">הסתרת ערכים בעת צילום מסך או ריבוי משימות.</string>
+
+    <string name="settings_notifications">התראות</string>
+    <string name="settings_notifications_description">הישיאר מעודכן לגבי הפעילות הפיננסית שלך.</string>
+    <string name="settings_enable_notifications">הפעלת התראות</string>
+
+    <string name="settings_budgeting">תקציב</string>
+    <string name="settings_budgeting_description">הגדר כללים לתקציבי הקטגוריות שלך.</string>
+    <string name="budget_threshold">סף התראה</string>
+    <string name="settings_budget_threshold_desc">הודע לי כשאגיע ל-%1$d%% מתקציב קטגוריה.</string>
+
+    <string name="settings_language">שפה</string>
+    <string name="settings_language_description">בחר את השפה המועדפת עליך לאפליקציה.</string>
+    <string name="settings_english">אנגלית</string>
+    <string name="settings_portuguese">פורטוגזית</string>
+
+    <string name="settings_data_management">ניהול נתונים</string>
+    <string name="settings_data_management_description">נהל את הנתונים השמורים והייצוא שלך.</string>
+    <string name="settings_export_data">ייצוא נתונים (CSV)</string>
+    <string name="settings_clear_data">נקה את כל הנתונים</string>
+    <string name="settings_clear_data_warning">האם אתה בטוח? זה ימחק את כל העסקאות והקטגוריות. פעולה זו אינה ניתנת לביטול.</string>
+    <string name="settings_confirm">אישור</string>
+    <string name="settings_cancel">ביטול</string>
+
+    <string name="settings_about">אודות</string>
+    <string name="settings_version">גרסה</string>
+    <string name="settings_developer">פותח על ידי Anderson P.S.</string>
+    <string name="settings_privacy_policy">מדיניות פרטיות</string>
+    <string name="settings_terms_of_service">תנאי שימוש</string>
+
+    <!-- Categories Screen -->
     <string name="financial_structure">מבנה פיננסי</string>
     <string name="organize_flows">ארגן את התזרים שלך בדיוק.</string>
     <string name="no_categories_yet_desc">אין עדיין קטגוריות. צור את הראשונה שלך!</string>
+
+    <!-- Categories -->
+    <string name="category_food">אוכל</string>
+    <string name="category_transport">תחבורה</string>
+    <string name="category_shopping">קניות</string>
+    <string name="category_rent">שכר דירה</string>
+    <string name="category_salary">משכורת</string>
+    <string name="category_freelance">פרילאנס</string>
+    <string name="category_investments">השקעות</string>
+    <string name="category_gifts">מתנות</string>
+    <string name="category_bonus">בונוס</string>
+    <string name="category_refund">החזר</string>
+    <string name="category_health">בריאות</string>
+    <string name="category_education">חינוך</string>
+    <string name="category_leisure">פנאי</string>
+
+    <!-- Category Subtitles -->
     <string name="subtitle_food">מסעדות, ברים, מצרכים</string>
     <string name="subtitle_transport">דלק, מונית, תחבורה ציבורית</string>
     <string name="subtitle_shopping">בגדים, אלקטרוניקה, תחביבים</string>
@@ -41,6 +108,8 @@
     <string name="subtitle_bonus">בונוס סוף שנה, ביצועים, תמריצים</string>
     <string name="subtitle_refund">מס, החזרי קניות, החזרים כספיים</string>
     <string name="subtitle_generic">נהל את תזרים ה-%1$s שלך</string>
+
+    <!-- Add Transaction Screen -->
     <string name="amount_label">סכום</string>
     <string name="category_label">קטגוריה</string>
     <string name="title_label">כותרת</string>
@@ -48,11 +117,19 @@
     <string name="date_label">תאריך</string>
     <string name="note_label">הערה אופציונלית</string>
     <string name="note_placeholder">הוסף פרטים נוספים...</string>
+    <string name="attachment_label">קובץ מצורף (חשבונית/קבלה)</string>
+    <string name="add_attachment">הוספת קובץ מצורף</string>
+    <string name="remove_attachment">הסרת קובץ מצורף</string>
+    <string name="attachment_added">קובץ מצורף נוסף: %1$s</string>
     <string name="sync_active">סנכרון תקציב אוטומטי פעיל</string>
     <string name="save_transaction">שמירת עסקה</string>
+
+    <!-- Errors -->
     <string name="error_amount_required">נדרש סכום</string>
     <string name="error_invalid_amount">סכום לא תקין</string>
     <string name="error_title_required">נדרשת כותרת</string>
+
+    <!-- Transactions Screen -->
     <string name="search_placeholder">חיפוש עסקאות...</string>
     <string name="no_transactions_found">לא נמצאו עסקאות.</string>
     <string name="filters_title">מסננים</string>
@@ -66,22 +143,92 @@
     <string name="today">היום</string>
     <string name="yesterday">אתמול</string>
     <string name="filter_icon_desc">סנן</string>
+
+    <!-- Onboarding Screen -->
     <string name="welcome_title">ברוכים הבאים ל-Cashly!</string>
     <string name="personalize_title">התאם אישית את החוויה שלך</string>
     <string name="choose_currency_desc">ראשית, בחר את המטבע המועדף עליך.</string>
     <string name="choose_theme_desc">כעת, בחר את ערכת הנושא המועדפת עליך.</string>
     <string name="continue_btn">המשך</string>
     <string name="get_started_btn">מתחילים</string>
+
+    <!-- Add Category Screen -->
     <string name="new_category_title">קטגוריה חדשה</string>
     <string name="create_category_btn">צור קטגוריה</string>
     <string name="tap_to_change_icon">הקש לשינוי סמל</string>
     <string name="category_name_label">שם קטגוריה</string>
     <string name="category_name_placeholder">לדוגמה: שכר דירה חודשי</string>
+    <string name="monthly_budget_label">תקציב חודשי (אופציונלי)</string>
     <string name="brand_color_label">צבע מותג</string>
+
+    <!-- Splash Screen -->
     <string name="secure_finance">פיננסים מאובטחים</string>
     <string name="loading">טוען...</string>
+
     <string name="edit_budget_title">ערוך תקציב: %1$s</string>
     <string name="amount">סכום</string>
     <string name="save">שמור</string>
     <string name="cancel">ביטול</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">תקציבים חודשיים</string>
+    <string name="spending_by_category">הוצאות לפי קטגוריה</string>
+    <string name="financial_evolution">התפתחות פיננסית</string>
+    <string name="general_category">כללי</string>
+    <string name="unknown_error">שגיאה לא ידועה</string>
+    <string name="settings_security">אבטחה</string>
+    <string name="settings_security_desc">הגן על הנתונים שלך באמצעות ביומטריה.</string>
+    <string name="lock_with_biometrics">נעילה באמצעות ביומטריה</string>
+    <string name="export_subject">ייצוא נתונים פיננסיים מ-Cashly</string>
+    <string name="export_data_chooser">ייצוא נתונים</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">תזכורות יומיות</string>
+    <string name="notification_channel_desc">תזכורות ועדכונים פיננסיים יומיים.</string>
+
+    <string name="notification_morning_title">עדכון בוקר</string>
+    <string name="notification_morning_body">בדוק את המצב הפיננסי שלך להיום!</string>
+
+    <string name="notification_afternoon_title">עדכון צהריים</string>
+    <string name="notification_afternoon_body">איך התקציב שלך מתקדם?</string>
+
+    <string name="notification_evening_title">עדכון ערב</string>
+    <string name="notification_evening_body">אל תשכח לתעד את העסקאות האחרונות שלך!</string>
+
+    <!-- Report -->
+    <string name="generate_report">הפקת דוח</string>
+    <string name="monthly_report_title">דוח חודשי: %1$s %2$d</string>
+    <string name="powered_by">מופעל על ידי</string>
+    <string name="report_generated_successfully">הדוח הופק בהצלחה!</string>
+    <string name="total_income">סך הכנסות</string>
+    <string name="total_expenses">סך הוצאות</string>
+    <string name="net_balance">יתרה נטו</string>
+
+    <string name="pdf_confidential">מסמך סודי</string>
+    <string name="pdf_executive_summary">תמצית מנהלים</string>
+    <string name="pdf_expense_distribution">התפלגות הוצאות</string>
+    <string name="pdf_total_outflow">סך תזרים יוצא</string>
+    <string name="pdf_others">אחרים</string>
+    <string name="pdf_category_allocation">הקצאת קטגוריות</string>
+    <string name="pdf_top_expenses">הוצאות מובילות בתקופה</string>
+    <string name="pdf_date">תאריך</string>
+    <string name="pdf_description">תיאור עסקה</string>
+    <string name="pdf_category">קטגוריה</string>
+    <string name="pdf_net_value">ערך נטו</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">אבטחת Cashly</string>
+    <string name="biometric_subtitle">אנא הזדהה כדי לפתוח את האפליקציה</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">חודש קודם</string>
+    <string name="nav_next_month">חודש הבא</string>
+    <string name="budget_placeholder">לדוגמה: 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">עסקה מחזורית</string>
+    <string name="daily">יומי</string>
+    <string name="weekly">שבועי</string>
+    <string name="monthly">חודשי</string>
+    <string name="yearly">שנתי</string>
 </resources>

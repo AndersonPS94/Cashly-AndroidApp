@@ -84,4 +84,66 @@
     <string name="amount">Износ</string>
     <string name="save">Сачувај</string>
     <string name="cancel">Откажи</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">МЕСЕЧНИ БУЏЕТИ</string>
+    <string name="spending_by_category">ПОТРОШЊА ПО КАТЕГОРИЈАМА</string>
+    <string name="financial_evolution">ФИНАНСИЈСКА ЕВОЛУЦИЈА</string>
+    <string name="general_category">Опште</string>
+    <string name="unknown_error">Непозната грешка</string>
+    <string name="settings_security">Безбедност</string>
+    <string name="settings_security_desc">Заштитите своје податке биометријом.</string>
+    <string name="lock_with_biometrics">Закључај биометријом</string>
+    <string name="export_subject">Извоз финансијских података Cashly</string>
+    <string name="export_data_chooser">Извези податке</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Дневни подсетници</string>
+    <string name="notification_channel_desc">Дневни финансијски подсетници и ажурирања.</string>
+
+    <string name="notification_morning_title">Јутарње ажурирање</string>
+    <string name="notification_morning_body">Проверите своје финансије за данас!</string>
+
+    <string name="notification_afternoon_title">Поподневно ажурирање</string>
+    <string name="notification_afternoon_body">Како напредује ваш буџет?</string>
+
+    <string name="notification_evening_title">Вечерње ажурирање</string>
+    <string name="notification_evening_body">Не заборавите да запишете своје последње трансакције!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Генериши извештај</string>
+    <string name="monthly_report_title">Месечни извештај: %1$s %2$d</string>
+    <string name="powered_by">ПОКРЕЋЕ</string>
+    <string name="report_generated_successfully">Извештај успешно генерисан!</string>
+    <string name="total_income">Укупни приход</string>
+    <string name="total_expenses">Укупни расходи</string>
+    <string name="net_balance">Нето салдо</string>
+
+    <string name="pdf_confidential">ПОВЕРЉИВИ ДОКУМЕНТ</string>
+    <string name="pdf_executive_summary">САЖЕТАК</string>
+    <string name="pdf_expense_distribution">РАСПОДЕЛА ТРОШКОВА</string>
+    <string name="pdf_total_outflow">УКУПНИ ОДЛИВ</string>
+    <string name="pdf_others">Остало</string>
+    <string name="pdf_category_allocation">АЛОКАЦИЈА ПО КАТЕГОРИЈАМА</string>
+    <string name="pdf_top_expenses">НАЈВЕЋИ ТРОШКОВИ РАЗДОБЉА</string>
+    <string name="pdf_date">ДАТУМ</string>
+    <string name="pdf_description">ОПИС ТРАНСАКЦИЈЕ</string>
+    <string name="pdf_category">КАТЕГОРИЈА</string>
+    <string name="pdf_net_value">НЕТО ВРЕДНОСТ</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Cashly безбедност</string>
+    <string name="biometric_subtitle">Молимо аутентификујте се за отварање апликације</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Претходни месец</string>
+    <string name="nav_next_month">Следећи месец</string>
+    <string name="budget_placeholder">нпр. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Понављајућа трансакција</string>
+    <string name="daily">Дневно</string>
+    <string name="weekly">Недељно</string>
+    <string name="monthly">Месечно</string>
+    <string name="yearly">Годишње</string>
 </resources>

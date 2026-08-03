@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Cashly</string>
+
+    <!-- Dashboard -->
     <string name="settings">Asetukset</string>
     <string name="add">Lisää</string>
     <string name="recent_transactions">Viimeisimmät tapahtumat</string>
@@ -7,18 +9,28 @@
     <string name="no_transactions_yet">Ei vielä tapahtumia</string>
     <string name="error">Virhe</string>
     <string name="nothing_here_yet">Täällä ei ole vielä mitään</string>
+
+    <!-- Navigation -->
     <string name="nav_dashboard">Koti</string>
     <string name="nav_transactions">Toiminta</string>
     <string name="nav_categories">Kategoriat</string>
     <string name="nav_settings">Asetukset</string>
+    <string name="back">Takaisin</string>
+    <string name="show_balance_desc">Näytä saldo</string>
+    <string name="hide_balance_desc">Piilota saldo</string>
+
     <string name="splash">Splash</string>
     <string name="welcome">Tervetuloa</string>
     <string name="add_transaction">Lisää tapahtuma</string>
     <string name="add_category">Lisää kategoria</string>
+
+    <!-- Balance Card -->
     <string name="total_balance">KOKONAISSALDO</string>
     <string name="income">Tulot</string>
     <string name="expenses">Menot</string>
     <string name="delete">Poista</string>
+
+    <!-- Settings Screen -->
     <string name="preferred_currency">Ensisijainen valuutta</string>
     <string name="currency_description">Valitse valuutta kaikille tapahtumillesi ja vaihtokursseille.</string>
     <string name="app_theme">Sovelluksen teema</string>
@@ -26,10 +38,65 @@
     <string name="system_default">Järjestelmän oletus</string>
     <string name="light_mode">Vaalea tila</string>
     <string name="dark_mode">Tumma tila</string>
-    <string name="back">Takaisin</string>
+    <string name="settings_back">Takaisin</string>
+
+    <!-- New Settings -->
+    <string name="settings_display">Näyttö</string>
+    <string name="settings_display_description">Mukauta miltä hallintapaneelisi näyttää.</string>
+    <string name="settings_show_balance">Näytä kokonaissaldo</string>
+    <string name="settings_show_balance_desc">Vaihda kokonaissaldon näkyvyyttä hallintapaneelissa.</string>
+    <string name="settings_mask_sensitive_info">Peitä arkaluonteiset tiedot</string>
+    <string name="settings_mask_sensitive_info_desc">Piilota arvot kuvakaappauksia otettaessa tai moniajoa käytettäessä.</string>
+
+    <string name="settings_notifications">Ilmoitukset</string>
+    <string name="settings_notifications_description">Pysy ajan tasalla taloudellisesta toiminnastasi.</string>
+    <string name="settings_enable_notifications">Ota ilmoitukset käyttöön</string>
+
+    <string name="settings_budgeting">Budjetointi</string>
+    <string name="settings_budgeting_description">Aseta säännöt kategoria-budjeteillesi.</string>
+    <string name="budget_threshold">Hälytysraja</string>
+    <string name="settings_budget_threshold_desc">Ilmoita minulle, kun saavutan %1$d%% kategorian budjetista.</string>
+
+    <string name="settings_language">Kieli</string>
+    <string name="settings_language_description">Valitse sovelluksen kieli.</string>
+    <string name="settings_english">Englanti</string>
+    <string name="settings_portuguese">Portugali</string>
+
+    <string name="settings_data_management">Tietojen hallinta</string>
+    <string name="settings_data_management_description">Hallitse tallennettuja tietojasi ja vientiä.</string>
+    <string name="settings_export_data">Vie tiedot (CSV)</string>
+    <string name="settings_clear_data">Tyhjennä kaikki tiedot</string>
+    <string name="settings_clear_data_warning">Oletko varma? Tämä poistaa kaikki tapahtumat ja kategoriat. Tätä toimintoa ei voi peruuttaa.</string>
+    <string name="settings_confirm">Vahvista</string>
+    <string name="settings_cancel">Peruuta</string>
+
+    <string name="settings_about">Tietoa</string>
+    <string name="settings_version">Versio</string>
+    <string name="settings_developer">Kehittänyt Anderson P.S.</string>
+    <string name="settings_privacy_policy">Tietosuojakäytäntö</string>
+    <string name="settings_terms_of_service">Käyttöehdot</string>
+
+    <!-- Categories Screen -->
     <string name="financial_structure">TALOUDELLINEN RAKENNE</string>
     <string name="organize_flows">Järjestä rahaliikenteesi tarkasti.</string>
     <string name="no_categories_yet_desc">Ei vielä kategorioita. Luo ensimmäinen!</string>
+
+    <!-- Categories -->
+    <string name="category_food">Ruoka</string>
+    <string name="category_transport">Liikenne</string>
+    <string name="category_shopping">Ostokset</string>
+    <string name="category_rent">Vuokra</string>
+    <string name="category_salary">Palkka</string>
+    <string name="category_freelance">Freelance</string>
+    <string name="category_investments">Sijoitukset</string>
+    <string name="category_gifts">Lahjat</string>
+    <string name="category_bonus">Bonus</string>
+    <string name="category_refund">Palautus</string>
+    <string name="category_health">Terveys</string>
+    <string name="category_education">Koulutus</string>
+    <string name="category_leisure">Vapaa-aika</string>
+
+    <!-- Category Subtitles -->
     <string name="subtitle_food">Ravintolat, baarit, ruokaostokset</string>
     <string name="subtitle_transport">Polttoaine, taksi, julkinen liikenne</string>
     <string name="subtitle_shopping">Vaatteet, elektroniikka, harrastukset</string>
@@ -41,6 +108,8 @@
     <string name="subtitle_bonus">Vuosibonus, suorituskyky, kannustimet</string>
     <string name="subtitle_refund">Vero, ostosten palautukset, hyvitykset</string>
     <string name="subtitle_generic">Hallitse %1$s-virtaasi</string>
+
+    <!-- Add Transaction Screen -->
     <string name="amount_label">SUMMA</string>
     <string name="category_label">KATEGORIA</string>
     <string name="title_label">OTSIKKO</string>
@@ -48,11 +117,19 @@
     <string name="date_label">PÄIVÄMÄÄRÄ</string>
     <string name="note_label">VALINNAINEN MUIISTIINPANO</string>
     <string name="note_placeholder">Lisää lisätietoja...</string>
+    <string name="attachment_label">LIITE (LASKU/KUITTI)</string>
+    <string name="add_attachment">Lisää liite</string>
+    <string name="remove_attachment">Poista liite</string>
+    <string name="attachment_added">Liite lisätty: %1$s</string>
     <string name="sync_active">Automaattinen budjetin synkronointi käytössä</string>
     <string name="save_transaction">Tallenna tapahtuma</string>
+
+    <!-- Errors -->
     <string name="error_amount_required">Summa vaaditaan</string>
     <string name="error_invalid_amount">Virheellinen summa</string>
     <string name="error_title_required">Otsikko vaaditaan</string>
+
+    <!-- Transactions Screen -->
     <string name="search_placeholder">Etsi tapahtumia...</string>
     <string name="no_transactions_found">Tapahtumia ei löytynyt.</string>
     <string name="filters_title">Suodattimet</string>
@@ -66,22 +143,92 @@
     <string name="today">TÄNÄÄN</string>
     <string name="yesterday">EILEN</string>
     <string name="filter_icon_desc">Suodata</string>
+
+    <!-- Onboarding Screen -->
     <string name="welcome_title">Tervetuloa Cashlyyn!</string>
     <string name="personalize_title">Personoi kokemuksesi</string>
     <string name="choose_currency_desc">Valitse ensin ensisijainen valuuttasi.</string>
     <string name="choose_theme_desc">Valitse nyt haluamasi teema.</string>
     <string name="continue_btn">Jatka</string>
     <string name="get_started_btn">Aloita</string>
+
+    <!-- Add Category Screen -->
     <string name="new_category_title">Uusi kategoria</string>
     <string name="create_category_btn">Luo kategoria</string>
     <string name="tap_to_change_icon">Vaihda kuvake napauttamalla</string>
     <string name="category_name_label">Kategorian nimi</string>
     <string name="category_name_placeholder">esim. Kuukausivuokra</string>
+    <string name="monthly_budget_label">Kuukausibudjetti (valinnainen)</string>
     <string name="brand_color_label">Brändin väri</string>
+
+    <!-- Splash Screen -->
     <string name="secure_finance">TURVALLINEN TALOUS</string>
     <string name="loading">Ladataan...</string>
+
     <string name="edit_budget_title">Muokkaa budjettia: %1$s</string>
     <string name="amount">Summa</string>
     <string name="save">Tallenna</string>
     <string name="cancel">Peruuta</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">KUUKAUSIBUDJETIT</string>
+    <string name="spending_by_category">KULUTUS KATEGORIOITTAIN</string>
+    <string name="financial_evolution">TALOUDELLINEN KEHITYS</string>
+    <string name="general_category">Yleinen</string>
+    <string name="unknown_error">Tuntematon virhe</string>
+    <string name="settings_security">Turvallisuus</string>
+    <string name="settings_security_desc">Suojaa tietosi biometrialla.</string>
+    <string name="lock_with_biometrics">Lukitse biometrialla</string>
+    <string name="export_subject">Cashly Taloustietojen Vienti</string>
+    <string name="export_data_chooser">Vie Tiedot</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Päivittäiset muistutukset</string>
+    <string name="notification_channel_desc">Päivittäiset taloudelliset muistutukset ja päivitykset.</string>
+
+    <string name="notification_morning_title">Aamun päivitys</string>
+    <string name="notification_morning_body">Tarkista päivän taloutesi!</string>
+
+    <string name="notification_afternoon_title">Iltapäivän päivitys</string>
+    <string name="notification_afternoon_body">Miten budjettisi sujuu?</string>
+
+    <string name="notification_evening_title">Illan päivitys</string>
+    <string name="notification_evening_body">Muista kirjata päivän viimeiset tapahtumasi!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Luo raportti</string>
+    <string name="monthly_report_title">Kuukausiraportti: %1$s %2$d</string>
+    <string name="powered_by">POWERED BY</string>
+    <string name="report_generated_successfully">Raportti luotu onnistuneesti!</string>
+    <string name="total_income">Tulot yhteensä</string>
+    <string name="total_expenses">Menot yhteensä</string>
+    <string name="net_balance">Nettosaldo</string>
+
+    <string name="pdf_confidential">LUOTTAMUKSELLINEN ASIAKIRJA</string>
+    <string name="pdf_executive_summary">TIIVISTELMÄ</string>
+    <string name="pdf_expense_distribution">MENOJEN JAKAUTUMINEN</string>
+    <string name="pdf_total_outflow">MENOT YHTEENSÄ</string>
+    <string name="pdf_others">Muut</string>
+    <string name="pdf_category_allocation">KATEGORIAJAKO</string>
+    <string name="pdf_top_expenses">KAUDEN SUURIMMAT MENOT</string>
+    <string name="pdf_date">PÄIVÄMÄÄRÄ</string>
+    <string name="pdf_description">TAPAHTUMAN KUVAUS</string>
+    <string name="pdf_category">KATEGORIA</string>
+    <string name="pdf_net_value">NETTOARVO</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Cashly Turvallisuus</string>
+    <string name="biometric_subtitle">Tunnistaudu avataksesi sovelluksen</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Edellinen kuukausi</string>
+    <string name="nav_next_month">Seuraava kuukausi</string>
+    <string name="budget_placeholder">esim. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Toistuva tapahtuma</string>
+    <string name="daily">Päivittäin</string>
+    <string name="weekly">Viikoittain</string>
+    <string name="monthly">Kuukausittain</string>
+    <string name="yearly">Vuosittain</string>
 </resources>

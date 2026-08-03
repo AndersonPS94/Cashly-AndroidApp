@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Cashly</string>
+
+    <!-- Dashboard -->
     <string name="settings">Setări</string>
     <string name="add">Adaugă</string>
     <string name="recent_transactions">Tranzacții Recente</string>
@@ -7,18 +9,28 @@
     <string name="no_transactions_yet">Nicio tranzacție momentan</string>
     <string name="error">Eroare</string>
     <string name="nothing_here_yet">Nimic aici momentan</string>
+
+    <!-- Navigation -->
     <string name="nav_dashboard">Acasă</string>
     <string name="nav_transactions">Activitate</string>
     <string name="nav_categories">Categorii</string>
     <string name="nav_settings">Setări</string>
+    <string name="back">Înapoi</string>
+    <string name="show_balance_desc">Arată balanța</string>
+    <string name="hide_balance_desc">Ascunde balanța</string>
+
     <string name="splash">Splash</string>
     <string name="welcome">Bun venit</string>
     <string name="add_transaction">Adaugă Tranzacție</string>
     <string name="add_category">Adaugă Categorie</string>
+
+    <!-- Balance Card -->
     <string name="total_balance">BALANȚĂ TOTALĂ</string>
     <string name="income">Venituri</string>
     <string name="expenses">Cheltuieli</string>
     <string name="delete">Șterge</string>
+
+    <!-- Settings Screen -->
     <string name="preferred_currency">Monedă Preferată</string>
     <string name="currency_description">Alege moneda pentru toate tranzacțiile și cursurile de schimb.</string>
     <string name="app_theme">Tema Aplicației</string>
@@ -26,10 +38,65 @@
     <string name="system_default">Implicit Sistem</string>
     <string name="light_mode">Mod Luminos</string>
     <string name="dark_mode">Mod Întunecat</string>
-    <string name="back">Înapoi</string>
+    <string name="settings_back">Înapoi</string>
+
+    <!-- New Settings -->
+    <string name="settings_display">Afișaj</string>
+    <string name="settings_display_description">Personalizează aspectul tabloului tău de bord.</string>
+    <string name="settings_show_balance">Arată balanța totală</string>
+    <string name="settings_show_balance_desc">Comută vizibilitatea balanței tale totale pe tabloul de bord.</string>
+    <string name="settings_mask_sensitive_info">Maschează informațiile sensibile</string>
+    <string name="settings_mask_sensitive_info_desc">Ascunde valorile când faci capturi de ecran sau în multitasking.</string>
+
+    <string name="settings_notifications">Notificări</string>
+    <string name="settings_notifications_description">Fii la curent cu activitatea ta financiară.</string>
+    <string name="settings_enable_notifications">Activează notificările</string>
+
+    <string name="settings_budgeting">Bugetare</string>
+    <string name="settings_budgeting_description">Setează reguli pentru bugetele categoriilor tale.</string>
+    <string name="budget_threshold">Prag de alertă</string>
+    <string name="settings_budget_threshold_desc">Notifică-mă când ating %1$d%% din bugetul unei categorii.</string>
+
+    <string name="settings_language">Limbă</string>
+    <string name="settings_language_description">Selectează limba preferată pentru aplicație.</string>
+    <string name="settings_english">Engleză</string>
+    <string name="settings_portuguese">Portugheză</string>
+
+    <string name="settings_data_management">Gestionarea datelor</string>
+    <string name="settings_data_management_description">Gestionează datele stocate și exporturile.</string>
+    <string name="settings_export_data">Exportă date (CSV)</string>
+    <string name="settings_clear_data">Șterge toate datele</string>
+    <string name="settings_clear_data_warning">Ești sigur? Această acțiune va șterge toate tranzacțiile și categoriile. Acțiunea nu poate fi anulată.</string>
+    <string name="settings_confirm">Confirmă</string>
+    <string name="settings_cancel">Anulează</string>
+
+    <string name="settings_about">Despre</string>
+    <string name="settings_version">Versiune</string>
+    <string name="settings_developer">Dezvoltat de Anderson P.S.</string>
+    <string name="settings_privacy_policy">Politica de confidențialitate</string>
+    <string name="settings_terms_of_service">Termeni și condiții</string>
+
+    <!-- Categories Screen -->
     <string name="financial_structure">STRUCTURĂ FINANCIARĂ</string>
     <string name="organize_flows">Organizează-ți fluxurile cu precizie.</string>
     <string name="no_categories_yet_desc">Nicio categorie momentan. Creează prima ta categorie!</string>
+
+    <!-- Categories -->
+    <string name="category_food">Mâncare</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_shopping">Cumpărături</string>
+    <string name="category_rent">Chirie</string>
+    <string name="category_salary">Salariu</string>
+    <string name="category_freelance">Freelance</string>
+    <string name="category_investments">Investiții</string>
+    <string name="category_gifts">Cadouri</string>
+    <string name="category_bonus">Bonus</string>
+    <string name="category_refund">Rambursare</string>
+    <string name="category_health">Sănătate</string>
+    <string name="category_education">Educație</string>
+    <string name="category_leisure">Timp liber</string>
+
+    <!-- Category Subtitles -->
     <string name="subtitle_food">Restaurante, baruri, alimente</string>
     <string name="subtitle_transport">Combustibil, taxi, transport public</string>
     <string name="subtitle_shopping">Haine, electronice, hobby-uri</string>
@@ -41,6 +108,8 @@
     <string name="subtitle_bonus">Primă de sfârșit de an, performanță, stimulente</string>
     <string name="subtitle_refund">Taxe, returnări cumpărături, rambursări</string>
     <string name="subtitle_generic">Gestionează fluxul de %1$s</string>
+
+    <!-- Add Transaction Screen -->
     <string name="amount_label">SUMĂ</string>
     <string name="category_label">CATEGORIE</string>
     <string name="title_label">TITLU</string>
@@ -48,11 +117,19 @@
     <string name="date_label">DATĂ</string>
     <string name="note_label">NOTĂ OPȚIONALĂ</string>
     <string name="note_placeholder">Adaugă detalii suplimentare...</string>
+    <string name="attachment_label">ATAȘAMENT (FACTURĂ/BON)</string>
+    <string name="add_attachment">Adaugă atașament</string>
+    <string name="remove_attachment">Elimină atașament</string>
+    <string name="attachment_added">Atașament adăugat: %1$s</string>
     <string name="sync_active">Sincronizarea automată a bugetului este activă</string>
     <string name="save_transaction">Salvează Tranzacția</string>
+
+    <!-- Errors -->
     <string name="error_amount_required">Suma este obligatorie</string>
     <string name="error_invalid_amount">Sumă invalidă</string>
     <string name="error_title_required">Titlul este obligatoriu</string>
+
+    <!-- Transactions Screen -->
     <string name="search_placeholder">Caută tranzacții...</string>
     <string name="no_transactions_found">Nicio tranzacție găsită.</string>
     <string name="filters_title">Filtre</string>
@@ -66,22 +143,92 @@
     <string name="today">ASTĂZI</string>
     <string name="yesterday">IERI</string>
     <string name="filter_icon_desc">Filtrează</string>
+
+    <!-- Onboarding Screen -->
     <string name="welcome_title">Bun venit la Cashly!</string>
     <string name="personalize_title">Personalizează-ți experiența</string>
     <string name="choose_currency_desc">Mai întâi, alege moneda preferată.</string>
     <string name="choose_theme_desc">Acum, selectează tema preferată.</string>
     <string name="continue_btn">Continuă</string>
     <string name="get_started_btn">Începe</string>
+
+    <!-- Add Category Screen -->
     <string name="new_category_title">Categorie Nouă</string>
     <string name="create_category_btn">Creează Categorie</string>
     <string name="tap_to_change_icon">Atinge pentru a Schimba Iconița</string>
     <string name="category_name_label">Nume Categorie</string>
     <string name="category_name_placeholder">ex. Chirie Lunară</string>
+    <string name="monthly_budget_label">Buget lunar (opțional)</string>
     <string name="brand_color_label">Culoare Brand</string>
+
+    <!-- Splash Screen -->
     <string name="secure_finance">FINANȚE SIGURE</string>
     <string name="loading">Se încarcă...</string>
+
     <string name="edit_budget_title">Editați bugetul: %1$s</string>
     <string name="amount">Sumă</string>
     <string name="save">Salvează</string>
     <string name="cancel">Anulează</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">BUGETE LUNARE</string>
+    <string name="spending_by_category">CHELTUIELI PE CATEGORIE</string>
+    <string name="financial_evolution">EVOLUȚIE FINANCIARĂ</string>
+    <string name="general_category">General</string>
+    <string name="unknown_error">Eroare necunoscută</string>
+    <string name="settings_security">Securitate</string>
+    <string name="settings_security_desc">Protejează-ți datele cu biometrie.</string>
+    <string name="lock_with_biometrics">Blochează cu biometrie</string>
+    <string name="export_subject">Export de date financiare Cashly</string>
+    <string name="export_data_chooser">Exportă date</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Mementouri zilnice</string>
+    <string name="notification_channel_desc">Mementouri și actualizări financiare zilnice.</string>
+
+    <string name="notification_morning_title">Actualizare de dimineață</string>
+    <string name="notification_morning_body">Verifică-ți finanțele pentru astăzi!</string>
+
+    <string name="notification_afternoon_title">Actualizare de după-amiază</string>
+    <string name="notification_afternoon_body">Cum merge bugetul tău?</string>
+
+    <string name="notification_evening_title">Actualizare de seară</string>
+    <string name="notification_evening_body">Nu uita să înregistrezi ultimele tranzacții!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Generează raport</string>
+    <string name="monthly_report_title">Raport lunar: %1$s %2$d</string>
+    <string name="powered_by">SUSȚINUT DE</string>
+    <string name="report_generated_successfully">Raport generat cu succes!</string>
+    <string name="total_income">Venit total</string>
+    <string name="total_expenses">Cheltuieli totale</string>
+    <string name="net_balance">Balanță netă</string>
+
+    <string name="pdf_confidential">DOCUMENT CONFIDENȚIAL</string>
+    <string name="pdf_executive_summary">REZUMAT EXECUTIV</string>
+    <string name="pdf_expense_distribution">DISTRIBUȚIA CHELTUIELILOR</string>
+    <string name="pdf_total_outflow">FLUX TOTAL DE IEȘIRE</string>
+    <string name="pdf_others">Altele</string>
+    <string name="pdf_category_allocation">ALOCARE PE CATEGORIE</string>
+    <string name="pdf_top_expenses">TOP CHELTUIELI ALE PERIOADEI</string>
+    <string name="pdf_date">DATĂ</string>
+    <string name="pdf_description">DESCRIERE TRANZACȚIE</string>
+    <string name="pdf_category">CATEGORIE</string>
+    <string name="pdf_net_value">VALOARE NETĂ</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Securitate Cashly</string>
+    <string name="biometric_subtitle">Te rugăm să te autentifici pentru a deschide aplicația</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Luna precedentă</string>
+    <string name="nav_next_month">Luna următoare</string>
+    <string name="budget_placeholder">ex. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Tranzacție recurentă</string>
+    <string name="daily">Zilnic</string>
+    <string name="weekly">Săptămânal</string>
+    <string name="monthly">Lunar</string>
+    <string name="yearly">Anual</string>
 </resources>

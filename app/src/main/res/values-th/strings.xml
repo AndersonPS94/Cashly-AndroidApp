@@ -84,4 +84,66 @@
     <string name="amount">จำนวนเงิน</string>
     <string name="save">บันทึก</string>
     <string name="cancel">ยกเลิก</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">งบประมาณรายเดือน</string>
+    <string name="spending_by_category">การใช้จ่ายตามหมวดหมู่</string>
+    <string name="financial_evolution">วิวัฒนาการทางการเงิน</string>
+    <string name="general_category">ทั่วไป</string>
+    <string name="unknown_error">ข้อผิดพลาดที่ไม่รู้จัก</string>
+    <string name="settings_security">ความปลอดภัย</string>
+    <string name="settings_security_desc">ปกป้องข้อมูลของคุณด้วยไบโอเมตริกซ์</string>
+    <string name="lock_with_biometrics">ล็อกด้วยไบโอเมตริกซ์</string>
+    <string name="export_subject">การส่งออกข้อมูลทางการเงิน Cashly</string>
+    <string name="export_data_chooser">ส่งออกข้อมูล</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">การแจ้งเตือนรายวัน</string>
+    <string name="notification_channel_desc">การแจ้งเตือนและอัปเดตทางการเงินรายวัน</string>
+
+    <string name="notification_morning_title">อัปเดตตอนเช้า</string>
+    <string name="notification_morning_body">ตรวจสอบการเงินของคุณสำหรับวันนี้!</string>
+
+    <string name="notification_afternoon_title">อัปเดตตอนบ่าย</string>
+    <string name="notification_afternoon_body">งบประมาณของคุณเป็นอย่างไรบ้าง?</string>
+
+    <string name="notification_evening_title">อัปเดตตอนเย็น</string>
+    <string name="notification_evening_body">อย่าลืมบันทึกรายการสุดท้ายของคุณ!</string>
+
+    <!-- Report -->
+    <string name="generate_report">สร้างรายงาน</string>
+    <string name="monthly_report_title">รายงานประจำเดือน: %1$s %2$d</string>
+    <string name="powered_by">สนับสนุนโดย</string>
+    <string name="report_generated_successfully">สร้างรายงานสำเร็จแล้ว!</string>
+    <string name="total_income">รายได้รวม</string>
+    <string name="total_expenses">ค่าใช้จ่ายรวม</string>
+    <string name="net_balance">ยอดคงเหลือสุทธิ</string>
+
+    <string name="pdf_confidential">เอกสารลับ</string>
+    <string name="pdf_executive_summary">บทสรุปผู้บริหาร</string>
+    <string name="pdf_expense_distribution">การกระจายค่าใช้จ่าย</string>
+    <string name="pdf_total_outflow">กระแสเงินออกรวม</string>
+    <string name="pdf_others">อื่นๆ</string>
+    <string name="pdf_category_allocation">การจัดสรรหมวดหมู่</string>
+    <string name="pdf_top_expenses">ค่าใช้จ่ายสูงสุดของช่วงเวลา</string>
+    <string name="pdf_date">วันที่</string>
+    <string name="pdf_description">รายละเอียดรายการ</string>
+    <string name="pdf_category">หมวดหมู่</string>
+    <string name="pdf_net_value">มูลค่าสุทธิ</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">ความปลอดภัย Cashly</string>
+    <string name="biometric_subtitle">โปรดยืนยันตัวตนเพื่อเปิดแอป</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">เดือนก่อนหน้า</string>
+    <string name="nav_next_month">เดือนถัดไป</string>
+    <string name="budget_placeholder">เช่น 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">รายการที่เกิดขึ้นซ้ำ</string>
+    <string name="daily">รายวัน</string>
+    <string name="weekly">รายสัปดาห์</string>
+    <string name="monthly">รายเดือน</string>
+    <string name="yearly">รายปี</string>
 </resources>

@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Cashly</string>
+
+    <!-- Dashboard -->
     <string name="settings">Innstillinger</string>
     <string name="add">Legg til</string>
     <string name="recent_transactions">Siste transaksjoner</string>
@@ -7,18 +9,28 @@
     <string name="no_transactions_yet">Ingen transaksjoner ennå</string>
     <string name="error">Feil</string>
     <string name="nothing_here_yet">Ingenting her ennå</string>
+
+    <!-- Navigation -->
     <string name="nav_dashboard">Hjem</string>
     <string name="nav_transactions">Aktivitet</string>
     <string name="nav_categories">Kategorier</string>
     <string name="nav_settings">Innstillinger</string>
+    <string name="back">Tilbake</string>
+    <string name="show_balance_desc">Vis saldo</string>
+    <string name="hide_balance_desc">Skjul saldo</string>
+
     <string name="splash">Splash</string>
     <string name="welcome">Velkommen</string>
     <string name="add_transaction">Legg til transaksjon</string>
     <string name="add_category">Legg til kategori</string>
+
+    <!-- Balance Card -->
     <string name="total_balance">TOTAL SALDO</string>
     <string name="income">Inntekter</string>
     <string name="expenses">Utgifter</string>
     <string name="delete">Slett</string>
+
+    <!-- Settings Screen -->
     <string name="preferred_currency">Foretrukket valuta</string>
     <string name="currency_description">Velg valuta for alle dine transaksjoner og valutakurser.</string>
     <string name="app_theme">App-tema</string>
@@ -26,10 +38,65 @@
     <string name="system_default">Systemstandard</string>
     <string name="light_mode">Lyst modus</string>
     <string name="dark_mode">Mørkt modus</string>
-    <string name="back">Tilbake</string>
+    <string name="settings_back">Tilbake</string>
+
+    <!-- New Settings -->
+    <string name="settings_display">Skjerm</string>
+    <string name="settings_display_description">Tilpass hvordan dashbordet ditt ser ut.</string>
+    <string name="settings_show_balance">Vis totalsaldo</string>
+    <string name="settings_show_balance_desc">Slå av/på synlighet for totalsaldo på dashbordet.</string>
+    <string name="settings_mask_sensitive_info">Skjul sensitiv info</string>
+    <string name="settings_mask_sensitive_info_desc">Skjul verdier når du tar skjermbilder eller multitasker.</string>
+
+    <string name="settings_notifications">Varsler</string>
+    <string name="settings_notifications_description">Hold deg oppdatert på din økonomiske aktivitet.</string>
+    <string name="settings_enable_notifications">Aktiver varsler</string>
+
+    <string name="settings_budgeting">Budsjettering</string>
+    <string name="settings_budgeting_description">Sett regler for dine kategoribudsjetter.</string>
+    <string name="budget_threshold">Varselgrense</string>
+    <string name="settings_budget_threshold_desc">Varsle meg når jeg når %1$d%% av et kategoribudsjett.</string>
+
+    <string name="settings_language">Språk</string>
+    <string name="settings_language_description">Velg ditt foretrukne språk for appen.</string>
+    <string name="settings_english">Engelsk</string>
+    <string name="settings_portuguese">Portugisisk</string>
+
+    <string name="settings_data_management">Databehandling</string>
+    <string name="settings_data_management_description">Administrer dine lagrede data og eksporter.</string>
+    <string name="settings_export_data">Eksporter data (CSV)</string>
+    <string name="settings_clear_data">Slett alle data</string>
+    <string name="settings_clear_data_warning">Er du sikker? Dette vil slette alle transaksjoner og kategorier. Denne handlingen kan ikke angres.</string>
+    <string name="settings_confirm">Bekreft</string>
+    <string name="settings_cancel">Avbryt</string>
+
+    <string name="settings_about">Om</string>
+    <string name="settings_version">Versjon</string>
+    <string name="settings_developer">Utviklet av Anderson P.S.</string>
+    <string name="settings_privacy_policy">Personvernregler</string>
+    <string name="settings_terms_of_service">Brukervilkår</string>
+
+    <!-- Categories Screen -->
     <string name="financial_structure">FINANSIELL STRUKTUR</string>
     <string name="organize_flows">Organiser strømmene dine med presisjon.</string>
     <string name="no_categories_yet_desc">Ingen kategorier ennå. Opprett din første!</string>
+
+    <!-- Categories -->
+    <string name="category_food">Mat</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_rent">Leie</string>
+    <string name="category_salary">Lønn</string>
+    <string name="category_freelance">Frilans</string>
+    <string name="category_investments">Investeringer</string>
+    <string name="category_gifts">Gaver</string>
+    <string name="category_bonus">Bonus</string>
+    <string name="category_refund">Refusjon</string>
+    <string name="category_health">Helse</string>
+    <string name="category_education">Utdanning</string>
+    <string name="category_leisure">Fritid</string>
+
+    <!-- Category Subtitles -->
     <string name="subtitle_food">Restauranter, barer, dagligvarer</string>
     <string name="subtitle_transport">Drivstoff, taxi, kollektivtransport</string>
     <string name="subtitle_shopping">Klær, elektronikk, hobbyer</string>
@@ -41,6 +108,8 @@
     <string name="subtitle_bonus">Årsbonus, ytelse, insentiver</string>
     <string name="subtitle_refund">Skatt, returer, refusjoner</string>
     <string name="subtitle_generic">Administrer din %1$s strøm</string>
+
+    <!-- Add Transaction Screen -->
     <string name="amount_label">BELØP</string>
     <string name="category_label">KATEGORI</string>
     <string name="title_label">TITTEL</string>
@@ -48,11 +117,19 @@
     <string name="date_label">DATO</string>
     <string name="note_label">VALGFRI MERKNAD</string>
     <string name="note_placeholder">Legg til flere detaljer...</string>
+    <string name="attachment_label">VEDLEGG (FAKTURA/KVITTERING)</string>
+    <string name="add_attachment">Legg til vedlegg</string>
+    <string name="remove_attachment">Fjern vedlegg</string>
+    <string name="attachment_added">Vedlegg lagt til: %1$s</string>
     <string name="sync_active">Automatisk budsjettsynkronisering aktiv</string>
     <string name="save_transaction">Lagre transaksjon</string>
+
+    <!-- Errors -->
     <string name="error_amount_required">Beløp er påkrevd</string>
     <string name="error_invalid_amount">Ugyldig beløp</string>
     <string name="error_title_required">Tittel er påkrevd</string>
+
+    <!-- Transactions Screen -->
     <string name="search_placeholder">Søk i transaksjoner...</string>
     <string name="no_transactions_found">Ingen transaksjoner funnet.</string>
     <string name="filters_title">Filter</string>
@@ -66,22 +143,92 @@
     <string name="today">I DAG</string>
     <string name="yesterday">I GÅR</string>
     <string name="filter_icon_desc">Filtrer</string>
+
+    <!-- Onboarding Screen -->
     <string name="welcome_title">Velkommen til Cashly!</string>
     <string name="personalize_title">Personliggjør opplevelsen din</string>
     <string name="choose_currency_desc">Først, velg din foretrukne valuta.</string>
     <string name="choose_theme_desc">Nå, velg ditt foretrukne tema.</string>
     <string name="continue_btn">Fortsett</string>
     <string name="get_started_btn">Kom i gang</string>
+
+    <!-- Add Category Screen -->
     <string name="new_category_title">Ny kategori</string>
     <string name="create_category_btn">Opprett kategori</string>
     <string name="tap_to_change_icon">Trykk for å endre ikon</string>
     <string name="category_name_label">Kategorinavn</string>
     <string name="category_name_placeholder">f.eks. Månedlig leie</string>
+    <string name="monthly_budget_label">Månedlig budsjett (valgfritt)</string>
     <string name="brand_color_label">Merkevarefarge</string>
+
+    <!-- Splash Screen -->
     <string name="secure_finance">SIKKER ØKONOMI</string>
     <string name="loading">Laster...</string>
+
     <string name="edit_budget_title">Rediger budsjett: %1$s</string>
     <string name="amount">Beløp</string>
     <string name="save">Lagre</string>
     <string name="cancel">Avbryt</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">MÅNEDLIGE BUDSJETTER</string>
+    <string name="spending_by_category">FORBRUK PER KATEGORI</string>
+    <string name="financial_evolution">ØKONOMISK UTVIKLING</string>
+    <string name="general_category">Generelt</string>
+    <string name="unknown_error">Ukjent feil</string>
+    <string name="settings_security">Sikkerhet</string>
+    <string name="settings_security_desc">Beskytt dine data med biometri.</string>
+    <string name="lock_with_biometrics">Lås med biometri</string>
+    <string name="export_subject">Cashly Eksport av økonomiske data</string>
+    <string name="export_data_chooser">Eksporter data</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Daglige påmindelser</string>
+    <string name="notification_channel_desc">Daglige økonomiske påmindelser og oppdateringer.</string>
+
+    <string name="notification_morning_title">Morgen-oppdatering</string>
+    <string name="notification_morning_body">Sjekk økonomien din for dagen!</string>
+
+    <string name="notification_afternoon_title">Ettermiddags-oppdatering</string>
+    <string name="notification_afternoon_body">Hvordan går det med budsjettet ditt?</string>
+
+    <string name="notification_evening_title">Kvelds-oppdatering</string>
+    <string name="notification_evening_body">Ikke glem å logge dine siste transaksjoner!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Generer rapport</string>
+    <string name="monthly_report_title">Månedlig rapport: %1$s %2$d</string>
+    <string name="powered_by">LEVERT AV</string>
+    <string name="report_generated_successfully">Rapporten ble generert!</string>
+    <string name="total_income">Total inntekt</string>
+    <string name="total_expenses">Totale utgifter</string>
+    <string name="net_balance">Netto saldo</string>
+
+    <string name="pdf_confidential">KONFIDENSIELT DOKUMENT</string>
+    <string name="pdf_executive_summary">SAMMENDRAG</string>
+    <string name="pdf_expense_distribution">FORDELING AV UTGIFTER</string>
+    <string name="pdf_total_outflow">TOTAL UTSTRØMMING</string>
+    <string name="pdf_others">Andre</string>
+    <string name="pdf_category_allocation">KATEGORIALOKERING</string>
+    <string name="pdf_top_expenses">STØRSTE UTGIFTER I PERIODEN</string>
+    <string name="pdf_date">DATO</string>
+    <string name="pdf_description">TRANSAKSJONSBESKRIVELSE</string>
+    <string name="pdf_category">KATEGORI</string>
+    <string name="pdf_net_value">NETTOVERDI</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Cashly-sikkerhet</string>
+    <string name="biometric_subtitle">Vennligst autentiser for å åpne appen</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Forrige måned</string>
+    <string name="nav_next_month">Neste måned</string>
+    <string name="budget_placeholder">f.eks. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Gjentakende transaksjon</string>
+    <string name="daily">Daglig</string>
+    <string name="weekly">Ukentlig</string>
+    <string name="monthly">Månedlig</string>
+    <string name="yearly">Årlig</string>
 </resources>

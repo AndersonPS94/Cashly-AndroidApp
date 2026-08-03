@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Cashly</string>
+
+    <!-- Dashboard -->
     <string name="settings">Настройки</string>
     <string name="add">Добавить</string>
     <string name="recent_transactions">Последние транзакции</string>
@@ -7,18 +9,28 @@
     <string name="no_transactions_yet">Транзакций пока нет</string>
     <string name="error">Ошибка</string>
     <string name="nothing_here_yet">Здесь пока ничего нет</string>
+
+    <!-- Navigation -->
     <string name="nav_dashboard">Главная</string>
     <string name="nav_transactions">Активность</string>
     <string name="nav_categories">Категории</string>
     <string name="nav_settings">Настройки</string>
+    <string name="back">Назад</string>
+    <string name="show_balance_desc">Показать баланс</string>
+    <string name="hide_balance_desc">Скрыть баланс</string>
+
     <string name="splash">Заставка</string>
     <string name="welcome">Добро пожаловать</string>
     <string name="add_transaction">Добавить транзакцию</string>
     <string name="add_category">Добавить категорию</string>
+
+    <!-- Balance Card -->
     <string name="total_balance">ОБЩИЙ БАЛАНС</string>
     <string name="income">Доход</string>
     <string name="expenses">Расход</string>
     <string name="delete">Удалить</string>
+
+    <!-- Settings Screen -->
     <string name="preferred_currency">Предпочтительная валюта</string>
     <string name="currency_description">Выберите валюту для всех ваших транзакций и курсов обмена.</string>
     <string name="app_theme">Тема приложения</string>
@@ -26,10 +38,65 @@
     <string name="system_default">Системная тема</string>
     <string name="light_mode">Светлая тема</string>
     <string name="dark_mode">Темная тема</string>
-    <string name="back">Назад</string>
+    <string name="settings_back">Назад</string>
+
+    <!-- New Settings -->
+    <string name="settings_display">Дисплей</string>
+    <string name="settings_display_description">Настройте внешний вид вашей панели управления.</string>
+    <string name="settings_show_balance">Показывать общий баланс</string>
+    <string name="settings_show_balance_desc">Переключить видимость вашего общего баланса на панели управления.</string>
+    <string name="settings_mask_sensitive_info">Маскировать конфиденциальную информацию</string>
+    <string name="settings_mask_sensitive_info_desc">Скрывать значения при создании скриншотов или в режиме многозадачности.</string>
+
+    <string name="settings_notifications">Уведомления</string>
+    <string name="settings_notifications_description">Будьте в курсе вашей финансовой активности.</string>
+    <string name="settings_enable_notifications">Включить уведомления</string>
+
+    <string name="settings_budgeting">Бюджетирование</string>
+    <string name="settings_budgeting_description">Установите правила для бюджетов ваших категорий.</string>
+    <string name="budget_threshold">Порог предупреждения</string>
+    <string name="settings_budget_threshold_desc">Уведомлять меня при достижении %1$d%% бюджета категории.</string>
+
+    <string name="settings_language">Язык</string>
+    <string name="settings_language_description">Выберите предпочтительный язык для приложения.</string>
+    <string name="settings_english">Английский</string>
+    <string name="settings_portuguese">Португальский</string>
+
+    <string name="settings_data_management">Управление данными</string>
+    <string name="settings_data_management_description">Управляйте сохраненными данными и экспортом.</string>
+    <string name="settings_export_data">Экспорт данных (CSV)</string>
+    <string name="settings_clear_data">Очистить все данные</string>
+    <string name="settings_clear_data_warning">Вы уверены? Это удалит все транзакции и категории. Это действие нельзя отменить.</string>
+    <string name="settings_confirm">Подтвердить</string>
+    <string name="settings_cancel">Отмена</string>
+
+    <string name="settings_about">О приложении</string>
+    <string name="settings_version">Версия</string>
+    <string name="settings_developer">Разработано Anderson P.S.</string>
+    <string name="settings_privacy_policy">Политика конфиденциальности</string>
+    <string name="settings_terms_of_service">Условия использования</string>
+
+    <!-- Categories Screen -->
     <string name="financial_structure">ФИНАНСОВАЯ СТРУКТУРА</string>
     <string name="organize_flows">Организуйте свои потоки с точностью.</string>
     <string name="no_categories_yet_desc">Категорий пока нет. Создайте свою первую!</string>
+
+    <!-- Categories -->
+    <string name="category_food">Еда</string>
+    <string name="category_transport">Транспорт</string>
+    <string name="category_shopping">Покупки</string>
+    <string name="category_rent">Аренда</string>
+    <string name="category_salary">Зарплата</string>
+    <string name="category_freelance">Фриланс</string>
+    <string name="category_investments">Инвестиции</string>
+    <string name="category_gifts">Подарки</string>
+    <string name="category_bonus">Бонус</string>
+    <string name="category_refund">Возврат</string>
+    <string name="category_health">Здоровье</string>
+    <string name="category_education">Образование</string>
+    <string name="category_leisure">Досуг</string>
+
+    <!-- Category Subtitles -->
     <string name="subtitle_food">Рестораны, бары, продукты</string>
     <string name="subtitle_transport">Топливо, такси, общественный транспорт</string>
     <string name="subtitle_shopping">Одежда, электроника, хобби</string>
@@ -41,6 +108,8 @@
     <string name="subtitle_bonus">Годовой бонус, показатели, поощрения</string>
     <string name="subtitle_refund">Налоги, возврат покупок, возмещения</string>
     <string name="subtitle_generic">Управляйте потоком %1$s</string>
+
+    <!-- Add Transaction Screen -->
     <string name="amount_label">СУММА</string>
     <string name="category_label">КАТЕГОРИЯ</string>
     <string name="title_label">НАЗВАНИЕ</string>
@@ -48,11 +117,19 @@
     <string name="date_label">ДАТА</string>
     <string name="note_label">ДОПОЛНИТЕЛЬНАЯ ЗАМЕТКА</string>
     <string name="note_placeholder">Добавьте дополнительные детали...</string>
+    <string name="attachment_label">ВЛОЖЕНИЕ (СЧЕТ/ЧЕК)</string>
+    <string name="add_attachment">Добавить вложение</string>
+    <string name="remove_attachment">Удалить вложение</string>
+    <string name="attachment_added">Вложение добавлено: %1$s</string>
     <string name="sync_active">Автоматическая синхронизация бюджета активна</string>
     <string name="save_transaction">Сохранить транзакцию</string>
+
+    <!-- Errors -->
     <string name="error_amount_required">Сумма обязательна</string>
     <string name="error_invalid_amount">Неверная сумма</string>
     <string name="error_title_required">Название обязательно</string>
+
+    <!-- Transactions Screen -->
     <string name="search_placeholder">Поиск транзакций...</string>
     <string name="no_transactions_found">Транзакции не найдены.</string>
     <string name="filters_title">Фильтры</string>
@@ -66,22 +143,92 @@
     <string name="today">СЕГОДНЯ</string>
     <string name="yesterday">ВЧЕРА</string>
     <string name="filter_icon_desc">Фильтр</string>
+
+    <!-- Onboarding Screen -->
     <string name="welcome_title">Добро пожаловать в Cashly!</string>
     <string name="personalize_title">Персонализируйте свой опыт</string>
     <string name="choose_currency_desc">Сначала выберите предпочтительную валюту.</string>
     <string name="choose_theme_desc">Теперь выберите предпочтительную тему.</string>
     <string name="continue_btn">Продолжить</string>
     <string name="get_started_btn">Начать</string>
+
+    <!-- Add Category Screen -->
     <string name="new_category_title">Новая категория</string>
     <string name="create_category_btn">Создать категорию</string>
     <string name="tap_to_change_icon">Нажмите, чтобы изменить иконку</string>
     <string name="category_name_label">Название категории</string>
     <string name="category_name_placeholder">например, Ежемесячная аренда</string>
+    <string name="monthly_budget_label">Месячный бюджет (опционально)</string>
     <string name="brand_color_label">Цвет бренда</string>
+
+    <!-- Splash Screen -->
     <string name="secure_finance">БЕЗОПАСНЫЕ ФИНАНСЫ</string>
     <string name="loading">Загрузка...</string>
+
     <string name="edit_budget_title">Редактировать бюджет: %1$s</string>
     <string name="amount">Сумма</string>
     <string name="save">Сохранить</string>
     <string name="cancel">Отмена</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">МЕСЯЧНЫЕ БЮДЖЕТЫ</string>
+    <string name="spending_by_category">РАСХОДЫ ПО КАТЕГОРИЯМ</string>
+    <string name="financial_evolution">ФИНАНСОВАЯ ЭВОЛЮЦИЯ</string>
+    <string name="general_category">Общая</string>
+    <string name="unknown_error">Неизвестная ошибка</string>
+    <string name="settings_security">Безопасность</string>
+    <string name="settings_security_desc">Защитите свои данные с помощью биометрии.</string>
+    <string name="lock_with_biometrics">Блокировка по биометрии</string>
+    <string name="export_subject">Экспорт финансовых данных Cashly</string>
+    <string name="export_data_chooser">Экспорт данных</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Ежедневные напоминания</string>
+    <string name="notification_channel_desc">Ежедневные финансовые напоминания и обновления.</string>
+
+    <string name="notification_morning_title">Утреннее обновление</string>
+    <string name="notification_morning_body">Проверьте свои финансы на сегодня!</string>
+
+    <string name="notification_afternoon_title">Дневное обновление</string>
+    <string name="notification_afternoon_body">Как обстоят дела с вашим бюджетом?</string>
+
+    <string name="notification_evening_title">Вечернее обновление</string>
+    <string name="notification_evening_body">Не забудьте записать свои последние транзакции!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Сформировать отчет</string>
+    <string name="monthly_report_title">Месячный отчет: %1$s %2$d</string>
+    <string name="powered_by">ПРИ ПОДДЕРЖКЕ</string>
+    <string name="report_generated_successfully">Отчет успешно сформирован!</string>
+    <string name="total_income">Общий доход</string>
+    <string name="total_expenses">Общие расходы</string>
+    <string name="net_balance">Чистый баланс</string>
+
+    <string name="pdf_confidential">КОНФИДЕНЦИАЛЬНЫЙ ДОКУМЕНТ</string>
+    <string name="pdf_executive_summary">КРАТКИЙ ОБЗОР</string>
+    <string name="pdf_expense_distribution">РАСПРЕДЕЛЕНИЕ РАСХОДОВ</string>
+    <string name="pdf_total_outflow">ОБЩИЙ ОТТОК</string>
+    <string name="pdf_others">Прочее</string>
+    <string name="pdf_category_allocation">РАСПРЕДЕЛЕНИЕ ПО КАТЕГОРИЯМ</string>
+    <string name="pdf_top_expenses">ГЛАВНЫЕ РАСХОДЫ ПЕРИОДА</string>
+    <string name="pdf_date">ДАТА</string>
+    <string name="pdf_description">ОПИСАНИЕ ТРАНЗАКЦИИ</string>
+    <string name="pdf_category">КАТЕГОРИЯ</string>
+    <string name="pdf_net_value">ЧИСТАЯ СТОИМОСТЬ</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Безопасность Cashly</string>
+    <string name="biometric_subtitle">Пожалуйста, авторизуйтесь для входа в приложение</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Предыдущий месяц</string>
+    <string name="nav_next_month">Следующий месяц</string>
+    <string name="budget_placeholder">например, 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Повторяющаяся транзакция</string>
+    <string name="daily">Ежедневно</string>
+    <string name="weekly">Еженедельно</string>
+    <string name="monthly">Ежемесячно</string>
+    <string name="yearly">Ежегодно</string>
 </resources>

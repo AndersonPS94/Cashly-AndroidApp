@@ -84,4 +84,66 @@
     <string name="amount">Halaga</string>
     <string name="save">I-save</string>
     <string name="cancel">Kanselahin</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">MGA BUWANANG BUDGET</string>
+    <string name="spending_by_category">GASTOS AYON SA KATEGORYA</string>
+    <string name="financial_evolution">EBOLUSYON NG PINANSYAL</string>
+    <string name="general_category">Pangkalahatan</string>
+    <string name="unknown_error">Hindi kilalang error</string>
+    <string name="settings_security">Seguridad</string>
+    <string name="settings_security_desc">Protektahan ang iyong data gamit ang biometrics.</string>
+    <string name="lock_with_biometrics">I-lock gamit ang Biometrics</string>
+    <string name="export_subject">Export ng Data sa Pinansyal ng Cashly</string>
+    <string name="export_data_chooser">I-export ang Data</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Mga Pang-araw-araw na Paalala</string>
+    <string name="notification_channel_desc">Mga pang-araw-araw na paalala at update sa pinansyal.</string>
+
+    <string name="notification_morning_title">Update sa Umaga</string>
+    <string name="notification_morning_body">Suriin ang iyong pinansyal para sa araw na ito!</string>
+
+    <string name="notification_afternoon_title">Update sa Hapon</string>
+    <string name="notification_afternoon_body">Kumusta ang iyong budget?</string>
+
+    <string name="notification_evening_title">Update sa Gabi</string>
+    <string name="notification_evening_body">Huwag kalimutang i-log ang iyong mga huling transaksyon!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Gumawa ng Report</string>
+    <string name="monthly_report_title">Buwanang Report: %1$s %2$d</string>
+    <string name="powered_by">PINAPATAKBO NG</string>
+    <string name="report_generated_successfully">Matagumpay na nagawa ang report!</string>
+    <string name="total_income">Kabuuang Kita</string>
+    <string name="total_expenses">Kabuuang Gastos</string>
+    <string name="net_balance">Net na Balanse</string>
+
+    <string name="pdf_confidential">KUMPIDENSYAL NA DOKUMENTO</string>
+    <string name="pdf_executive_summary">EXECUTIVE SUMMARY</string>
+    <string name="pdf_expense_distribution">DISTRIBUSYON NG GASTOS</string>
+    <string name="pdf_total_outflow">KABUUANG OUTFLOW</string>
+    <string name="pdf_others">Iba pa</string>
+    <string name="pdf_category_allocation">ALOKASYON NG KATEGORYA</string>
+    <string name="pdf_top_expenses">PINAKAMALAKING GASTOS NG PERYODO</string>
+    <string name="pdf_date">PETSA</string>
+    <string name="pdf_description">DESKRIPSYON NG TRANSAKSYON</string>
+    <string name="pdf_category">KATEGORYA</string>
+    <string name="pdf_net_value">NET NA HALAGA</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Seguridad ng Cashly</string>
+    <string name="biometric_subtitle">Mangyaring mag-authenticate para mabuksan ang app</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Nakaraang Buwan</string>
+    <string name="nav_next_month">Susunod na Buwan</string>
+    <string name="budget_placeholder">hal. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Paulit-ulit na Transaksyon</string>
+    <string name="daily">Araw-araw</string>
+    <string name="weekly">Linggu-linggo</string>
+    <string name="monthly">Buwan-buwan</string>
+    <string name="yearly">Taun-taon</string>
 </resources>

@@ -84,4 +84,66 @@
     <string name="amount">Tutar</string>
     <string name="save">Kaydet</string>
     <string name="cancel">İptal</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">AYLIK BÜTÇELER</string>
+    <string name="spending_by_category">KATEGORİYE GÖRE HARCAMA</string>
+    <string name="financial_evolution">FİNANSAL GELİŞİM</string>
+    <string name="general_category">Genel</string>
+    <string name="unknown_error">Bilinmeyen hata</string>
+    <string name="settings_security">Güvenlik</string>
+    <string name="settings_security_desc">Verilerinizi biyometri ile koruyun.</string>
+    <string name="lock_with_biometrics">Biyometri ile Kilitle</string>
+    <string name="export_subject">Cashly Finansal Veri Dışa Aktarımı</string>
+    <string name="export_data_chooser">Veriyi Dışa Aktar</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Günlük Hatırlatıcılar</string>
+    <string name="notification_channel_desc">Günlük finansal hatırlatıcılar ve güncellemeler.</string>
+
+    <string name="notification_morning_title">Sabah Güncellemesi</string>
+    <string name="notification_morning_body">Bugün için finansal durumunuzu kontrol edin!</string>
+
+    <string name="notification_afternoon_title">Öğleden Sonra Güncellemesi</string>
+    <string name="notification_afternoon_body">Bütçeniz nasıl gidiyor?</string>
+
+    <string name="notification_evening_title">Akşam Güncellemesi</string>
+    <string name="notification_evening_body">Son işlemlerinizi kaydetmeyi unutmayın!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Rapor Oluştur</string>
+    <string name="monthly_report_title">Aylık Rapor: %1$s %2$d</string>
+    <string name="powered_by">DESTEKLEYEN</string>
+    <string name="report_generated_successfully">Rapor başarıyla oluşturuldu!</string>
+    <string name="total_income">Toplam Gelir</string>
+    <string name="total_expenses">Toplam Gider</string>
+    <string name="net_balance">Net Bakiye</string>
+
+    <string name="pdf_confidential">GİZLİ BELGE</string>
+    <string name="pdf_executive_summary">ÖZET</string>
+    <string name="pdf_expense_distribution">GİDER DAĞILIMI</string>
+    <string name="pdf_total_outflow">TOPLAM ÇIKIŞ</string>
+    <string name="pdf_others">Diğerleri</string>
+    <string name="pdf_category_allocation">KATEGORİ TAHSİSİ</string>
+    <string name="pdf_top_expenses">DÖNEMİN EN YÜKSEK GİDERLERİ</string>
+    <string name="pdf_date">TARİH</string>
+    <string name="pdf_description">İŞLEM AÇIKLAMASI</string>
+    <string name="pdf_category">KATEGORİ</string>
+    <string name="pdf_net_value">NET DEĞER</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Cashly Güvenliği</string>
+    <string name="biometric_subtitle">Uygulamayı açmak için lütfen kimliğinizi doğrulayın</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Önceki Ay</string>
+    <string name="nav_next_month">Sonraki Ay</string>
+    <string name="budget_placeholder">örn. 500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">Tekrarlanan İşlem</string>
+    <string name="daily">Günlük</string>
+    <string name="weekly">Haftalık</string>
+    <string name="monthly">Aylık</string>
+    <string name="yearly">Yıllık</string>
 </resources>

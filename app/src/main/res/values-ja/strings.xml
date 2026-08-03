@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Cashly</string>
+
+    <!-- Dashboard -->
     <string name="settings">設定</string>
     <string name="add">追加</string>
     <string name="recent_transactions">最近の取引</string>
@@ -7,18 +9,28 @@
     <string name="no_transactions_yet">まだ取引はありません</string>
     <string name="error">エラー</string>
     <string name="nothing_here_yet">ここにはまだ何もありません</string>
+
+    <!-- Navigation -->
     <string name="nav_dashboard">ホーム</string>
     <string name="nav_transactions">アクティビティ</string>
     <string name="nav_categories">カテゴリー</string>
     <string name="nav_settings">設定</string>
+    <string name="back">戻る</string>
+    <string name="show_balance_desc">残高を表示</string>
+    <string name="hide_balance_desc">残高を非表示</string>
+
     <string name="splash">スプラッシュ</string>
     <string name="welcome">ようこそ</string>
     <string name="add_transaction">取引を追加</string>
     <string name="add_category">カテゴリーを追加</string>
+
+    <!-- Balance Card -->
     <string name="total_balance">総残高</string>
     <string name="income">収入</string>
     <string name="expenses">支出</string>
     <string name="delete">削除</string>
+
+    <!-- Settings Screen -->
     <string name="preferred_currency">希望の通貨</string>
     <string name="currency_description">すべての取引と為替レートに使用する通貨を選択してください。</string>
     <string name="app_theme">アプリのテーマ</string>
@@ -26,10 +38,65 @@
     <string name="system_default">システムデフォルト</string>
     <string name="light_mode">ライトモード</string>
     <string name="dark_mode">ダークモード</string>
-    <string name="back">戻る</string>
+    <string name="settings_back">戻る</string>
+
+    <!-- New Settings -->
+    <string name="settings_display">表示</string>
+    <string name="settings_display_description">ダッシュボードの外観をカスタマイズします。</string>
+    <string name="settings_show_balance">総残高を表示</string>
+    <string name="settings_show_balance_desc">ダッシュボードの総残高の表示を切り替えます。</string>
+    <string name="settings_mask_sensitive_info">個人情報を隠す</string>
+    <string name="settings_mask_sensitive_info_desc">スクリーンショットやマルチタスク時に値を非表示にします。</string>
+
+    <string name="settings_notifications">通知</string>
+    <string name="settings_notifications_description">財務活動に関する最新情報を受け取ります。</string>
+    <string name="settings_enable_notifications">通知を有効にする</string>
+
+    <string name="settings_budgeting">予算管理</string>
+    <string name="settings_budgeting_description">カテゴリー予算のルールを設定します。</string>
+    <string name="budget_threshold">アラートしきい値</string>
+    <string name="settings_budget_threshold_desc">カテゴリー予算の%1$d%%に達したときに通知します。</string>
+
+    <string name="settings_language">言語</string>
+    <string name="settings_language_description">アプリで使用する言語を選択してください。</string>
+    <string name="settings_english">英語</string>
+    <string name="settings_portuguese">ポルトガル語</string>
+
+    <string name="settings_data_management">データ管理</string>
+    <string name="settings_data_management_description">保存されたデータとエクスポートを管理します。</string>
+    <string name="settings_export_data">データをエクスポート (CSV)</string>
+    <string name="settings_clear_data">すべてのデータを消去</string>
+    <string name="settings_clear_data_warning">本当によろしいですか？すべての取引とカテゴリーが削除されます。この操作は取り消せません。</string>
+    <string name="settings_confirm">確認</string>
+    <string name="settings_cancel">キャンセル</string>
+
+    <string name="settings_about">アプリについて</string>
+    <string name="settings_version">バージョン</string>
+    <string name="settings_developer">開発者: Anderson P.S.</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_terms_of_service">利用規約</string>
+
+    <!-- Categories Screen -->
     <string name="financial_structure">財務構造</string>
     <string name="organize_flows">収支を正確に管理しましょう。</string>
     <string name="no_categories_yet_desc">まだカテゴリーはありません。最初のカテゴリーを作成しましょう！</string>
+
+    <!-- Categories -->
+    <string name="category_food">食事</string>
+    <string name="category_transport">交通</string>
+    <string name="category_shopping">買い物</string>
+    <string name="category_rent">家賃</string>
+    <string name="category_salary">給与</string>
+    <string name="category_freelance">フリーランス</string>
+    <string name="category_investments">投資</string>
+    <string name="category_gifts">ギフト</string>
+    <string name="category_bonus">ボーナス</string>
+    <string name="category_refund">返金</string>
+    <string name="category_health">健康</string>
+    <string name="category_education">教育</string>
+    <string name="category_leisure">レジャー</string>
+
+    <!-- Category Subtitles -->
     <string name="subtitle_food">レストラン、バー、食料品</string>
     <string name="subtitle_transport">燃料、タクシー、公共交通機関</string>
     <string name="subtitle_shopping">衣類、電化製品、趣味</string>
@@ -41,6 +108,8 @@
     <string name="subtitle_bonus">年度末、パフォーマンス、インセンティブ</string>
     <string name="subtitle_refund">税金、返品、払い戻し</string>
     <string name="subtitle_generic">%1$sの収支を管理</string>
+
+    <!-- Add Transaction Screen -->
     <string name="amount_label">金額</string>
     <string name="category_label">カテゴリー</string>
     <string name="title_label">タイトル</string>
@@ -48,11 +117,19 @@
     <string name="date_label">日付</string>
     <string name="note_label">オプションのメモ</string>
     <string name="note_placeholder">詳細を追加...</string>
+    <string name="attachment_label">添付ファイル (領収書/レシート)</string>
+    <string name="add_attachment">添付ファイルを追加</string>
+    <string name="remove_attachment">添付ファイルを削除</string>
+    <string name="attachment_added">添付ファイルが追加されました: %1$s</string>
     <string name="sync_active">予算の自動同期が有効です</string>
     <string name="save_transaction">取引を保存</string>
+
+    <!-- Errors -->
     <string name="error_amount_required">金額は必須です</string>
     <string name="error_invalid_amount">金額が無効です</string>
     <string name="error_title_required">タイトルは必須です</string>
+
+    <!-- Transactions Screen -->
     <string name="search_placeholder">取引を検索...</string>
     <string name="no_transactions_found">取引が見つかりませんでした。</string>
     <string name="filters_title">フィルター</string>
@@ -66,22 +143,92 @@
     <string name="today">今日</string>
     <string name="yesterday">昨日</string>
     <string name="filter_icon_desc">フィルター</string>
+
+    <!-- Onboarding Screen -->
     <string name="welcome_title">Cashlyへようこそ！</string>
     <string name="personalize_title">体験をパーソナライズ</string>
     <string name="choose_currency_desc">まず、希望の通貨を選択してください。</string>
     <string name="choose_theme_desc">次に、希望のテーマを選択してください。</string>
     <string name="continue_btn">続行</string>
     <string name="get_started_btn">はじめる</string>
+
+    <!-- Add Category Screen -->
     <string name="new_category_title">新しいカテゴリー</string>
     <string name="create_category_btn">カテゴリーを作成</string>
     <string name="tap_to_change_icon">タップしてアイコンを変更</string>
     <string name="category_name_label">カテゴリー名</string>
     <string name="category_name_placeholder">例：毎月の家賃</string>
+    <string name="monthly_budget_label">月間予算 (任意)</string>
     <string name="brand_color_label">ブランドカラー</string>
+
+    <!-- Splash Screen -->
     <string name="secure_finance">安全な財務管理</string>
     <string name="loading">読み込み中...</string>
+
     <string name="edit_budget_title">予算を編集: %1$s</string>
     <string name="amount">金額</string>
     <string name="save">保存</string>
     <string name="cancel">キャンセル</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">月間予算</string>
+    <string name="spending_by_category">カテゴリー別の支出</string>
+    <string name="financial_evolution">資産推移</string>
+    <string name="general_category">全般</string>
+    <string name="unknown_error">不明なエラー</string>
+    <string name="settings_security">セキュリティ</string>
+    <string name="settings_security_desc">生体認証でデータを保護します。</string>
+    <string name="lock_with_biometrics">生体認証でロック</string>
+    <string name="export_subject">Cashly 財務データエクスポート</string>
+    <string name="export_data_chooser">データをエクスポート</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">デイリーリマインダー</string>
+    <string name="notification_channel_desc">毎日の財務リマインダーとアップデート。</string>
+
+    <string name="notification_morning_title">朝のアップデート</string>
+    <string name="notification_morning_body">今日の財務状況を確認しましょう！</string>
+
+    <string name="notification_afternoon_title">昼のアップデート</string>
+    <string name="notification_afternoon_body">予算の状況はどうですか？</string>
+
+    <string name="notification_evening_title">夜のアップデート</string>
+    <string name="notification_evening_body">最後の取引を記録するのをお忘れなく！</string>
+
+    <!-- Report -->
+    <string name="generate_report">レポートを作成</string>
+    <string name="monthly_report_title">月間レポート: %1$s %2$d</string>
+    <string name="powered_by">POWERED BY</string>
+    <string name="report_generated_successfully">レポートが正常に作成されました！</string>
+    <string name="total_income">総収入</string>
+    <string name="total_expenses">総支出</string>
+    <string name="net_balance">純収支</string>
+
+    <string name="pdf_confidential">機密文書</string>
+    <string name="pdf_executive_summary">エグゼクティブサマリー</string>
+    <string name="pdf_expense_distribution">支出の内訳</string>
+    <string name="pdf_total_outflow">総流出額</string>
+    <string name="pdf_others">その他</string>
+    <string name="pdf_category_allocation">カテゴリー別配分</string>
+    <string name="pdf_top_expenses">期間中の主な支出</string>
+    <string name="pdf_date">日付</string>
+    <string name="pdf_description">取引内容</string>
+    <string name="pdf_category">カテゴリー</string>
+    <string name="pdf_net_value">正味価格</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Cashly セキュリティ</string>
+    <string name="biometric_subtitle">アプリを開くには認証してください</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">前月</string>
+    <string name="nav_next_month">次月</string>
+    <string name="budget_placeholder">例：500.00</string>
+
+    <!-- Recurring Transactions -->
+    <string name="recurring_transaction">定期的な取引</string>
+    <string name="daily">毎日</string>
+    <string name="weekly">毎週</string>
+    <string name="monthly">毎月</string>
+    <string name="yearly">毎年</string>
 </resources>
