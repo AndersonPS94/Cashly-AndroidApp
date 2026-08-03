@@ -90,8 +90,8 @@ class MainActivity : FragmentActivity() {
                 if (isBiometricEnabled) {
                     biometricAuthenticator.authenticate(
                         activity = this@MainActivity,
-                        title = "Cashly Security",
-                        subtitle = "Please authenticate to open the app",
+                        title = context.getString(R.string.biometric_title),
+                        subtitle = context.getString(R.string.biometric_subtitle),
                         onSuccess = { isAuthenticated = true },
                         onError = { /* Handle error */ },
                         onFailed = { /* Failed attempt */ }

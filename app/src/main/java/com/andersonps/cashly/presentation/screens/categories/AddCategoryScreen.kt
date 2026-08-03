@@ -233,7 +233,7 @@ fun AddCategoryScreen(
             TextField(
                 value = budget,
                 onValueChange = { if (it.all { char -> char.isDigit() || char == '.' }) budget = it },
-                placeholder = { Text("e.g. 500.00", color = Color.LightGray) },
+                placeholder = { Text(stringResource(R.string.budget_placeholder), color = Color.LightGray) },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),

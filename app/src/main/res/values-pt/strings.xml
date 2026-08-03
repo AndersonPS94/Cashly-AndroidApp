@@ -194,4 +194,33 @@
 
     <string name="notification_evening_title">Atualização da Noite</string>
     <string name="notification_evening_body">Não se esqueça de registrar suas últimas transações!</string>
+    <!-- Report -->
+    <string name="generate_report">Gerar Relatório</string>
+    <string name="monthly_report_title">Relatório Mensal: %1$s %2$d</string>
+    <string name="powered_by">POWERED BY</string>
+    <string name="report_generated_successfully">Relatório gerado com sucesso!</string>
+    <string name="total_income">Receita Total</string>
+    <string name="total_expenses">Despesa Total</string>
+    <string name="net_balance">Saldo Líquido</string>
+
+    <string name="pdf_confidential">DOCUMENTO CONFIDENCIAL</string>
+    <string name="pdf_executive_summary">RESUMO EXECUTIVO</string>
+    <string name="pdf_expense_distribution">DISTRIBUIÇÃO DE DESPESAS</string>
+    <string name="pdf_total_outflow">SAÍDA TOTAL</string>
+    <string name="pdf_others">Outros</string>
+    <string name="pdf_category_allocation">ALOCAÇÃO POR CATEGORIA</string>
+    <string name="pdf_top_expenses">MAIORES DESPESAS DO PERÍODO</string>
+    <string name="pdf_date">DATA</string>
+    <string name="pdf_description">DESCRIÇÃO DA TRANSAÇÃO</string>
+    <string name="pdf_category">CATEGORIA</string>
+    <string name="pdf_net_value">VALOR LÍQUIDO</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Segurança Cashly</string>
+    <string name="biometric_subtitle">Por favor, autentique-se para abrir o app</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Mês Anterior</string>
+    <string name="nav_next_month">Próximo Mês</string>
+    <string name="budget_placeholder">ex. 500.00</string>
 </resources>

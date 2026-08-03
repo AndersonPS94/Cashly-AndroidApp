@@ -9,6 +9,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
@@ -256,7 +258,11 @@ fun MonthSelector(
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 onPrevious()
             }) {
-                Text("<", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.nav_prev_month),
+                    tint = MaterialTheme.colorScheme.onSurface
+                )
             }
             AnimatedContent(
                 targetState = currentMonth,
@@ -284,7 +290,11 @@ fun MonthSelector(
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 onNext()
             }) {
-                Text(">", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowForward,
+                    contentDescription = stringResource(R.string.nav_next_month),
+                    tint = MaterialTheme.colorScheme.onSurface
+                )
             }
         }
     }

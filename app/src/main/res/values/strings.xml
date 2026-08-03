@@ -203,4 +203,25 @@
     <string name="total_income">Total Income</string>
     <string name="total_expenses">Total Expenses</string>
     <string name="net_balance">Net Balance</string>
+
+    <string name="pdf_confidential">CONFIDENTIAL DOCUMENT</string>
+    <string name="pdf_executive_summary">EXECUTIVE SUMMARY</string>
+    <string name="pdf_expense_distribution">EXPENSE DISTRIBUTION</string>
+    <string name="pdf_total_outflow">TOTAL OUTFLOW</string>
+    <string name="pdf_others">Others</string>
+    <string name="pdf_category_allocation">CATEGORY ALLOCATION</string>
+    <string name="pdf_top_expenses">TOP EXPENSES OF THE PERIOD</string>
+    <string name="pdf_date">DATE</string>
+    <string name="pdf_description">TRANSACTION DESCRIPTION</string>
+    <string name="pdf_category">CATEGORY</string>
+    <string name="pdf_net_value">NET VALUE</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Cashly Security</string>
+    <string name="biometric_subtitle">Please authenticate to open the app</string>
+
+    <!-- Misc -->
+    <string name="nav_prev_month">Previous Month</string>
+    <string name="nav_next_month">Next Month</string>
+    <string name="budget_placeholder">e.g. 500.00</string>
 </resources>

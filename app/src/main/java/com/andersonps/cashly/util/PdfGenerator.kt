@@ -98,7 +98,7 @@ class PdfGenerator(private val context: Context) {
         paint.color = primaryGreen
         paint.textSize = 18f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        val titleText = "Relatório Mensal Financeiro"
+        val titleText = context.getString(R.string.monthly_report_title)
         val titleWidth = paint.measureText(titleText)
         canvas.drawText(titleText, pageWidth - margin - titleWidth, startY + 15f, paint)
 
@@ -118,7 +118,7 @@ class PdfGenerator(private val context: Context) {
         paint.textSize = 8f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         paint.color = Color.LTGRAY
-        canvas.drawText("DOCUMENTO CONFIDENCIAL", margin, startY + logoSize + 15f, paint)
+        canvas.drawText(context.getString(R.string.pdf_confidential), margin, startY + logoSize + 15f, paint)
 
         return startY + 80f
     }
@@ -131,7 +131,7 @@ class PdfGenerator(private val context: Context) {
         balance: Double,
         startY: Float
     ): Float {
-        val sectionTitle = "RESUMO EXECUTIVO"
+        val sectionTitle = context.getString(R.string.pdf_executive_summary)
         paint.color = primaryGreen
         paint.textSize = 12f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
@@ -142,11 +142,11 @@ class PdfGenerator(private val context: Context) {
         val cardY = startY + 10f
 
         // SALDO TOTAL
-        drawSummaryCard(canvas, paint, "SALDO TOTAL", balance, margin, cardY, cardWidth, cardHeight, if (balance >= 0) incomeGreen else expenseRed)
+        drawSummaryCard(canvas, paint, context.getString(R.string.net_balance), balance, margin, cardY, cardWidth, cardHeight, if (balance >= 0) incomeGreen else expenseRed)
         // ENTRADAS
-        drawSummaryCard(canvas, paint, "ENTRADAS", income, margin + cardWidth + 10f, cardY, cardWidth, cardHeight, Color.BLACK)
+        drawSummaryCard(canvas, paint, context.getString(R.string.total_income), income, margin + cardWidth + 10f, cardY, cardWidth, cardHeight, Color.BLACK)
         // SAÍDAS
-        drawSummaryCard(canvas, paint, "SAÍDAS", expense, margin + 2 * (cardWidth + 10f), cardY, cardWidth, cardHeight, expenseRed)
+        drawSummaryCard(canvas, paint, context.getString(R.string.total_expenses), expense, margin + 2 * (cardWidth + 10f), cardY, cardWidth, cardHeight, expenseRed)
 
         return cardY + cardHeight + 40f
     }
@@ -195,7 +195,7 @@ class PdfGenerator(private val context: Context) {
         paint.color = primaryGreen
         paint.textSize = 12f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        canvas.drawText("DISTRIBUIÇÃO DE DESPESAS", margin, startY, paint)
+        canvas.drawText(context.getString(R.string.pdf_expense_distribution), margin, startY, paint)
 
         val chartSize = 120f
         val chartX = margin + (contentWidth / 2f) - (chartSize / 2f)
@@ -227,7 +227,7 @@ class PdfGenerator(private val context: Context) {
         paint.color = neutralGray
         paint.textSize = 8f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        canvas.drawText("SAÍDA TOTAL", chartX + chartSize / 2f, chartY + chartSize / 2f - 5f, paint)
+        canvas.drawText(context.getString(R.string.pdf_total_outflow), chartX + chartSize / 2f, chartY + chartSize / 2f - 5f, paint)
         
         paint.color = Color.BLACK
         paint.textSize = 10f
@@ -252,7 +252,7 @@ class PdfGenerator(private val context: Context) {
             paint.textSize = 8f
             paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
             val percentage = if (totalExpense > 0) (pair.second / totalExpense * 100).toInt() else 0
-            val label = "${category?.name ?: "Outros"}: $percentage%"
+            val label = "${category?.name ?: context.getString(R.string.pdf_others)}: $percentage%"
             canvas.drawText(label, itemX + 15f, itemY, paint)
         }
 
@@ -270,12 +270,12 @@ class PdfGenerator(private val context: Context) {
         paint.color = primaryGreen
         paint.textSize = 12f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        canvas.drawText("ALOCAÇÃO POR CATEGORIA", margin, startY, paint)
+        canvas.drawText(context.getString(R.string.pdf_category_allocation), margin, startY, paint)
 
         var currentY = startY + 20f
         expensesByCategory.take(5).forEach { pair ->
             val category = categories.find { it.id == pair.first }
-            val name = category?.name ?: "Outros"
+            val name = category?.name ?: context.getString(R.string.pdf_others)
             val amount = pair.second
             
             paint.color = Color.BLACK
@@ -315,7 +315,7 @@ class PdfGenerator(private val context: Context) {
         paint.color = primaryGreen
         paint.textSize = 12f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        canvas.drawText("MAIORES DESPESAS DO PERÍODO", margin, startY, paint)
+        canvas.drawText(context.getString(R.string.pdf_top_expenses), margin, startY, paint)
 
         val tableY = startY + 15f
         val colDate = margin
@@ -330,11 +330,11 @@ class PdfGenerator(private val context: Context) {
         paint.color = neutralGray
         paint.textSize = 8f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        canvas.drawText("DATA", colDate + 5f, tableY + 16f, paint)
-        canvas.drawText("DESCRIÇÃO DA TRANSAÇÃO", colDesc + 5f, tableY + 16f, paint)
-        canvas.drawText("CATEGORIA", colCat + 5f, tableY + 16f, paint)
+        canvas.drawText(context.getString(R.string.pdf_date), colDate + 5f, tableY + 16f, paint)
+        canvas.drawText(context.getString(R.string.pdf_description), colDesc + 5f, tableY + 16f, paint)
+        canvas.drawText(context.getString(R.string.pdf_category), colCat + 5f, tableY + 16f, paint)
         paint.textAlign = Paint.Align.RIGHT
-        canvas.drawText("VALOR LÍQUIDO", colValue - 5f, tableY + 16f, paint)
+        canvas.drawText(context.getString(R.string.pdf_net_value), colValue - 5f, tableY + 16f, paint)
         paint.textAlign = Paint.Align.LEFT
 
         var currentY = tableY + 40f
@@ -355,7 +355,7 @@ class PdfGenerator(private val context: Context) {
 
             // Category Pill
             val cat = categories.find { it.id == tx.categoryId }
-            val catName = cat?.name ?: "Geral"
+            val catName = cat?.name ?: context.getString(R.string.general_category)
             val catWidth = paint.measureText(catName) + 12f
             val pillRect = RectF(colCat + 5f, currentY - 10f, colCat + 5f + catWidth, currentY + 4f)
             paint.color = pillBg
@@ -380,7 +380,7 @@ class PdfGenerator(private val context: Context) {
         paint.color = Color.LTGRAY
         paint.textSize = 10f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        val text = "POWERED BY"
+        val text = context.getString(R.string.powered_by)
         val textWidth = paint.measureText(text)
         
         val centerX = pageWidth / 2f
