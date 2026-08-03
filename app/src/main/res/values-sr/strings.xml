@@ -80,4 +80,8 @@
     <string name="brand_color_label">Боја бренда</string>
     <string name="secure_finance">СИГУРНЕ ФИНАНСИЈЕ</string>
     <string name="loading">Учитавање...</string>
+    <string name="edit_budget_title">Уреди буџет: %1$s</string>
+    <string name="amount">Износ</string>
+    <string name="save">Сачувај</string>
+    <string name="cancel">Откажи</string>
 </resources>

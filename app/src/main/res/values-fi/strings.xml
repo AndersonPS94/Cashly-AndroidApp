@@ -80,4 +80,8 @@
     <string name="brand_color_label">Brändin väri</string>
     <string name="secure_finance">TURVALLINEN TALOUS</string>
     <string name="loading">Ladataan...</string>
+    <string name="edit_budget_title">Muokkaa budjettia: %1$s</string>
+    <string name="amount">Summa</string>
+    <string name="save">Tallenna</string>
+    <string name="cancel">Peruuta</string>
 </resources>

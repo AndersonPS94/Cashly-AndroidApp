@@ -80,4 +80,8 @@
     <string name="brand_color_label">Couleur de la Marque</string>
     <string name="secure_finance">FINANCE SÉCURISÉE</string>
     <string name="loading">Chargement...</string>
+    <string name="edit_budget_title">Modifier le budget : %1$s</string>
+    <string name="amount">Montant</string>
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
 </resources>

@@ -80,4 +80,8 @@
     <string name="brand_color_label">Цвет бренда</string>
     <string name="secure_finance">БЕЗОПАСНЫЕ ФИНАНСЫ</string>
     <string name="loading">Загрузка...</string>
+    <string name="edit_budget_title">Редактировать бюджет: %1$s</string>
+    <string name="amount">Сумма</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
 </resources>

@@ -194,4 +194,13 @@
 
     <string name="notification_evening_title">Evening Update</string>
     <string name="notification_evening_body">Don\'t forget to log your last transactions!</string>
+
+    <!-- Report -->
+    <string name="generate_report">Generate Report</string>
+    <string name="monthly_report_title">Monthly Report: %1$s %2$d</string>
+    <string name="powered_by">POWERED BY</string>
+    <string name="report_generated_successfully">Report generated successfully!</string>
+    <string name="total_income">Total Income</string>
+    <string name="total_expenses">Total Expenses</string>
+    <string name="net_balance">Net Balance</string>
 </resources>

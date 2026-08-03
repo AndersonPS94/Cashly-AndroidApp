@@ -80,4 +80,8 @@
     <string name="brand_color_label">Márka színe</string>
     <string name="secure_finance">BIZTONSÁGOS PÉNZÜGYEK</string>
     <string name="loading">Betöltés...</string>
+    <string name="edit_budget_title">Költségvetés szerkesztése: %1$s</string>
+    <string name="amount">Összeg</string>
+    <string name="save">Mentés</string>
+    <string name="cancel">Mégse</string>
 </resources>

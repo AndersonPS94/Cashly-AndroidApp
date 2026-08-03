@@ -80,4 +80,8 @@
     <string name="brand_color_label">Warna Jenama</string>
     <string name="secure_finance">KEWANGAN SELAMAT</string>
     <string name="loading">Memuatkan...</string>
+    <string name="edit_budget_title">Edit Bajet: %1$s</string>
+    <string name="amount">Jumlah</string>
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
 </resources>

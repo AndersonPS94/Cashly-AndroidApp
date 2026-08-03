@@ -117,4 +117,8 @@
     <string name="brand_color_label">Color de Marca</string>
     <string name="secure_finance">FINANZAS SEGURAS</string>
     <string name="loading">Cargando...</string>
+    <string name="edit_budget_title">Editar Presupuesto: %1$s</string>
+    <string name="amount">Monto</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
 </resources>

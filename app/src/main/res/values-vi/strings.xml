@@ -80,4 +80,8 @@
     <string name="brand_color_label">Màu thương hiệu</string>
     <string name="secure_finance">TÀI CHÍNH AN TOÀN</string>
     <string name="loading">Đang tải...</string>
+    <string name="edit_budget_title">Chỉnh sửa ngân sách: %1$s</string>
+    <string name="amount">Số tiền</string>
+    <string name="save">Lưu</string>
+    <string name="cancel">Hủy</string>
 </resources>

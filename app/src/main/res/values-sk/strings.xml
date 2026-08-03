@@ -80,4 +80,8 @@
     <string name="brand_color_label">Farba značky</string>
     <string name="secure_finance">ZABEZPEČENÉ FINANCIE</string>
     <string name="loading">Načítava sa...</string>
+    <string name="edit_budget_title">Upraviť rozpočet: %1$s</string>
+    <string name="amount">Suma</string>
+    <string name="save">Uložiť</string>
+    <string name="cancel">Zrušiť</string>
 </resources>

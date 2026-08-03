@@ -80,4 +80,8 @@
     <string name="brand_color_label">สีแบรนด์</string>
     <string name="secure_finance">การเงินที่ปลอดภัย</string>
     <string name="loading">กำลังโหลด...</string>
+    <string name="edit_budget_title">แก้ไขงบประมาณ: %1$s</string>
+    <string name="amount">จำนวนเงิน</string>
+    <string name="save">บันทึก</string>
+    <string name="cancel">ยกเลิก</string>
 </resources>

@@ -80,4 +80,8 @@
     <string name="brand_color_label">브랜드 색상</string>
     <string name="secure_finance">안전한 금융</string>
     <string name="loading">로딩 중...</string>
+    <string name="edit_budget_title">예산 편집: %1$s</string>
+    <string name="amount">금액</string>
+    <string name="save">저장</string>
+    <string name="cancel">취소</string>
 </resources>

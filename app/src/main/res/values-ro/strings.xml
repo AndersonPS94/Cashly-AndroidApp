@@ -80,4 +80,8 @@
     <string name="brand_color_label">Culoare Brand</string>
     <string name="secure_finance">FINANȚE SIGURE</string>
     <string name="loading">Se încarcă...</string>
+    <string name="edit_budget_title">Editați bugetul: %1$s</string>
+    <string name="amount">Sumă</string>
+    <string name="save">Salvează</string>
+    <string name="cancel">Anulează</string>
 </resources>

@@ -80,4 +80,8 @@
     <string name="brand_color_label">Χρώμα Επωνυμίας</string>
     <string name="secure_finance">ΑΣΦΑΛΗ ΟΙΚΟΝΟΜΙΚΑ</string>
     <string name="loading">Φόρτωση...</string>
+    <string name="edit_budget_title">Επεξεργασία προϋπολογισμού: %1$s</string>
+    <string name="amount">Ποσό</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="cancel">Ακύρωση</string>
 </resources>

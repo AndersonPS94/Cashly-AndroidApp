@@ -80,4 +80,8 @@
     <string name="brand_color_label">Märkesfärg</string>
     <string name="secure_finance">SÄKER FINANS</string>
     <string name="loading">Laddar...</string>
+    <string name="edit_budget_title">Redigera budget: %1$s</string>
+    <string name="amount">Belopp</string>
+    <string name="save">Spara</string>
+    <string name="cancel">Avbryt</string>
 </resources>

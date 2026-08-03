@@ -80,4 +80,8 @@
     <string name="brand_color_label">Merkkleur</string>
     <string name="secure_finance">VEILIGE FINANCIËN</string>
     <string name="loading">Laden...</string>
+    <string name="edit_budget_title">Budget bewerken: %1$s</string>
+    <string name="amount">Bedrag</string>
+    <string name="save">Opslaan</string>
+    <string name="cancel">Annuleren</string>
 </resources>

@@ -141,4 +141,8 @@
     <!-- Splash Screen -->
     <string name="secure_finance">FINANÇAS SEGURAS</string>
     <string name="loading">A carregar...</string>
+    <string name="edit_budget_title">Editar Orçamento: %1$s</string>
+    <string name="amount">Quantia</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
 </resources>

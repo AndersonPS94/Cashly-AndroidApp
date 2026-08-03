@@ -8,12 +8,19 @@ import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.domain.usecase.DeleteTransactionUseCase
 import com.andersonps.cashly.domain.usecase.GetCategoriesUseCase
 import com.andersonps.cashly.domain.usecase.GetTransactionsUseCase
+import com.andersonps.cashly.util.PdfGenerator
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import java.io.File
 import java.time.LocalDate
 import java.time.YearMonth
 import javax.inject.Inject
+
+sealed class TransactionsEvent {
+    data class ShareReport(val file: File) : TransactionsEvent()
+    data class ShowError(val message: String) : TransactionsEvent()
+}
 
 data class TransactionsUiState(
     val transactions: List<Transaction> = emptyList(),
@@ -49,6 +56,9 @@ class TransactionsViewModel @Inject constructor(
     private val _selectedCategoryId = MutableStateFlow<Int?>(null)
     private val _selectedType = MutableStateFlow<TransactionType?>(null)
     private val _searchQuery = MutableStateFlow("")
+
+    private val _events = MutableSharedFlow<TransactionsEvent>()
+    val events = _events.asSharedFlow()
 
     private val dateFilters = combine(_selectedYear, _selectedMonth, _selectedDay) { y, m, d ->
         Triple(y, m, d)
@@ -123,6 +133,28 @@ class TransactionsViewModel @Inject constructor(
     fun onDeleteTransaction(transaction: Transaction) {
         viewModelScope.launch {
             deleteTransactionUseCase(transaction)
+        }
+    }
+
+    fun onGenerateReport(context: android.content.Context) {
+        val state = uiState.value
+        val month = state.selectedMonth ?: return
+        val year = state.selectedYear ?: return
+
+        viewModelScope.launch {
+            val pdfGenerator = PdfGenerator(context)
+            val file = pdfGenerator.generateMonthlyReport(
+                transactions = state.transactions,
+                categories = state.categories,
+                month = month,
+                year = year
+            )
+
+            if (file != null) {
+                _events.emit(TransactionsEvent.ShareReport(file))
+            } else {
+                _events.emit(TransactionsEvent.ShowError("Failed to generate report"))
+            }
         }
     }
 }

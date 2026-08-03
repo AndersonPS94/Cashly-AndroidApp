@@ -80,4 +80,8 @@
     <string name="brand_color_label">لون العلامة التجارية</string>
     <string name="secure_finance">تمويل آمن</string>
     <string name="loading">جاري التحميل...</string>
+    <string name="edit_budget_title">تعديل الميزانية: %1$s</string>
+    <string name="amount">المبلغ</string>
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
 </resources>

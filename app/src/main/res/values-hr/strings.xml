@@ -80,4 +80,8 @@
     <string name="brand_color_label">Boja brenda</string>
     <string name="secure_finance">SIGURNE FINANCIJE</string>
     <string name="loading">Učitavanje...</string>
+    <string name="edit_budget_title">Uredi proračun: %1$s</string>
+    <string name="amount">Iznos</string>
+    <string name="save">Spremi</string>
+    <string name="cancel">Odustani</string>
 </resources>

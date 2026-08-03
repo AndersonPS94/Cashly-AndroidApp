@@ -29,12 +29,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.FileProvider
+import android.content.Intent
+import android.net.Uri
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.components.*
+import java.io.File
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.flow.collectLatest
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -46,8 +52,22 @@ fun TransactionsScreen(
     viewModel: TransactionsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState()
     var showFilterSheet by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        viewModel.events.collectLatest { event ->
+            when (event) {
+                is TransactionsEvent.ShareReport -> {
+                    shareFile(context, event.file)
+                }
+                is TransactionsEvent.ShowError -> {
+                    // Could show a snackbar here, but keeping it simple
+                }
+            }
+        }
+    }
 
     if (showFilterSheet) {
         ModalBottomSheet(
@@ -170,6 +190,20 @@ fun TransactionsScreen(
     }
 }
 
+private fun shareFile(context: android.content.Context, file: File) {
+    val uri: Uri = FileProvider.getUriForFile(
+        context,
+        "${context.packageName}.fileprovider",
+        file
+    )
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "application/pdf"
+        putExtra(Intent.EXTRA_STREAM, uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(intent, context.getString(R.string.export_data_chooser)))
+}
+
 @Composable
 fun DesignFilterChip(
     selected: Boolean,
@@ -189,6 +223,20 @@ fun DesignFilterChip(
             fontWeight = FontWeight.Bold
         )
     }
+}
+
+private fun shareFile(context: android.content.Context, file: File) {
+    val uri: Uri = FileProvider.getUriForFile(
+        context,
+        "${context.packageName}.fileprovider",
+        file
+    )
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "application/pdf"
+        putExtra(Intent.EXTRA_STREAM, uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(intent, context.getString(R.string.export_data_chooser)))
 }
 
 @Composable
@@ -281,6 +329,20 @@ fun FilterBottomSheetContent(
     }
 }
 
+private fun shareFile(context: android.content.Context, file: File) {
+    val uri: Uri = FileProvider.getUriForFile(
+        context,
+        "${context.packageName}.fileprovider",
+        file
+    )
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "application/pdf"
+        putExtra(Intent.EXTRA_STREAM, uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(intent, context.getString(R.string.export_data_chooser)))
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilterDropdown(
@@ -316,6 +378,20 @@ fun FilterDropdown(
     }
 }
 
+private fun shareFile(context: android.content.Context, file: File) {
+    val uri: Uri = FileProvider.getUriForFile(
+        context,
+        "${context.packageName}.fileprovider",
+        file
+    )
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "application/pdf"
+        putExtra(Intent.EXTRA_STREAM, uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(intent, context.getString(R.string.export_data_chooser)))
+}
+
 @Composable
 fun DateHeader(date: LocalDate) {
     val displayDate = when (date) {
@@ -338,4 +414,18 @@ fun DateHeader(date: LocalDate) {
             letterSpacing = 1.sp
         )
     }
+}
+
+private fun shareFile(context: android.content.Context, file: File) {
+    val uri: Uri = FileProvider.getUriForFile(
+        context,
+        "${context.packageName}.fileprovider",
+        file
+    )
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "application/pdf"
+        putExtra(Intent.EXTRA_STREAM, uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(intent, context.getString(R.string.export_data_chooser)))
 }

@@ -80,4 +80,8 @@
     <string name="brand_color_label">Marka Rengi</string>
     <string name="secure_finance">GÜVENLİ FİNANS</string>
     <string name="loading">Yükleniyor...</string>
+    <string name="edit_budget_title">Bütçeyi Düzenle: %1$s</string>
+    <string name="amount">Tutar</string>
+    <string name="save">Kaydet</string>
+    <string name="cancel">İptal</string>
 </resources>

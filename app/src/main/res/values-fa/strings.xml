@@ -80,4 +80,8 @@
     <string name="brand_color_label">رنگ برند</string>
     <string name="secure_finance">مالی امن</string>
     <string name="loading">در حال بارگذاری...</string>
+    <string name="edit_budget_title">ویرایش بودجه: %1$s</string>
+    <string name="amount">مبلغ</string>
+    <string name="save">ذخیره</string>
+    <string name="cancel">لغو</string>
 </resources>

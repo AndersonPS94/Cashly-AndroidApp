@@ -80,4 +80,8 @@
     <string name="brand_color_label">Brandfarve</string>
     <string name="secure_finance">SIKKER ØKONOMI</string>
     <string name="loading">Indlæser...</string>
+    <string name="edit_budget_title">Rediger budget: %1$s</string>
+    <string name="amount">Beløb</string>
+    <string name="save">Gem</string>
+    <string name="cancel">Annuller</string>
 </resources>

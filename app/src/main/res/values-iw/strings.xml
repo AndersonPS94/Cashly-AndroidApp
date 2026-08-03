@@ -80,4 +80,8 @@
     <string name="brand_color_label">צבע מותג</string>
     <string name="secure_finance">פיננסים מאובטחים</string>
     <string name="loading">טוען...</string>
+    <string name="edit_budget_title">ערוך תקציב: %1$s</string>
+    <string name="amount">סכום</string>
+    <string name="save">שמור</string>
+    <string name="cancel">ביטול</string>
 </resources>

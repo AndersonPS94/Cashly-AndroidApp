@@ -80,4 +80,8 @@
     <string name="brand_color_label">Warna Merek</string>
     <string name="secure_finance">KEUANGAN AMAN</string>
     <string name="loading">Memuat...</string>
+    <string name="edit_budget_title">Edit Anggaran: %1$s</string>
+    <string name="amount">Jumlah</string>
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
 </resources>
