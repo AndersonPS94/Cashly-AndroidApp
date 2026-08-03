@@ -6,6 +6,8 @@ import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.DashboardData
 import com.andersonps.cashly.domain.model.ExchangeRate
 import com.andersonps.cashly.domain.model.Transaction
+import com.andersonps.cashly.domain.model.Category
+import com.andersonps.cashly.domain.usecase.AddCategoryUseCase
 import com.andersonps.cashly.domain.usecase.DeleteTransactionUseCase
 import com.andersonps.cashly.domain.usecase.GetBalanceVisibilityUseCase
 import com.andersonps.cashly.domain.usecase.GetCurrencyCodeUseCase
@@ -39,7 +41,8 @@ class DashboardViewModel @Inject constructor(
     private val getCurrencyCodeUseCase: GetCurrencyCodeUseCase,
     private val getBalanceVisibilityUseCase: GetBalanceVisibilityUseCase,
     private val setBalanceVisibilityUseCase: SetBalanceVisibilityUseCase,
-    private val deleteTransactionUseCase: DeleteTransactionUseCase
+    private val deleteTransactionUseCase: DeleteTransactionUseCase,
+    private val addCategoryUseCase: AddCategoryUseCase
 ) : ViewModel() {
 
     private val _selectedMonth = MutableStateFlow(YearMonth.now())
@@ -91,6 +94,12 @@ class DashboardViewModel @Inject constructor(
             if (currentState is DashboardUiState.Success) {
                 setBalanceVisibilityUseCase(!currentState.isBalanceVisible)
             }
+        }
+    }
+
+    fun updateBudget(category: Category, newBudget: Double?) {
+        viewModelScope.launch {
+            addCategoryUseCase(category.copy(monthlyBudget = newBudget))
         }
     }
 }

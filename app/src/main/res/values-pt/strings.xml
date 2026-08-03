@@ -165,6 +165,11 @@
     <string name="secure_finance">FINANÇAS SEGURAS</string>
     <string name="loading">Carregando...</string>
 
+    <string name="edit_budget_title">Editar Orçamento: %1$s</string>
+    <string name="amount">Valor</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+
     <!-- New UI Strings -->
     <string name="monthly_budgets">ORÇAMENTOS MENSAIS</string>
     <string name="spending_by_category">GASTOS POR CATEGORIA</string>

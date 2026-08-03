@@ -62,4 +62,10 @@ class CategoriesViewModel @Inject constructor(
             )
         }
     }
+
+    fun updateBudget(category: Category, newBudget: Double?) {
+        viewModelScope.launch {
+            addCategoryUseCase(category.copy(monthlyBudget = newBudget))
+        }
+    }
 }

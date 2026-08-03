@@ -24,6 +24,7 @@ import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Transaction
 import com.andersonps.cashly.presentation.components.*
 import com.andersonps.cashly.presentation.theme.CashlyTheme
+import com.andersonps.cashly.domain.model.Category
 
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -48,7 +49,8 @@ fun DashboardScreen(
         onPreviousMonth = viewModel::onPreviousMonth,
         onNextMonth = viewModel::onNextMonth,
         onToggleBalanceVisibility = viewModel::onToggleBalanceVisibility,
-        onDeleteTransaction = viewModel::onDeleteTransaction
+        onDeleteTransaction = viewModel::onDeleteTransaction,
+        onUpdateBudget = viewModel::updateBudget
     )
 }
 
@@ -63,9 +65,24 @@ fun DashboardContent(
     onPreviousMonth: () -> Unit,
     onNextMonth: () -> Unit,
     onToggleBalanceVisibility: () -> Unit,
-    onDeleteTransaction: (Transaction) -> Unit
+    onDeleteTransaction: (Transaction) -> Unit,
+    onUpdateBudget: (Category, Double?) -> Unit
 ) {
     val monthFormatter = remember { DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault()) }
+    
+    var categoryToEdit by remember { mutableStateOf<Category?>(null) }
+    var showBudgetDialog by remember { mutableStateOf(false) }
+
+    if (showBudgetDialog && categoryToEdit != null) {
+        BudgetEditDialog(
+            category = categoryToEdit!!,
+            onDismiss = { showBudgetDialog = false },
+            onConfirm = { newBudget ->
+                onUpdateBudget(categoryToEdit!!, newBudget)
+                showBudgetDialog = false
+            }
+        )
+    }
 
     Scaffold(
         floatingActionButton = {
@@ -139,7 +156,13 @@ fun DashboardContent(
                         }
 
                         item {
-                            BudgetCard(budgets = data.categoryBudgets)
+                            BudgetCard(
+                                budgets = data.categoryBudgets,
+                                onBudgetClick = { category ->
+                                    categoryToEdit = category
+                                    showBudgetDialog = true
+                                }
+                            )
                         }
 
                         item {

@@ -1,6 +1,7 @@
 package com.andersonps.cashly.presentation.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -15,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.andersonps.cashly.R
+import com.andersonps.cashly.domain.model.Category
 import com.andersonps.cashly.domain.model.CategoryBudgetProgress
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.util.CurrencyUtils
@@ -23,7 +25,8 @@ import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
 @Composable
 fun BudgetCard(
     budgets: List<CategoryBudgetProgress>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onBudgetClick: (Category) -> Unit = {}
 ) {
     if (budgets.isEmpty()) return
 
@@ -63,7 +66,10 @@ fun BudgetCard(
             }
             Spacer(modifier = Modifier.height(16.dp))
             budgets.forEach { budget ->
-                BudgetItem(progress = budget)
+                BudgetItem(
+                    progress = budget,
+                    onClick = { onBudgetClick(budget.category) }
+                )
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
@@ -71,7 +77,10 @@ fun BudgetCard(
 }
 
 @Composable
-private fun BudgetItem(progress: CategoryBudgetProgress) {
+private fun BudgetItem(
+    progress: CategoryBudgetProgress,
+    onClick: () -> Unit = {}
+) {
     val currencyCode = LocalCurrencyCode.current
     val progressColor = when {
         progress.percent >= 1.0f -> Color(0xFFE57373) // Red
@@ -79,7 +88,12 @@ private fun BudgetItem(progress: CategoryBudgetProgress) {
         else -> Color(0xFF81C784) // Green
     }
 
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(onClick = onClick)
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,

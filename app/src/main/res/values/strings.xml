@@ -165,6 +165,11 @@
     <string name="secure_finance">SECURE FINANCE</string>
     <string name="loading">Loading...</string>
 
+    <string name="edit_budget_title">Edit Budget: %1$s</string>
+    <string name="amount">Amount</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+
     <!-- New UI Strings -->
     <string name="monthly_budgets">MONTHLY BUDGETS</string>
     <string name="spending_by_category">SPENDING BY CATEGORY</string>

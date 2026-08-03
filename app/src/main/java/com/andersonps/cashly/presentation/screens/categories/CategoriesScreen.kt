@@ -25,6 +25,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Category
 import com.andersonps.cashly.domain.model.TransactionType
+import com.andersonps.cashly.presentation.components.BudgetEditDialog
 import com.andersonps.cashly.presentation.components.DesignSegmentedToggle
 import com.andersonps.cashly.presentation.components.EmptyState
 import com.andersonps.cashly.presentation.components.IconMapper
@@ -44,6 +45,20 @@ fun CategoriesScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val isDark = LocalIsDark.current
+    
+    var categoryToEdit by remember { mutableStateOf<Category?>(null) }
+    var showBudgetDialog by remember { mutableStateOf(false) }
+
+    if (showBudgetDialog && categoryToEdit != null) {
+        BudgetEditDialog(
+            category = categoryToEdit!!,
+            onDismiss = { showBudgetDialog = false },
+            onConfirm = { newBudget ->
+                viewModel.updateBudget(categoryToEdit!!, newBudget)
+                showBudgetDialog = false
+            }
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -109,7 +124,13 @@ fun CategoriesScreen(
                     }
 
                     items(uiState.categories) { category ->
-                        CategoryItem(category = category)
+                        CategoryItem(
+                            category = category,
+                            onClick = {
+                                categoryToEdit = category
+                                showBudgetDialog = true
+                            }
+                        )
                     }
 
                     if (uiState.categories.isEmpty()) {
@@ -169,8 +190,12 @@ fun HeroCard() {
 }
 
 @Composable
-fun CategoryItem(category: Category) {
+fun CategoryItem(
+    category: Category,
+    onClick: () -> Unit
+) {
     Surface(
+        onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(20.dp)
