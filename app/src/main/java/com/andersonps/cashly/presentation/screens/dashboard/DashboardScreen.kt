@@ -1,5 +1,6 @@
 package com.andersonps.cashly.presentation.screens.dashboard
 
+import androidx.compose.animation.*
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -19,12 +20,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Transaction
 import com.andersonps.cashly.presentation.components.*
 import com.andersonps.cashly.presentation.theme.CashlyTheme
 import com.andersonps.cashly.domain.model.Category
+import com.andersonps.cashly.presentation.util.bounceClick
 
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -68,6 +72,7 @@ fun DashboardContent(
     onDeleteTransaction: (Transaction) -> Unit,
     onUpdateBudget: (Category, Double?) -> Unit
 ) {
+    val haptic = LocalHapticFeedback.current
     val monthFormatter = remember { DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault()) }
     
     var categoryToEdit by remember { mutableStateOf<Category?>(null) }
@@ -87,7 +92,10 @@ fun DashboardContent(
     Scaffold(
         floatingActionButton = {
             FloatingActionButton(
-                onClick = onAddTransaction,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onAddTransaction()
+                },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
                 shape = CircleShape
@@ -140,6 +148,7 @@ fun DashboardContent(
 
                         item {
                             BalanceCard(
+                                modifier = Modifier.bounceClick(),
                                 balance = data.balance,
                                 income = data.totalIncome,
                                 expense = data.totalExpense,
@@ -150,6 +159,7 @@ fun DashboardContent(
 
                         item {
                             LineChartCard(
+                                modifier = Modifier.bounceClick(),
                                 data = data.balanceEvolution,
                                 isVisible = state.isBalanceVisible
                             )
@@ -157,6 +167,7 @@ fun DashboardContent(
 
                         item {
                             BudgetCard(
+                                modifier = Modifier.bounceClick(),
                                 budgets = data.categoryBudgets,
                                 onBudgetClick = { category ->
                                     categoryToEdit = category
@@ -167,6 +178,7 @@ fun DashboardContent(
 
                         item {
                             ExchangeRateCard(
+                                modifier = Modifier.bounceClick(),
                                 rates = state.exchangeRates,
                                 isVisible = state.isBalanceVisible
                             )
@@ -198,10 +210,13 @@ fun DashboardContent(
                         if (data.recentTransactions.isEmpty()) {
                             item { EmptyState(message = stringResource(R.string.no_transactions_yet)) }
                         } else {
-                            items(data.recentTransactions) { transaction ->
+                            items(data.recentTransactions, key = { it.id }) { transaction ->
                                 val category = data.categorySpending.keys.find { it.id == transaction.categoryId }
                                 val generalCategoryName = stringResource(R.string.general_category)
                                 TransactionItem(
+                                    modifier = Modifier
+                                        .animateItem()
+                                        .bounceClick(),
                                     transaction = transaction,
                                     categoryName = category?.name ?: generalCategoryName,
                                     categoryIcon = category?.icon ?: "💰",
@@ -226,6 +241,7 @@ fun MonthSelector(
     onPrevious: () -> Unit,
     onNext: () -> Unit
 ) {
+    val haptic = LocalHapticFeedback.current
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -236,16 +252,38 @@ fun MonthSelector(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            IconButton(onClick = onPrevious) {
+            IconButton(onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onPrevious()
+            }) {
                 Text("<", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
             }
-            Text(
-                text = currentMonth,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            IconButton(onClick = onNext) {
+            AnimatedContent(
+                targetState = currentMonth,
+                transitionSpec = {
+                    if (targetState > initialState) {
+                        slideInVertically { height -> height } + fadeIn() togetherWith
+                                slideOutVertically { height -> -height } + fadeOut()
+                    } else {
+                        slideInVertically { height -> -height } + fadeIn() togetherWith
+                                slideOutVertically { height -> height } + fadeOut()
+                    }.using(
+                        SizeTransform(clip = false)
+                    )
+                },
+                label = "month"
+            ) { targetMonth ->
+                Text(
+                    text = targetMonth,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+            IconButton(onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onNext()
+            }) {
                 Text(">", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
             }
         }

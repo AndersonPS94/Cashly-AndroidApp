@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -73,17 +75,24 @@ fun IncomeExpenseToggle(
     onTypeSelected: (TransactionType) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val haptic = LocalHapticFeedback.current
     SingleChoiceSegmentedButtonRow(modifier = modifier.fillMaxWidth()) {
         SegmentedButton(
             selected = selectedType == TransactionType.INCOME,
-            onClick = { onTypeSelected(TransactionType.INCOME) },
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onTypeSelected(TransactionType.INCOME)
+            },
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
         ) {
             Text(stringResource(R.string.income))
         }
         SegmentedButton(
             selected = selectedType == TransactionType.EXPENSE,
-            onClick = { onTypeSelected(TransactionType.EXPENSE) },
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onTypeSelected(TransactionType.EXPENSE)
+            },
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
         ) {
             Text(stringResource(R.string.expenses))

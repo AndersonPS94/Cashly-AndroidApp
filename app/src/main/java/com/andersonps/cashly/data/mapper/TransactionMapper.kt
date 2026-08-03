@@ -12,7 +12,10 @@ fun TransactionEntity.toDomain(): Transaction {
         type = type,
         categoryId = categoryId,
         note = note,
-        attachmentPath = attachmentPath
+        attachmentPath = attachmentPath,
+        isRecurring = isRecurring,
+        recurrenceInterval = recurrenceInterval,
+        nextOccurrence = nextOccurrence
     )
 }
 
@@ -25,6 +28,9 @@ fun Transaction.toEntity(): TransactionEntity {
         type = type,
         categoryId = categoryId,
         note = note,
-        attachmentPath = attachmentPath
+        attachmentPath = attachmentPath,
+        isRecurring = isRecurring,
+        recurrenceInterval = recurrenceInterval,
+        nextOccurrence = nextOccurrence
     )
 }

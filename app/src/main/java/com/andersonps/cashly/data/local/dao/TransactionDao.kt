@@ -25,6 +25,9 @@ interface TransactionDao {
     @Delete
     suspend fun deleteTransaction(transaction: TransactionEntity)
 
+    @Query("SELECT * FROM transactions WHERE isRecurring = 1")
+    suspend fun getRecurringTransactions(): List<TransactionEntity>
+
     @Query("DELETE FROM transactions")
     suspend fun deleteAllTransactions()
 }

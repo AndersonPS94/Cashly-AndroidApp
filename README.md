@@ -28,6 +28,7 @@
 - **📱 True Adaptive UI**: Uses Navigation3 and Material 3 Adaptive Suite to provide native experiences on Phones, Tablets, and Foldables.
 
 ### ✨ Key Capabilities
+- **🔄 Recurring Transactions**: Automate logs for monthly bills, subscriptions, and regular income.
 - **📊 Real-time Dashboard**: Interactive **Vico Charts** with dynamic budget tracking and balance evolution.
 - **🔐 Biometric Security**: Native integration with Android BiometricPrompt for secure, encrypted access.
 - **🌍 Global by Default**: Support for 30+ locales and dynamic currency formatting (BRL, USD, EUR, etc.).
@@ -38,7 +39,7 @@
 - **UI**: Jetpack Compose (Material 3, Adaptive Layouts, WindowSizeClass)
 - **Dependency Injection**: Hilt (Dagger)
 - **Persistence**: Room (SQL) + DataStore (Preferences)
-- **Networking**: Retrofit 2.11 + OkHttp 4
+- **Networking**: Retrofit 3.0.0 + OkHttp 5.4.0
 - **Async**: Kotlin Coroutines & Flow
 - **Charts**: Vico Compose M3
 
@@ -57,6 +58,7 @@
 - **📱 UI Adaptativa Real**: Utiliza as suítes adaptativas do Material 3 para entregar experiências nativas em Celulares, Tablets e Dobráveis.
 
 ### ✨ Principais Funcionalidades
+- **🔄 Transações Recorrentes**: Automatize registros de contas mensais, assinaturas e rendas fixas.
 - **📊 Dashboard Interativo**: Gráficos **Vico** dinâmicos com acompanhamento de orçamento e evolução de saldo.
 - **🔐 Segurança Biométrica**: Integração nativa com Android BiometricPrompt para acesso seguro e criptografado.
 - **🌍 Global por Padrão**: Suporte a mais de 30 idiomas e formatação dinâmica de moedas (BRL, USD, EUR, etc.).
@@ -67,7 +69,7 @@
 - **UI**: Jetpack Compose (Material 3, Adaptive, WindowSizeClass)
 - **Injeção de Dependência**: Hilt (Dagger)
 - **Persistência**: Room (SQL) + DataStore (Preferences)
-- **Rede**: Retrofit 2.11 + OkHttp 4
+- **Rede**: Retrofit 3.0.0 + OkHttp 5.4.0
 - **Async**: Kotlin Coroutines & Flow
 - **Gráficos**: Vico Compose M3
 

@@ -26,6 +26,12 @@ class CashlyRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun getRecurringTransactions(): List<Transaction> {
+        return withContext(ioDispatcher) {
+            transactionDao.getRecurringTransactions().map { it.toDomain() }
+        }
+    }
+
     override suspend fun getTransactionById(id: Int): Transaction? {
         return withContext(ioDispatcher) {
             transactionDao.getTransactionById(id)?.toDomain()

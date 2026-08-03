@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface CashlyRepository {
     fun getTransactions(): Flow<List<Transaction>>
+    suspend fun getRecurringTransactions(): List<Transaction>
     suspend fun getTransactionById(id: Int): Transaction?
     fun getCategories(): Flow<List<Category>>
     suspend fun addTransaction(transaction: Transaction)

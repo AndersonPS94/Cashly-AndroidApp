@@ -1,5 +1,6 @@
 package com.andersonps.cashly.presentation.screens.splash
 
+import android.media.MediaPlayer
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -16,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -30,6 +32,7 @@ fun SplashScreen(
     onNavigateToDashboard: () -> Unit,
     onNavigateToOnboarding: () -> Unit
 ) {
+    val context = LocalContext.current
     val isDark = LocalIsDark.current
     val primaryGreen = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)
     val backgroundColor = if (isDark) Color(0xFF0C0C0C) else Color(0xFFFFFFFF)
@@ -38,10 +41,14 @@ fun SplashScreen(
     val alpha = remember { Animatable(0f) }
     val progress = remember { Animatable(0f) }
 
+    val mediaPlayer = remember { MediaPlayer.create(context, R.raw.cashsound) }
+
     // Use rememberUpdatedState to ensure the LaunchedEffect uses the latest value
     val currentOnboardingCompleted by rememberUpdatedState(isOnboardingCompleted)
 
     LaunchedEffect(Unit) {
+        mediaPlayer?.start()
+        
         // Animation sequence
         scale.animateTo(
             targetValue = 1f,
@@ -67,6 +74,12 @@ fun SplashScreen(
             onNavigateToDashboard()
         } else {
             onNavigateToOnboarding()
+        }
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            mediaPlayer?.release()
         }
     }
 

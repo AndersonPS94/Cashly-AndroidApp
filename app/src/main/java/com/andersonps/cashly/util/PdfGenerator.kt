@@ -3,7 +3,6 @@ package com.andersonps.cashly.util
 import android.content.Context
 import android.graphics.*
 import android.graphics.pdf.PdfDocument
-import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Transaction
@@ -13,8 +12,23 @@ import java.io.File
 import java.io.FileOutputStream
 import java.time.format.DateTimeFormatter
 import java.util.*
+import kotlin.math.cos
+import kotlin.math.min
+import kotlin.math.sin
 
 class PdfGenerator(private val context: Context) {
+
+    private val primaryGreen = Color.parseColor("#064E3B")
+    private val incomeGreen = Color.parseColor("#10B981")
+    private val expenseRed = Color.parseColor("#EF4444")
+    private val neutralGray = Color.parseColor("#6B7280")
+    private val tableHeaderBg = Color.parseColor("#F9FAFB")
+    private val pillBg = Color.parseColor("#F3F4F6")
+
+    private val margin = 40f
+    private val pageWidth = 595
+    private val pageHeight = 842
+    private val contentWidth = pageWidth - 2 * margin
 
     fun generateMonthlyReport(
         transactions: List<Transaction>,
@@ -23,90 +37,45 @@ class PdfGenerator(private val context: Context) {
         year: Int
     ): File? {
         val pdfDocument = PdfDocument()
-        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create() // A4 size
+        val pageInfo = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, 1).create()
         val page = pdfDocument.startPage(pageInfo)
         val canvas = page.canvas
-        val paint = Paint()
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
-        val margin = 40f
-        var currentY = 60f
+        var currentY = 50f
 
-        // Draw Watermark
-        drawWatermark(canvas)
+        // 1. Header
+        currentY = drawHeader(canvas, paint, month, year, currentY)
 
-        // Title
-        paint.color = Color.BLACK
-        paint.textSize = 24f
-        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        val monthName = java.time.Month.of(month).name.lowercase().replaceFirstChar { it.uppercase() }
-        val title = context.getString(R.string.monthly_report_title, monthName, year)
-        canvas.drawText(title, margin, currentY, paint)
-        currentY += 40f
+        // Calculate Totals
+        val totalIncome = transactions.filter { it.type == TransactionType.INCOME }.sumOf { it.amount }
+        val totalExpenses = transactions.filter { it.type == TransactionType.EXPENSE }.sumOf { it.amount }
+        val netBalance = totalIncome - totalExpenses
 
-        // Table Header
-        paint.textSize = 12f
-        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        canvas.drawText(context.getString(R.string.date_label), margin, currentY, paint)
-        canvas.drawText(context.getString(R.string.title_label), margin + 80, currentY, paint)
-        canvas.drawText(context.getString(R.string.category_label), margin + 250, currentY, paint)
-        canvas.drawText(context.getString(R.string.amount_label), margin + 400, currentY, paint)
-        currentY += 10f
-        canvas.drawLine(margin, currentY, 555f, currentY, paint)
-        currentY += 20f
+        // 2. Resumo Executivo
+        currentY = drawExecutiveSummary(canvas, paint, totalIncome, totalExpenses, netBalance, currentY)
 
-        // Transactions
-        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
-        val dateFormatter = DateTimeFormatter.ofPattern("dd/MM")
-        
-        var totalIncome = 0.0
-        var totalExpenses = 0.0
+        // 3. Distribuição de Despesas (Donut Chart)
+        val expenseTransactions = transactions.filter { it.type == TransactionType.EXPENSE }
+        val expensesByCategory = expenseTransactions.groupBy { it.categoryId }
+            .mapValues { it.value.sumOf { t -> t.amount } }
+            .toList()
+            .sortedByDescending { it.second }
 
-        transactions.forEach { tx ->
-            if (currentY > 750) {
-                // Potential for multi-page here, but keeping it simple for now
-                // as per requirement for "a monthly report" which usually fits A4
-            }
+        currentY = drawExpenseDistribution(canvas, paint, expensesByCategory, categories, totalExpenses, currentY)
 
-            canvas.drawText(tx.date.format(dateFormatter), margin, currentY, paint)
-            
-            val titleText = if (tx.title.length > 25) tx.title.substring(0, 22) + "..." else tx.title
-            canvas.drawText(titleText, margin + 80, currentY, paint)
-            
-            val category = categories.find { it.id == tx.categoryId }?.name ?: context.getString(R.string.general_category)
-            canvas.drawText(category, margin + 250, currentY, paint)
-            
-            val amountColor = if (tx.type == TransactionType.INCOME) Color.parseColor("#2E7D32") else Color.parseColor("#C62828")
-            paint.color = amountColor
-            val amountText = String.format("%.2f", tx.amount)
-            canvas.drawText(amountText, margin + 400, currentY, paint)
-            
-            paint.color = Color.BLACK
-            currentY += 20f
+        // 4. Alocação por Categoria
+        currentY = drawCategoryAllocation(canvas, paint, expensesByCategory, categories, totalExpenses, currentY)
 
-            if (tx.type == TransactionType.INCOME) totalIncome += tx.amount else totalExpenses += tx.amount
-        }
+        // 5. Maiores Despesas do Período
+        drawTopExpenses(canvas, paint, expenseTransactions, categories, currentY)
 
-        currentY += 20f
-        canvas.drawLine(margin, currentY, 555f, currentY, paint)
-        currentY += 30f
-
-        // Totals
-        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        canvas.drawText(context.getString(R.string.total_income) + ":", margin + 250, currentY, paint)
-        canvas.drawText(String.format("%.2f", totalIncome), margin + 400, currentY, paint)
-        currentY += 20f
-        canvas.drawText(context.getString(R.string.total_expenses) + ":", margin + 250, currentY, paint)
-        canvas.drawText(String.format("%.2f", totalExpenses), margin + 400, currentY, paint)
-        currentY += 20f
-        canvas.drawText(context.getString(R.string.net_balance) + ":", margin + 250, currentY, paint)
-        canvas.drawText(String.format("%.2f", totalIncome - totalExpenses), margin + 400, currentY, paint)
-
-        // Footer Branding
-        drawFooterBranding(canvas, 842f)
+        // 6. Footer
+        drawFooter(canvas, paint)
 
         pdfDocument.finishPage(page)
 
-        val file = File(context.cacheDir, "report_${month}_${year}.pdf")
+        val file = File(context.cacheDir, "Relatorio_${month}_${year}.pdf")
         return try {
             pdfDocument.writeTo(FileOutputStream(file))
             pdfDocument.close()
@@ -117,42 +86,321 @@ class PdfGenerator(private val context: Context) {
         }
     }
 
-    private fun drawWatermark(canvas: Canvas) {
-        val drawable = ContextCompat.getDrawable(context, R.drawable.ic_splash) ?: return
-        val bitmap = Bitmap.createBitmap(108, 108, Bitmap.Config.ARGB_8888)
-        val bitmapCanvas = Canvas(bitmap)
-        drawable.setBounds(0, 0, bitmapCanvas.width, bitmapCanvas.height)
-        drawable.draw(bitmapCanvas)
-
-        val paint = Paint().apply {
-            alpha = 20 // Light watermark
+    private fun drawHeader(canvas: Canvas, paint: Paint, month: Int, year: Int, startY: Float): Float {
+        // Logo
+        val logoSize = 40f
+        val logoBitmap = drawableToBitmap(R.drawable.appicon, logoSize.toInt())
+        if (logoBitmap != null) {
+            canvas.drawBitmap(logoBitmap, margin, startY, paint)
         }
-        
-        // Draw centered
-        canvas.drawBitmap(bitmap, (canvas.width / 2f) - 54, (canvas.height / 2f) - 54, paint)
+
+        // Title and Info on the right
+        paint.color = primaryGreen
+        paint.textSize = 18f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        val titleText = "Relatório Mensal Financeiro"
+        val titleWidth = paint.measureText(titleText)
+        canvas.drawText(titleText, pageWidth - margin - titleWidth, startY + 15f, paint)
+
+        paint.color = neutralGray
+        paint.textSize = 10f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
+        val monthName = java.time.Month.of(month).name.lowercase().replaceFirstChar { it.uppercase() }
+        val periodText = "$monthName $year"
+        val periodWidth = paint.measureText(periodText)
+        canvas.drawText(periodText, pageWidth - margin - periodWidth, startY + 30f, paint)
+
+        val reportId = "ID: #${System.currentTimeMillis().toString().takeLast(6)}"
+        val idWidth = paint.measureText(reportId)
+        canvas.drawText(reportId, pageWidth - margin - idWidth, startY + 45f, paint)
+
+        // Subtitle below logo
+        paint.textSize = 8f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        paint.color = Color.LTGRAY
+        canvas.drawText("DOCUMENTO CONFIDENCIAL", margin, startY + logoSize + 15f, paint)
+
+        return startY + 80f
     }
 
-    private fun drawFooterBranding(canvas: Canvas, pageHeight: Float) {
-        val paint = Paint().apply {
-            color = Color.GRAY
-            textSize = 10f
-            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        }
+    private fun drawExecutiveSummary(
+        canvas: Canvas,
+        paint: Paint,
+        income: Double,
+        expense: Double,
+        balance: Double,
+        startY: Float
+    ): Float {
+        val sectionTitle = "RESUMO EXECUTIVO"
+        paint.color = primaryGreen
+        paint.textSize = 12f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        canvas.drawText(sectionTitle, margin, startY, paint)
+
+        val cardWidth = (contentWidth - 20f) / 3f
+        val cardHeight = 50f
+        val cardY = startY + 10f
+
+        // SALDO TOTAL
+        drawSummaryCard(canvas, paint, "SALDO TOTAL", balance, margin, cardY, cardWidth, cardHeight, if (balance >= 0) incomeGreen else expenseRed)
+        // ENTRADAS
+        drawSummaryCard(canvas, paint, "ENTRADAS", income, margin + cardWidth + 10f, cardY, cardWidth, cardHeight, Color.BLACK)
+        // SAÍDAS
+        drawSummaryCard(canvas, paint, "SAÍDAS", expense, margin + 2 * (cardWidth + 10f), cardY, cardWidth, cardHeight, expenseRed)
+
+        return cardY + cardHeight + 40f
+    }
+
+    private fun drawSummaryCard(
+        canvas: Canvas,
+        paint: Paint,
+        label: String,
+        value: Double,
+        x: Float,
+        y: Float,
+        width: Float,
+        height: Float,
+        valueColor: Int
+    ) {
+        paint.color = Color.WHITE
+        paint.style = Paint.Style.FILL
+        canvas.drawRect(x, y, x + width, y + height, paint)
         
+        paint.color = Color.parseColor("#E5E7EB")
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 1f
+        canvas.drawRect(x, y, x + width, y + height, paint)
+
+        paint.style = Paint.Style.FILL
+        paint.color = neutralGray
+        paint.textSize = 8f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        canvas.drawText(label, x + 10f, y + 15f, paint)
+
+        paint.color = valueColor
+        paint.textSize = 12f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        val valueText = String.format(Locale.getDefault(), "$ %.2f", value)
+        canvas.drawText(valueText, x + 10f, y + 35f, paint)
+    }
+
+    private fun drawExpenseDistribution(
+        canvas: Canvas,
+        paint: Paint,
+        expensesByCategory: List<Pair<Int, Double>>,
+        categories: List<Category>,
+        totalExpense: Double,
+        startY: Float
+    ): Float {
+        paint.color = primaryGreen
+        paint.textSize = 12f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        canvas.drawText("DISTRIBUIÇÃO DE DESPESAS", margin, startY, paint)
+
+        val chartSize = 120f
+        val chartX = margin + (contentWidth / 2f) - (chartSize / 2f)
+        val chartY = startY + 20f
+        val rectF = RectF(chartX, chartY, chartX + chartSize, chartY + chartSize)
+
+        var currentAngle = 0f
+        if (totalExpense > 0) {
+            expensesByCategory.take(5).forEach { pair ->
+                val category = categories.find { it.id == pair.first }
+                val sweepAngle = (pair.second / totalExpense).toFloat() * 360f
+                paint.color = category?.color?.toInt() ?: Color.LTGRAY
+                canvas.drawArc(rectF, currentAngle, sweepAngle, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 25f })
+                currentAngle += sweepAngle
+            }
+            // Draw remaining as "Others"
+            if (currentAngle < 360f) {
+                paint.color = Color.LTGRAY
+                canvas.drawArc(rectF, currentAngle, 360f - currentAngle, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 25f })
+            }
+        } else {
+            paint.color = Color.parseColor("#F3F4F6")
+            canvas.drawArc(rectF, 0f, 360f, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 25f })
+        }
+
+        // Center Text
+        paint.style = Paint.Style.FILL
+        paint.textAlign = Paint.Align.CENTER
+        paint.color = neutralGray
+        paint.textSize = 8f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        canvas.drawText("SAÍDA TOTAL", chartX + chartSize / 2f, chartY + chartSize / 2f - 5f, paint)
+        
+        paint.color = Color.BLACK
+        paint.textSize = 10f
+        canvas.drawText(String.format(Locale.getDefault(), "$ %.2f", totalExpense), chartX + chartSize / 2f, chartY + chartSize / 2f + 10f, paint)
+        paint.textAlign = Paint.Align.LEFT
+
+        // Legend below chart
+        val legendY = chartY + chartSize + 30f
+        val itemsPerRow = 3
+        val colWidth = contentWidth / itemsPerRow
+        expensesByCategory.take(6).forEachIndexed { index, pair ->
+            val row = index / itemsPerRow
+            val col = index % itemsPerRow
+            val itemX = margin + col * colWidth
+            val itemY = legendY + row * 20f
+            
+            val category = categories.find { it.id == pair.first }
+            paint.color = category?.color?.toInt() ?: Color.LTGRAY
+            canvas.drawCircle(itemX + 5f, itemY - 3f, 4f, paint)
+            
+            paint.color = Color.BLACK
+            paint.textSize = 8f
+            paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
+            val percentage = if (totalExpense > 0) (pair.second / totalExpense * 100).toInt() else 0
+            val label = "${category?.name ?: "Outros"}: $percentage%"
+            canvas.drawText(label, itemX + 15f, itemY, paint)
+        }
+
+        return legendY + (expensesByCategory.take(6).size / itemsPerRow + 1) * 20f + 20f
+    }
+
+    private fun drawCategoryAllocation(
+        canvas: Canvas,
+        paint: Paint,
+        expensesByCategory: List<Pair<Int, Double>>,
+        categories: List<Category>,
+        totalExpense: Double,
+        startY: Float
+    ): Float {
+        paint.color = primaryGreen
+        paint.textSize = 12f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        canvas.drawText("ALOCAÇÃO POR CATEGORIA", margin, startY, paint)
+
+        var currentY = startY + 20f
+        expensesByCategory.take(5).forEach { pair ->
+            val category = categories.find { it.id == pair.first }
+            val name = category?.name ?: "Outros"
+            val amount = pair.second
+            
+            paint.color = Color.BLACK
+            paint.textSize = 9f
+            paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
+            canvas.drawText(name, margin, currentY, paint)
+            
+            val amountText = String.format(Locale.getDefault(), "$ %.2f", amount)
+            val amountWidth = paint.measureText(amountText)
+            canvas.drawText(amountText, pageWidth - margin - amountWidth, currentY, paint)
+
+            // Progress Bar
+            val barWidth = contentWidth * 0.6f
+            val barX = margin + 100f
+            val barY = currentY - 8f
+            val progress = if (totalExpense > 0) (amount / totalExpense).toFloat() else 0f
+            
+            paint.color = Color.parseColor("#F3F4F6")
+            canvas.drawRoundRect(barX, barY, barX + barWidth, barY + 6f, 3f, 3f, paint)
+            
+            paint.color = category?.color?.toInt() ?: primaryGreen
+            canvas.drawRoundRect(barX, barY, barX + (barWidth * progress), barY + 6f, 3f, 3f, paint)
+
+            currentY += 20f
+        }
+
+        return currentY + 20f
+    }
+
+    private fun drawTopExpenses(
+        canvas: Canvas,
+        paint: Paint,
+        expenses: List<Transaction>,
+        categories: List<Category>,
+        startY: Float
+    ): Float {
+        paint.color = primaryGreen
+        paint.textSize = 12f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        canvas.drawText("MAIORES DESPESAS DO PERÍODO", margin, startY, paint)
+
+        val tableY = startY + 15f
+        val colDate = margin
+        val colDesc = margin + 60f
+        val colCat = margin + 280f
+        val colValue = pageWidth - margin
+
+        // Header
+        paint.color = tableHeaderBg
+        canvas.drawRect(margin, tableY, pageWidth - margin, tableY + 25f, paint)
+        
+        paint.color = neutralGray
+        paint.textSize = 8f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        canvas.drawText("DATA", colDate + 5f, tableY + 16f, paint)
+        canvas.drawText("DESCRIÇÃO DA TRANSAÇÃO", colDesc + 5f, tableY + 16f, paint)
+        canvas.drawText("CATEGORIA", colCat + 5f, tableY + 16f, paint)
+        paint.textAlign = Paint.Align.RIGHT
+        canvas.drawText("VALOR LÍQUIDO", colValue - 5f, tableY + 16f, paint)
+        paint.textAlign = Paint.Align.LEFT
+
+        var currentY = tableY + 40f
+        val sortedExpenses = expenses.sortedByDescending { it.amount }.take(10)
+        val dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
+
+        sortedExpenses.forEach { tx ->
+            if (currentY > pageHeight - 100f) return@forEach // Basic overflow check
+
+            paint.color = Color.BLACK
+            paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
+            paint.textSize = 9f
+            canvas.drawText(tx.date.format(dateFormatter), colDate + 5f, currentY, paint)
+
+            // Description with wrap
+            val desc = if (tx.title.length > 40) tx.title.take(37) + "..." else tx.title
+            canvas.drawText(desc, colDesc + 5f, currentY, paint)
+
+            // Category Pill
+            val cat = categories.find { it.id == tx.categoryId }
+            val catName = cat?.name ?: "Geral"
+            val catWidth = paint.measureText(catName) + 12f
+            val pillRect = RectF(colCat + 5f, currentY - 10f, colCat + 5f + catWidth, currentY + 4f)
+            paint.color = pillBg
+            canvas.drawRoundRect(pillRect, 7f, 7f, paint)
+            paint.color = Color.BLACK
+            canvas.drawText(catName, colCat + 11f, currentY, paint)
+
+            // Amount
+            paint.color = expenseRed
+            paint.textAlign = Paint.Align.RIGHT
+            canvas.drawText(String.format(Locale.getDefault(), "- $ %.2f", tx.amount), colValue - 5f, currentY, paint)
+            paint.textAlign = Paint.Align.LEFT
+
+            currentY += 25f
+        }
+
+        return currentY + 20f
+    }
+
+    private fun drawFooter(canvas: Canvas, paint: Paint) {
         val footerY = pageHeight - 40f
-        val text = context.getString(R.string.powered_by)
+        paint.color = Color.LTGRAY
+        paint.textSize = 10f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        val text = "POWERED BY"
         val textWidth = paint.measureText(text)
         
-        canvas.drawText(text, 40f, footerY, paint)
+        val centerX = pageWidth / 2f
+        val logoSize = 15f
+        val startX = centerX - (textWidth + 5f + logoSize) / 2f
         
-        // Draw icon next to text
-        val drawable = ContextCompat.getDrawable(context, R.drawable.ic_splash) ?: return
-        val iconSize = 20
-        val iconBitmap = Bitmap.createBitmap(iconSize, iconSize, Bitmap.Config.ARGB_8888)
-        val iconCanvas = Canvas(iconBitmap)
-        drawable.setBounds(0, 0, iconSize, iconSize)
-        drawable.draw(iconCanvas)
+        canvas.drawText(text, startX, footerY, paint)
         
-        canvas.drawBitmap(iconBitmap, 40f + textWidth + 5, footerY - 12, null)
+        val logoBitmap = drawableToBitmap(R.drawable.appicon, logoSize.toInt())
+        if (logoBitmap != null) {
+            canvas.drawBitmap(logoBitmap, startX + textWidth + 5f, footerY - 11f, paint)
+        }
+    }
+
+    private fun drawableToBitmap(drawableId: Int, size: Int): Bitmap? {
+        val drawable = ContextCompat.getDrawable(context, drawableId) ?: return null
+        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        drawable.setBounds(0, 0, canvas.width, canvas.height)
+        drawable.draw(canvas)
+        return bitmap
     }
 }

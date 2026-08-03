@@ -1,5 +1,6 @@
 package com.andersonps.cashly.presentation.screens.transactions
 
+import androidx.compose.animation.*
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -30,13 +31,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.core.content.FileProvider
 import android.content.Intent
 import android.net.Uri
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.components.*
+import com.andersonps.cashly.presentation.util.hapticClickable
+import com.andersonps.cashly.presentation.util.bounceClick
 import java.io.File
 import java.time.LocalDate
 import java.time.YearMonth
@@ -54,6 +59,7 @@ fun TransactionsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
+    val haptic = LocalHapticFeedback.current
     val sheetState = rememberModalBottomSheetState()
     var showFilterSheet by remember { mutableStateOf(false) }
 
@@ -109,10 +115,16 @@ fun TransactionsScreen(
                     ) 
                 },
                 actions = {
-                    IconButton(onClick = { showFilterSheet = true }) {
+                    IconButton(onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        showFilterSheet = true
+                    }) {
                         Icon(Icons.Default.FilterList, contentDescription = stringResource(R.string.filter_icon_desc), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    IconButton(onClick = onSettingsClick) {
+                    IconButton(onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onSettingsClick()
+                    }) {
                         Icon(
                             imageVector = Icons.Default.Settings,
                             contentDescription = stringResource(R.string.settings),
@@ -127,7 +139,10 @@ fun TransactionsScreen(
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = onAddTransaction,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onAddTransaction()
+                },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
                 shape = CircleShape
@@ -173,10 +188,13 @@ fun TransactionsScreen(
                         stickyHeader {
                             DateHeader(date = date)
                         }
-                        items(transactions) { transaction ->
+                        items(transactions, key = { it.id }) { transaction ->
                             val category = uiState.categories.find { it.id == transaction.categoryId }
                             val generalCategoryName = stringResource(R.string.general_category)
                             TransactionItem(
+                                modifier = Modifier
+                                    .animateItem()
+                                    .bounceClick(),
                                 transaction = transaction,
                                 categoryName = category?.name ?: generalCategoryName,
                                 categoryIcon = category?.icon ?: "💰",
@@ -198,10 +216,15 @@ fun DesignFilterChip(
     label: String,
     onClick: () -> Unit
 ) {
+    val haptic = LocalHapticFeedback.current
     Surface(
-        onClick = onClick,
+        onClick = {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onClick()
+        },
         color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
         shape = CircleShape,
+        modifier = Modifier.bounceClick()
     ) {
         Text(
             text = label,
@@ -327,10 +350,14 @@ fun FilterDropdown(
     onOptionSelected: (String) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
+    val haptic = LocalHapticFeedback.current
     
     Box {
         Surface(
-            onClick = { expanded = true },
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                expanded = true
+            },
             color = MaterialTheme.colorScheme.surfaceContainer,
             shape = RoundedCornerShape(8.dp)
         ) {

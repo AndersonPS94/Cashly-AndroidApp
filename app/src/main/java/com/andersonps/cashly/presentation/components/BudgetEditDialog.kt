@@ -5,6 +5,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -17,6 +19,7 @@ fun BudgetEditDialog(
     onDismiss: () -> Unit,
     onConfirm: (Double?) -> Unit
 ) {
+    val haptic = LocalHapticFeedback.current
     var budgetText by remember { mutableStateOf(category.monthlyBudget?.toString() ?: "") }
 
     AlertDialog(
@@ -43,7 +46,10 @@ fun BudgetEditDialog(
         },
         confirmButton = {
             Button(
-                onClick = { onConfirm(budgetText.toDoubleOrNull()) }
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onConfirm(budgetText.toDoubleOrNull())
+                }
             ) {
                 Text(stringResource(R.string.save))
             }

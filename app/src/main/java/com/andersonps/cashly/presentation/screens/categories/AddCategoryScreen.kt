@@ -21,6 +21,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -33,6 +35,7 @@ import com.andersonps.cashly.presentation.components.DesignCategoryItem
 import com.andersonps.cashly.presentation.components.DesignSegmentedToggle
 import com.andersonps.cashly.presentation.components.IconMapper
 import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.presentation.util.hapticClickable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,6 +43,7 @@ fun AddCategoryScreen(
     onNavigateBack: () -> Unit,
     viewModel: CategoriesViewModel = hiltViewModel()
 ) {
+    val haptic = LocalHapticFeedback.current
     val isDark = LocalIsDark.current
     var name by remember { mutableStateOf("") }
     var budget by remember { mutableStateOf("") }
@@ -52,17 +56,29 @@ fun AddCategoryScreen(
         "localcafe", "restaurant", "shopping", "transport", "bus",
         "home", "fitness", "celebration", "flight", "medical_services",
         "school", "sports_esports", "pets", "movie", "electric_bolt",
-        "water_drop", "router", "work", "business", "trending_up", "note"
+        "water_drop", "router", "work", "business", "trending_up", "note",
+        "savings", "wallet", "bank", "credit_card", "shopping_cart",
+        "store", "build", "shield", "key", "phone", "tv", "computer",
+        "book", "library", "gift", "checkroom", "face", "group", "church",
+        "volunteer_activism", "spa", "self_improvement", "construction",
+        "apartment", "hotel", "directions_bike", "directions_transit",
+        "local_gas_station", "cleaning_services", "visibility"
     )
 
     val expenseColors = listOf(
         0xFFE74C3C, 0xFFC0392B, 0xFFE67E22, 0xFFD35400, 0xFFF1C40F,
-        0xFFF39C12, 0xFF9B59B6, 0xFF8E44AD, 0xFF34495E, 0xFF2C3E50
+        0xFFF39C12, 0xFF9B59B6, 0xFF8E44AD, 0xFF34495E, 0xFF2C3E50,
+        0xFFE91E63, 0xFFAD1457, 0xFFFF5722, 0xFFBF360C, 0xFFFFC107,
+        0xFFFFA000, 0xFF9C27B0, 0xFF6A1B9A, 0xFF607D8B, 0xFF455A64,
+        0xFF795548, 0xFF4E342E, 0xFF000000, 0xFF37474F, 0xFFD81B60
     )
     
     val incomeColors = listOf(
         0xFF2ECC71, 0xFF27AE60, 0xFF1ABC9C, 0xFF16A085, 0xFF3498DB,
-        0xFF2980B9, 0xFF95A5A6, 0xFF7F8C8D, 0xFFBDC3C7, 0xFFECF0F1
+        0xFF2980B9, 0xFF95A5A6, 0xFF7F8C8D, 0xFFBDC3C7, 0xFFECF0F1,
+        0xFF4CAF50, 0xFF2E7D32, 0xFF009688, 0xFF00695C, 0xFF2196F3,
+        0xFF1565C0, 0xFF00BCD4, 0xFF00838F, 0xFF8BC34A, 0xFF558B2F,
+        0xFFCDDC39, 0xFFAFB42B, 0xFFFFFFFF, 0xFFB0BEC5, 0xFF00ACC1
     )
 
     val colors = if (selectedType == TransactionType.EXPENSE) expenseColors else incomeColors
@@ -72,7 +88,10 @@ fun AddCategoryScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.new_category_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onNavigateBack()
+                    }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
@@ -83,6 +102,7 @@ fun AddCategoryScreen(
             Box(modifier = Modifier.padding(16.dp).padding(bottom = 16.dp)) {
                 Button(
                     onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         viewModel.addCategory(
                             name, 
                             selectedIcon, 
@@ -172,7 +192,7 @@ fun AddCategoryScreen(
                         Box(
                             modifier = Modifier
                                 .size(40.dp)
-                                .clickable { selectedIcon = iconName },
+                                .hapticClickable { selectedIcon = iconName },
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -245,7 +265,7 @@ fun AddCategoryScreen(
                             modifier = Modifier
                                 .size(if (selectedColor == colorValue) 56.dp else 48.dp)
                                 .background(Color(colorValue), CircleShape)
-                                .clickable { selectedColor = colorValue }
+                                .hapticClickable { selectedColor = colorValue }
                                 .padding(4.dp),
                             contentAlignment = Alignment.Center
                         ) {

@@ -10,5 +10,8 @@ data class Transaction(
     val type: TransactionType,
     val categoryId: Int,
     val note: String = "",
-    val attachmentPath: String? = null
+    val attachmentPath: String? = null,
+    val isRecurring: Boolean = false,
+    val recurrenceInterval: RecurrenceInterval = RecurrenceInterval.NONE,
+    val nextOccurrence: LocalDateTime? = null
 )

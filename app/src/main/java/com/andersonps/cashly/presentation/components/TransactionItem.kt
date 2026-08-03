@@ -2,7 +2,6 @@ package com.andersonps.cashly.presentation.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -26,6 +25,7 @@ import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.theme.CashlyTheme
 import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
 import com.andersonps.cashly.presentation.util.CurrencyUtils
+import com.andersonps.cashly.presentation.util.hapticClickable
 import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -85,7 +85,7 @@ fun TransactionItem(
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { onClick() },
+                .hapticClickable { onClick() },
             color = MaterialTheme.colorScheme.surface,
             shape = RoundedCornerShape(CashlyTheme.dimensions.cornerLarge),
             shadowElevation = CashlyTheme.dimensions.elevationSmall

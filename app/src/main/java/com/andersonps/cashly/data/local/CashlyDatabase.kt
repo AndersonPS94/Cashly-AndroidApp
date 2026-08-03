@@ -1,6 +1,7 @@
 package com.andersonps.cashly.data.local
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
@@ -23,8 +24,12 @@ import com.andersonps.cashly.domain.model.TransactionType
 
 @Database(
     entities = [TransactionEntity::class, CategoryEntity::class, ExchangeRateEntity::class],
-    version = 5,
-    exportSchema = false
+    version = 7,
+    autoMigrations = [
+        AutoMigration(from = 5, to = 6),
+        AutoMigration(from = 6, to = 7)
+    ],
+    exportSchema = true
 )
 @TypeConverters(Converters::class)
 abstract class CashlyDatabase : RoomDatabase() {

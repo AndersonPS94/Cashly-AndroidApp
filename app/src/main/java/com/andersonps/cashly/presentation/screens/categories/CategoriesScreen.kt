@@ -17,6 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -34,6 +36,7 @@ import com.andersonps.cashly.presentation.theme.CashlyTheme
 import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
 import com.andersonps.cashly.presentation.theme.LocalIsDark
 import com.andersonps.cashly.presentation.util.CurrencyUtils
+import com.andersonps.cashly.presentation.util.hapticClickable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -43,6 +46,7 @@ fun CategoriesScreen(
     onSettingsClick: () -> Unit,
     viewModel: CategoriesViewModel = hiltViewModel()
 ) {
+    val haptic = LocalHapticFeedback.current
     val uiState by viewModel.uiState.collectAsState()
     val isDark = LocalIsDark.current
     
@@ -73,7 +77,10 @@ fun CategoriesScreen(
                     ) 
                 },
                 actions = {
-                    IconButton(onClick = onSettingsClick) {
+                    IconButton(onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onSettingsClick()
+                    }) {
                         Icon(
                             imageVector = Icons.Default.Settings,
                             contentDescription = stringResource(R.string.settings),
@@ -88,7 +95,10 @@ fun CategoriesScreen(
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = onAddCategory,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onAddCategory()
+                },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = if (isDark) Color.Black else Color.White,
                 shape = CircleShape
@@ -194,8 +204,12 @@ fun CategoryItem(
     category: Category,
     onClick: () -> Unit
 ) {
+    val haptic = LocalHapticFeedback.current
     Surface(
-        onClick = onClick,
+        onClick = {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onClick()
+        },
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(20.dp)
@@ -260,6 +274,7 @@ fun DesignSegmentedToggle(
     onTypeSelected: (TransactionType) -> Unit
 ) {
     val isDark = LocalIsDark.current
+    val haptic = LocalHapticFeedback.current
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -269,13 +284,19 @@ fun DesignSegmentedToggle(
             ToggleButton(
                 text = stringResource(R.string.expenses),
                 isSelected = selectedType == TransactionType.EXPENSE,
-                onClick = { onTypeSelected(TransactionType.EXPENSE) },
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onTypeSelected(TransactionType.EXPENSE)
+                },
                 modifier = Modifier.weight(1f)
             )
             ToggleButton(
                 text = stringResource(R.string.income),
                 isSelected = selectedType == TransactionType.INCOME,
-                onClick = { onTypeSelected(TransactionType.INCOME) },
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onTypeSelected(TransactionType.INCOME)
+                },
                 modifier = Modifier.weight(1f)
             )
         }
@@ -290,6 +311,7 @@ private fun ToggleButton(
     modifier: Modifier = Modifier
 ) {
     val isDark = LocalIsDark.current
+    val haptic = LocalHapticFeedback.current
     val selectedColor = if (isDark) {
         MaterialTheme.colorScheme.primaryContainer
     } else {
@@ -301,7 +323,10 @@ private fun ToggleButton(
     } else Color.Gray
 
     Surface(
-        onClick = onClick,
+        onClick = {
+            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            onClick()
+        },
         modifier = modifier.height(44.dp),
         shape = RoundedCornerShape(8.dp),
         color = if (isSelected) selectedColor else Color.Transparent

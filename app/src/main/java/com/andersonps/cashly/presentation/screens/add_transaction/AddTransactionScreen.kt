@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -39,12 +40,15 @@ import java.io.FileOutputStream
 import android.content.Context
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Category
+import com.andersonps.cashly.domain.model.RecurrenceInterval
 import com.andersonps.cashly.domain.model.supportedCurrencies
 import com.andersonps.cashly.presentation.components.DesignCategoryItem
 import com.andersonps.cashly.presentation.components.DesignSegmentedToggle
 import com.andersonps.cashly.presentation.components.IconMapper
 import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
 import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.presentation.util.hapticClickable
+import com.andersonps.cashly.presentation.util.bounceClick
 
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -127,7 +131,10 @@ fun AddTransactionScreen(
                     ) 
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onNavigateBack()
+                    }) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack, 
                             contentDescription = stringResource(R.string.back),
@@ -242,10 +249,61 @@ fun AddTransactionScreen(
                 ) {
                     items(uiState.categories) { category ->
                         DesignCategoryItem(
+                            modifier = Modifier.bounceClick(),
                             category = category,
                             isSelected = uiState.selectedCategory?.id == category.id,
                             onClick = { viewModel.onCategorySelected(category) }
                         )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            // Recurrence Toggle
+            Surface(
+                color = if (isDark) Color(0xFF1E1E1E) else Color.White,
+                shape = RoundedCornerShape(16.dp),
+                shadowElevation = if (isDark) 0.dp else 2.dp,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Icon(Icons.Default.Refresh, contentDescription = null, tint = Color.Gray)
+                        Spacer(modifier = Modifier.width(16.dp))
+                        Text(
+                            text = "Recurring Transaction",
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Switch(
+                            checked = uiState.isRecurring,
+                            onCheckedChange = viewModel::onRecurrenceChange,
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20),
+                                checkedTrackColor = (if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)).copy(alpha = 0.5f)
+                            )
+                        )
+                    }
+                    if (uiState.isRecurring) {
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            RecurrenceInterval.entries.filter { it != RecurrenceInterval.NONE }.forEach { interval ->
+                                FilterChip(
+                                    selected = uiState.recurrenceInterval == interval,
+                                    onClick = { viewModel.onIntervalChange(interval) },
+                                    label = { Text(interval.name.lowercase().replaceFirstChar { it.uppercase() }) },
+                                    shape = CircleShape
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -273,7 +331,7 @@ fun AddTransactionScreen(
                         modifier = Modifier.padding(vertical = 12.dp), 
                         color = if (isDark) Color(0xFF2A2A2A) else Color(0xFFF5F5F5)
                     )
-                    Box(modifier = Modifier.clickable { showDatePicker = true }) {
+                    Box(modifier = Modifier.hapticClickable { showDatePicker = true }) {
                         FormItem(
                             icon = Icons.Default.DateRange,
                             label = stringResource(R.string.date_label),
@@ -333,7 +391,8 @@ fun AddTransactionScreen(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(64.dp),
+                    .height(64.dp)
+                    .bounceClick(),
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20),
@@ -425,6 +484,7 @@ fun AttachmentItem(
     onRemoveClick: () -> Unit
 ) {
     val isDark = LocalIsDark.current
+    val haptic = LocalHapticFeedback.current
     Row(verticalAlignment = Alignment.Top) {
         Icon(
             Icons.Default.AttachFile, 
@@ -443,7 +503,10 @@ fun AttachmentItem(
             Spacer(modifier = Modifier.height(4.dp))
             if (path == null) {
                 TextButton(
-                    onClick = onAddClick,
+                    onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onAddClick()
+                    },
                     contentPadding = PaddingValues(0.dp)
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -462,7 +525,10 @@ fun AttachmentItem(
                         color = if (isDark) Color.White else Color.Black,
                         modifier = Modifier.weight(1f)
                     )
-                    IconButton(onClick = onRemoveClick) {
+                    IconButton(onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onRemoveClick()
+                    }) {
                         Icon(Icons.Default.Close, contentDescription = stringResource(R.string.remove_attachment), tint = MaterialTheme.colorScheme.error)
                     }
                 }

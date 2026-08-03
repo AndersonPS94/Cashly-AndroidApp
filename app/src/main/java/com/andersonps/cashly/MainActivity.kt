@@ -20,7 +20,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -81,6 +83,7 @@ class MainActivity : FragmentActivity() {
             
             var isAuthenticated by remember { mutableStateOf(false) }
             val context = LocalContext.current
+            val haptic = LocalHapticFeedback.current
             val biometricAuthenticator = remember { BiometricAuthenticator(context) }
 
             LaunchedEffect(isBiometricEnabled) {
@@ -146,6 +149,7 @@ class MainActivity : FragmentActivity() {
                                         label = { Text(stringResource(screen.resourceId)) },
                                         selected = isSelected,
                                         onClick = {
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             navController.navigate(screen.route) {
                                                 popUpTo(navController.graph.findStartDestination().id) {
                                                     saveState = true

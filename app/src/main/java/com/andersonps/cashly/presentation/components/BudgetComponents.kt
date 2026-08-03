@@ -15,12 +15,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Category
 import com.andersonps.cashly.domain.model.CategoryBudgetProgress
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.util.CurrencyUtils
 import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
+import com.andersonps.cashly.presentation.util.hapticClickable
 
 @Composable
 fun BudgetCard(
@@ -92,7 +95,7 @@ private fun BudgetItem(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .clickable(onClick = onClick)
+            .hapticClickable(onClick = onClick)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),

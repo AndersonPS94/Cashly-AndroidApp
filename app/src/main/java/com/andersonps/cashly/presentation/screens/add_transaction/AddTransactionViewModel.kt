@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import android.content.Context
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Category
+import com.andersonps.cashly.domain.model.RecurrenceInterval
 import com.andersonps.cashly.domain.model.Transaction
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.domain.usecase.*
@@ -27,6 +28,8 @@ data class AddTransactionUiState(
     val categories: List<Category> = emptyList(),
     val selectedCategory: Category? = null,
     val attachmentPath: String? = null,
+    val isRecurring: Boolean = false,
+    val recurrenceInterval: RecurrenceInterval = RecurrenceInterval.NONE,
     val isSaving: Boolean = false,
     val isSaved: Boolean = false,
     val amountError: Int? = null,
@@ -71,7 +74,9 @@ class AddTransactionViewModel @Inject constructor(
                             note = tx.note ?: "",
                             date = tx.date,
                             type = tx.type,
-                            attachmentPath = tx.attachmentPath
+                            attachmentPath = tx.attachmentPath,
+                            isRecurring = tx.isRecurring,
+                            recurrenceInterval = tx.recurrenceInterval
                         ) }
                     }
                 }
@@ -140,6 +145,27 @@ class AddTransactionViewModel @Inject constructor(
         _uiState.update { it.copy(selectedCategory = category) }
     }
 
+    fun onRecurrenceChange(isRecurring: Boolean) {
+        _uiState.update { it.copy(
+            isRecurring = isRecurring,
+            recurrenceInterval = if (isRecurring) RecurrenceInterval.MONTHLY else RecurrenceInterval.NONE
+        ) }
+    }
+
+    fun onIntervalChange(interval: RecurrenceInterval) {
+        _uiState.update { it.copy(recurrenceInterval = interval) }
+    }
+
+    private fun calculateNextOccurrence(current: LocalDateTime, interval: RecurrenceInterval): LocalDateTime {
+        return when (interval) {
+            RecurrenceInterval.DAILY -> current.plusDays(1)
+            RecurrenceInterval.WEEKLY -> current.plusWeeks(1)
+            RecurrenceInterval.MONTHLY -> current.plusMonths(1)
+            RecurrenceInterval.YEARLY -> current.plusYears(1)
+            RecurrenceInterval.NONE -> current
+        }
+    }
+
     fun saveTransaction() {
         val state = _uiState.value
         val amountValue = state.amount.toDoubleOrNull()
@@ -168,7 +194,10 @@ class AddTransactionViewModel @Inject constructor(
                 type = state.type,
                 categoryId = categoryId,
                 note = state.note,
-                attachmentPath = state.attachmentPath
+                attachmentPath = state.attachmentPath,
+                isRecurring = state.isRecurring,
+                recurrenceInterval = state.recurrenceInterval,
+                nextOccurrence = if (state.isRecurring) calculateNextOccurrence(state.date, state.recurrenceInterval) else null
             )
             
             if (state.id == null) {

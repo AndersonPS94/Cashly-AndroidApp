@@ -13,6 +13,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -22,12 +24,15 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Currency
 import com.andersonps.cashly.presentation.screens.settings.CurrencyItem
+import com.andersonps.cashly.presentation.util.hapticClickable
+import com.andersonps.cashly.presentation.util.bounceClick
 
 @Composable
 fun OnboardingScreen(
     onNavigateToDashboard: () -> Unit,
     viewModel: OnboardingViewModel = hiltViewModel()
 ) {
+    val haptic = LocalHapticFeedback.current
     val uiState by viewModel.uiState.collectAsState()
     var currentStep by remember { mutableStateOf(0) }
 
@@ -77,6 +82,7 @@ fun OnboardingScreen(
 
             Button(
                 onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     if (currentStep == 0) {
                         currentStep = 1
                     } else {
@@ -86,7 +92,8 @@ fun OnboardingScreen(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp),
+                    .height(56.dp)
+                    .bounceClick(),
                 shape = RoundedCornerShape(16.dp)
             ) {
                 Text(if (currentStep == 0) stringResource(R.string.continue_btn) else stringResource(R.string.get_started_btn))
@@ -153,7 +160,7 @@ fun ThemeItem(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .hapticClickable(onClick = onClick),
         color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
         shape = RoundedCornerShape(16.dp)
     ) {
