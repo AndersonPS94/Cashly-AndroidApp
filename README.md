@@ -1,89 +1,104 @@
 # 💰 Cashly - Smart Financial Control
 
-[![Android CI](https://github.com/AndersonPS94/Cashly-AndroidApp/actions/workflows/android_ci.yml/badge.svg)](https://github.com/AndersonPS94/Cashly-AndroidApp/actions/workflows/android_ci.yml)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.3.10-blue.svg)](https://kotlinlang.org)
-[![Min SDK](https://img.shields.io/badge/Min%20SDK-26-orange.svg)](https://developer.android.com/about/dashboards)
-[![Material 3](https://img.shields.io/badge/Material-3-green.svg)](https://m3.material.io)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<div align="center">
+  <img src="app/src/main/res/drawable/appicon.png" width="128" height="128" alt="Cashly Logo">
+  <h3>Future-proofed Personal Finance Management for Android</h3>
 
-[English](#english) | [Português](#português)
+  [![Android CI](https://github.com/AndersonPS94/Cashly-AndroidApp/actions/workflows/android_ci.yml/badge.svg)](https://github.com/AndersonPS94/Cashly-AndroidApp/actions/workflows/android_ci.yml)
+  [![Kotlin](https://img.shields.io/badge/Kotlin-2.3.10-blue.svg)](https://kotlinlang.org)
+  [![Target SDK](https://img.shields.io/badge/Target%20SDK-37-green.svg)](https://developer.android.com/about/dashboards)
+  [![Material 3](https://img.shields.io/badge/Material-3-purple.svg)](https://m3.material.io)
+  [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+  [English](#english) • [Português](#português)
+</div>
 
 ---
 
 <a name="english"></a>
-## English
+## 🇺🇸 English
 
-**Cashly** is a high-performance, modern Android personal finance manager. Built from the ground up with the latest Jetpack libraries and Clean Architecture principles, it offers a secure, intuitive, and highly adaptive experience for managing your financial life.
+### 📑 Overview
+**Cashly** is a high-performance personal finance manager built with a "Future-First" mindset. Leveraging the latest Android 16/17 standards, it combines **Clean Architecture** with **Jetpack Compose** to deliver an enterprise-grade experience. It is optimized for energy efficiency ($O(N)$ processing) and is fully prepared for AI-driven interactions via **AppFunctions**.
 
-### ✨ Key Features
-- **📊 Advanced Dashboard**: Real-time balance tracking, interactive charts (Vico Charts), and category spending distribution.
-- **🔐 Enterprise-Grade Security**: Native **Biometric Authentication**, encrypted data persistence, and automatic session locking.
-- **📱 Adaptive Design**: **Material 3** with Dynamic Color. Responsive layouts for Phones, Tablets, and Foldables.
-- **🌍 Global Accessibility**: Support for 30+ languages and custom currency configuration.
-- **🔔 Smart Reminders**: Notification system via **WorkManager** to ensure you never miss a transaction log.
+### 🚀 2026 Modern Features
+- **🤖 AI-Agent Ready**: Fully compatible with Android 16 **AppFunctions**. Agents like Gemini can query summaries and log transactions via KDoc-mapped business logic.
+- **⚡ Energy Optimized**: Core calculations refactored to $O(N)$ complexity, ensuring minimal battery impact even with years of transaction history.
+- **💎 Compose Stability**: All domain models are `@Immutable` annotated for the Kotlin 2.3 compiler, ensuring 120Hz scrolling on ProMotion/LTPO displays.
+- **📱 True Adaptive UI**: Uses Navigation3 and Material 3 Adaptive Suite to provide native experiences on Phones, Tablets, and Foldables.
+
+### ✨ Key Capabilities
+- **📊 Real-time Dashboard**: Interactive **Vico Charts** with dynamic budget tracking and balance evolution.
+- **🔐 Biometric Security**: Native integration with Android BiometricPrompt for secure, encrypted access.
+- **🌍 Global by Default**: Support for 30+ locales and dynamic currency formatting (BRL, USD, EUR, etc.).
+- **🏗 Robust Architecture**: Strict adherence to Clean Architecture (Data, Domain, Presentation) with Unidirectional Data Flow (UDF).
 
 ### 🛠 Tech Stack
-- **UI**: Jetpack Compose (Material 3, Adaptive Layouts)
-- **DI**: Hilt (Dagger)
-- **Database**: Room Persistence
-- **Storage**: DataStore (Preferences)
-- **Networking**: Retrofit + OkHttp
-- **Architecture**: Clean Architecture + MVVM + UDF
+- **Language**: Kotlin 2.3+ (Coroutines, Serialization)
+- **UI**: Jetpack Compose (Material 3, Adaptive Layouts, WindowSizeClass)
+- **Dependency Injection**: Hilt (Dagger)
+- **Persistence**: Room (SQL) + DataStore (Preferences)
+- **Networking**: Retrofit 2.11 + OkHttp 4
+- **Async**: Kotlin Coroutines & Flow
+- **Charts**: Vico Compose M3
 
 ---
 
 <a name="português"></a>
-## Português
+## 🇧🇷 Português
 
-**Cashly** é um gerenciador de finanças pessoais moderno e de alta performance para Android. Desenvolvido do zero com as bibliotecas Jetpack mais recentes e princípios de Clean Architecture, oferece uma experiência segura, intuitiva e altamente adaptável para gerenciar sua vida financeira.
+### 📑 Visão Geral
+**Cashly** é um gerenciador de finanças pessoais de alta performance desenvolvido com foco no futuro. Utilizando os padrões mais recentes do Android 16/17, ele combina **Clean Architecture** com **Jetpack Compose** para entregar uma experiência de nível empresarial. É otimizado para eficiência energética (processamento $O(N)$) e está totalmente preparado para interações via IA através de **AppFunctions**.
 
-### ✨ Recursos Principais
-- **📊 Dashboard Avançado**: Acompanhamento de saldo em tempo real, gráficos interativos (Vico Charts) e distribuição de gastos por categoria.
-- **🔐 Segurança de Nível Empresarial**: Suporte nativo a **Autenticação Biométrica**, persistência de dados criptografada e bloqueio automático de sessão.
-- **📱 Design Adaptativo**: Implementação completa de **Material 3** com cores dinâmicas. Layouts responsivos para Celulares, Tablets e Dobráveis.
-- **🌍 Acessibilidade Global**: Localização para mais de 30 idiomas e configuração de moedas customizadas.
-- **🔔 Lembretes Inteligentes**: Sistema de notificações via **WorkManager** para garantir que você nunca esqueça de registrar uma transação.
+### 🚀 Recursos Modernos (2026)
+- **🤖 Pronto para IA**: Totalmente compatível com **AppFunctions** do Android 16. Agentes como o Gemini podem consultar resumos e registrar transações via lógica de negócio mapeada.
+- **⚡ Otimização Energética**: Cálculos core refatorados para complexidade $O(N)$, garantindo impacto mínimo na bateria mesmo com anos de histórico.
+- **💎 Estabilidade do Compose**: Modelos de domínio anotados com `@Immutable` para o compilador Kotlin 2.3, garantindo scroll fluido a 120Hz.
+- **📱 UI Adaptativa Real**: Utiliza as suítes adaptativas do Material 3 para entregar experiências nativas em Celulares, Tablets e Dobráveis.
+
+### ✨ Principais Funcionalidades
+- **📊 Dashboard Interativo**: Gráficos **Vico** dinâmicos com acompanhamento de orçamento e evolução de saldo.
+- **🔐 Segurança Biométrica**: Integração nativa com Android BiometricPrompt para acesso seguro e criptografado.
+- **🌍 Global por Padrão**: Suporte a mais de 30 idiomas e formatação dinâmica de moedas (BRL, USD, EUR, etc.).
+- **🏗 Arquitetura Robusta**: Adesão estrita à Clean Architecture (Data, Domain, Presentation) com Fluxo de Dados Unidirecional (UDF).
 
 ### 🛠 Stack Tecnológica
-- **UI**: Jetpack Compose (Material 3, Adaptive Layouts)
-- **DI**: Hilt (Dagger)
-- **Banco de Dados**: Room Persistence
-- **Armazenamento**: DataStore (Preferences)
-- **Rede**: Retrofit + OkHttp
-- **Arquitetura**: Clean Architecture + MVVM + UDF
+- **Linguagem**: Kotlin 2.3+ (Coroutines, Serialization)
+- **UI**: Jetpack Compose (Material 3, Adaptive, WindowSizeClass)
+- **Injeção de Dependência**: Hilt (Dagger)
+- **Persistência**: Room (SQL) + DataStore (Preferences)
+- **Rede**: Retrofit 2.11 + OkHttp 4
+- **Async**: Kotlin Coroutines & Flow
+- **Gráficos**: Vico Compose M3
 
 ---
 
-## 🏗 Architecture & Project Structure / Estrutura
+## 🏗 Project Structure / Estrutura do Projeto
 
 ```text
 app/src/main/java/com/andersonps/cashly/
-├── data/               # Data Layer (Room, DataStore, Retrofit)
-├── domain/             # Business Logic (Pure Kotlin - Use Cases & Models)
-├── presentation/       # UI Layer (Jetpack Compose, ViewModels, Theme)
-└── di/                 # Dependency Injection modules
+├── data/               # Implementations: Room, Retrofit, DataStore
+├── domain/             # Pure Business Logic: UseCases & Immutable Models
+├── presentation/       # UI: Compose Screens, ViewModels, Theme M3
+└── di/                 # Hilt Modules
 ```
 
-## 🧪 Testing / Testes
-- **Unit Tests**: JUnit 4, MockK, Turbine.
-- **UI Tests**: Compose UI Test.
-- **Assertions**: Google Truth.
-
-Run tests: `./gradlew test`
+## 🧪 Testing Strategy / Estratégia de Testes
+- **Unit**: Lógica de negócio validada com **JUnit 4** & **MockK**.
+- **Stream**: Testes de Flow reativos com **Turbine**.
+- **UI**: Testes de componentes com **Compose Test Manifest**.
 
 ---
 
 ## 🚀 Getting Started / Começando
 
-1. Clone: `git clone https://github.com/AndersonPS94/Cashly-AndroidApp.git`
-2. Open in Android Studio (Ladybug or newer).
-3. Sync Gradle and Run.
+```bash
+# Clone the repository
+git clone https://github.com/AndersonPS94/Cashly-AndroidApp.git
 
----
-
-## 🤝 Contribution / Contribuição
-Contributions are welcome! / Contribuições são bem-vindas!
-1. Fork. 2. Branch. 3. Commit. 4. Push. 5. Pull Request.
+# Open in Android Studio Ladybug (or newer)
+# Sync Gradle and Run :app
+```
 
 ---
 
@@ -91,4 +106,6 @@ Contributions are welcome! / Contribuições são bem-vindas!
 Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
-Developed with ❤️ by [Anderson P. Santos](https://github.com/AndersonPS94) 🚀
+<div align="center">
+  Developed with ❤️ by <a href="https://github.com/AndersonPS94">Anderson P. Santos</a>
+</div>
