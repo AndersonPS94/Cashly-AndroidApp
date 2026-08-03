@@ -1,0 +1,282 @@
+package com.andersonps.cashly.presentation.screens.categories
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.andersonps.cashly.R
+import com.andersonps.cashly.domain.model.TransactionType
+import com.andersonps.cashly.presentation.components.DesignCategoryItem
+import com.andersonps.cashly.presentation.components.DesignSegmentedToggle
+import com.andersonps.cashly.presentation.components.IconMapper
+import com.andersonps.cashly.presentation.theme.LocalIsDark
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddCategoryScreen(
+    onNavigateBack: () -> Unit,
+    viewModel: CategoriesViewModel = hiltViewModel()
+) {
+    val isDark = LocalIsDark.current
+    var name by remember { mutableStateOf("") }
+    var budget by remember { mutableStateOf("") }
+    var selectedIcon by remember { mutableStateOf("category") }
+    var selectedType by remember { mutableStateOf(TransactionType.EXPENSE) }
+    var selectedColor by remember { mutableStateOf(if (selectedType == TransactionType.EXPENSE) 0xFFE74C3C else 0xFF2ECC71) }
+    val scrollState = rememberScrollState()
+
+    val icons = listOf(
+        "localcafe", "restaurant", "shopping", "transport", "bus",
+        "home", "fitness", "celebration", "flight", "medical_services",
+        "school", "sports_esports", "pets", "movie", "electric_bolt",
+        "water_drop", "router", "work", "business", "trending_up", "note"
+    )
+
+    val expenseColors = listOf(
+        0xFFE74C3C, 0xFFC0392B, 0xFFE67E22, 0xFFD35400, 0xFFF1C40F,
+        0xFFF39C12, 0xFF9B59B6, 0xFF8E44AD, 0xFF34495E, 0xFF2C3E50
+    )
+    
+    val incomeColors = listOf(
+        0xFF2ECC71, 0xFF27AE60, 0xFF1ABC9C, 0xFF16A085, 0xFF3498DB,
+        0xFF2980B9, 0xFF95A5A6, 0xFF7F8C8D, 0xFFBDC3C7, 0xFFECF0F1
+    )
+
+    val colors = if (selectedType == TransactionType.EXPENSE) expenseColors else incomeColors
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.new_category_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) },
+                navigationIcon = {
+                    IconButton(onClick = onNavigateBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+            )
+        },
+        bottomBar = {
+            Box(modifier = Modifier.padding(16.dp).padding(bottom = 16.dp)) {
+                Button(
+                    onClick = {
+                        viewModel.addCategory(
+                            name, 
+                            selectedIcon, 
+                            selectedColor, 
+                            selectedType,
+                            budget.toDoubleOrNull()
+                        )
+                        onNavigateBack()
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(64.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20),
+                        contentColor = if (isDark) Color.Black else Color.White
+                    ),
+                    enabled = name.isNotBlank()
+                ) {
+                    Text(stringResource(R.string.create_category_btn), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    ) { paddingValues ->
+        Column(
+            modifier = Modifier
+                .padding(paddingValues)
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(horizontal = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Segmented Toggle at the top
+            DesignSegmentedToggle(
+                selectedType = selectedType,
+                onTypeSelected = { 
+                    selectedType = it 
+                    selectedColor = if (it == TransactionType.EXPENSE) 0xFFE74C3C else 0xFF2ECC71
+                }
+            )
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            // Large Preview Icon
+            Surface(
+                modifier = Modifier.size(120.dp),
+                shape = CircleShape,
+                color = Color(selectedColor)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = IconMapper.map(selectedIcon),
+                        contentDescription = null,
+                        modifier = Modifier.size(48.dp),
+                        tint = if (isDark) Color.Black else Color.DarkGray
+                    )
+                }
+            }
+            
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.tap_to_change_icon),
+                style = MaterialTheme.typography.labelMedium,
+                color = Color.Gray
+            )
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            // Icon Selector Card
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                color = if (isDark) Color(0xFF1E1E1E) else Color.White,
+                shadowElevation = if (isDark) 0.dp else 2.dp
+            ) {
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(5),
+                    modifier = Modifier
+                        .height(240.dp)
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    items(icons) { iconName ->
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clickable { selectedIcon = iconName },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = IconMapper.map(iconName),
+                                contentDescription = null,
+                                tint = if (selectedIcon == iconName) {
+                                    if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)
+                                } else Color.Gray,
+                                modifier = Modifier.size(28.dp)
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            // Category Name Section
+            LabelText(stringResource(R.string.category_name_label))
+            TextField(
+                value = name,
+                onValueChange = { name = it },
+                placeholder = { Text(stringResource(R.string.category_name_placeholder), color = Color.LightGray) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = if (isDark) Color(0xFF1E1E1E) else Color.White,
+                    unfocusedContainerColor = if (isDark) Color(0xFF1E1E1E) else Color.White,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent
+                )
+            )
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            // Monthly Budget Section
+            LabelText(stringResource(R.string.monthly_budget_label))
+            TextField(
+                value = budget,
+                onValueChange = { if (it.all { char -> char.isDigit() || char == '.' }) budget = it },
+                placeholder = { Text("e.g. 500.00", color = Color.LightGray) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = if (isDark) Color(0xFF1E1E1E) else Color.White,
+                    unfocusedContainerColor = if (isDark) Color(0xFF1E1E1E) else Color.White,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent
+                )
+            )
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            // Color Selector Card
+            LabelText(stringResource(R.string.brand_color_label))
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                color = if (isDark) Color(0xFF1E1E1E) else Color.White,
+                shadowElevation = if (isDark) 0.dp else 2.dp
+            ) {
+                LazyRow(
+                    modifier = Modifier.padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    items(colors) { colorValue ->
+                        Box(
+                            modifier = Modifier
+                                .size(if (selectedColor == colorValue) 56.dp else 48.dp)
+                                .background(Color(colorValue), CircleShape)
+                                .clickable { selectedColor = colorValue }
+                                .padding(4.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (selectedColor == colorValue) {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = null,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            
+            Spacer(modifier = Modifier.height(48.dp))
+        }
+    }
+}
+
+@Composable
+private fun LabelText(text: String) {
+    val isDark = LocalIsDark.current
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleSmall,
+        color = if (isDark) Color.White else Color(0xFF1B5E20),
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 12.dp)
+    )
+}

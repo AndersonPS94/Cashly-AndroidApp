@@ -1,0 +1,341 @@
+package com.andersonps.cashly.presentation.screens.transactions
+
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
+import java.util.Locale
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.andersonps.cashly.R
+import com.andersonps.cashly.domain.model.TransactionType
+import com.andersonps.cashly.presentation.components.*
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
+@Composable
+fun TransactionsScreen(
+    onNavigateBack: () -> Unit,
+    onAddTransaction: () -> Unit,
+    onEditTransaction: (Int) -> Unit,
+    onSettingsClick: () -> Unit,
+    viewModel: TransactionsViewModel = hiltViewModel()
+) {
+    val uiState by viewModel.uiState.collectAsState()
+    val sheetState = rememberModalBottomSheetState()
+    var showFilterSheet by remember { mutableStateOf(false) }
+
+    if (showFilterSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showFilterSheet = false },
+            sheetState = sheetState,
+            containerColor = MaterialTheme.colorScheme.surface,
+            dragHandle = { BottomSheetDefaults.DragHandle() }
+        ) {
+            FilterBottomSheetContent(
+                uiState = uiState,
+                onYearSelected = viewModel::onYearSelected,
+                onMonthSelected = viewModel::onMonthSelected,
+                onDaySelected = viewModel::onDaySelected,
+                onCategorySelected = viewModel::onCategorySelected,
+                onTypeSelected = viewModel::onTypeSelected,
+                onClearFilters = {
+                    viewModel.onYearSelected(null)
+                    viewModel.onMonthSelected(null)
+                    viewModel.onDaySelected(null)
+                    viewModel.onCategorySelected(null)
+                    viewModel.onTypeSelected(null)
+                }
+            )
+        }
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { 
+                    Text(
+                        stringResource(R.string.nav_transactions), 
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    ) 
+                },
+                actions = {
+                    IconButton(onClick = { showFilterSheet = true }) {
+                        Icon(Icons.Default.FilterList, contentDescription = stringResource(R.string.filter_icon_desc), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    IconButton(onClick = onSettingsClick) {
+                        Icon(
+                            imageVector = Icons.Default.Settings,
+                            contentDescription = stringResource(R.string.settings),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent
+                )
+            )
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = onAddTransaction,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                shape = CircleShape
+            ) {
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add))
+            }
+        }
+    ) { paddingValues ->
+        Column(modifier = Modifier.padding(paddingValues)) {
+            // Search Bar
+            TextField(
+                value = uiState.searchQuery,
+                onValueChange = viewModel::onSearchQueryChange,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                placeholder = { Text(stringResource(R.string.search_placeholder), color = Color.Gray) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = Color.Gray) },
+                shape = RoundedCornerShape(12.dp),
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent
+                ),
+                singleLine = true
+            )
+
+            if (uiState.isLoading) {
+                LoadingState()
+            } else if (uiState.transactions.isEmpty()) {
+                EmptyState(message = stringResource(R.string.no_transactions_found))
+            } else {
+                val groupedTransactions = uiState.transactions
+                    .sortedByDescending { it.date }
+                    .groupBy { it.date.toLocalDate() }
+
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 80.dp)
+                ) {
+                    groupedTransactions.forEach { (date, transactions) ->
+                        stickyHeader {
+                            DateHeader(date = date)
+                        }
+                        items(transactions) { transaction ->
+                            val category = uiState.categories.find { it.id == transaction.categoryId }
+                            val generalCategoryName = stringResource(R.string.general_category)
+                            TransactionItem(
+                                transaction = transaction,
+                                categoryName = category?.name ?: generalCategoryName,
+                                categoryIcon = category?.icon ?: "💰",
+                                categoryColor = category?.color ?: 0xFF9E9E9E,
+                                onDelete = { viewModel.onDeleteTransaction(transaction) },
+                                onClick = { onEditTransaction(transaction.id) }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun DesignFilterChip(
+    selected: Boolean,
+    label: String,
+    onClick: () -> Unit
+) {
+    Surface(
+        onClick = onClick,
+        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
+        shape = CircleShape,
+    ) {
+        Text(
+            text = label,
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
+            color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+@Composable
+fun FilterBottomSheetContent(
+    uiState: TransactionsUiState,
+    onYearSelected: (Int?) -> Unit,
+    onMonthSelected: (Int?) -> Unit,
+    onDaySelected: (Int?) -> Unit,
+    onCategorySelected: (Int?) -> Unit,
+    onTypeSelected: (TransactionType?) -> Unit,
+    onClearFilters: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(24.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(24.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(stringResource(R.string.filters_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            TextButton(onClick = onClearFilters) {
+                Text(stringResource(R.string.clear_all))
+            }
+        }
+
+        // Transaction Type
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.type_label), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                DesignFilterChip(selected = uiState.selectedType == null, label = stringResource(R.string.all)) { onTypeSelected(null) }
+                DesignFilterChip(selected = uiState.selectedType == TransactionType.INCOME, label = stringResource(R.string.income)) { onTypeSelected(TransactionType.INCOME) }
+                DesignFilterChip(selected = uiState.selectedType == TransactionType.EXPENSE, label = stringResource(R.string.expenses)) { onTypeSelected(TransactionType.EXPENSE) }
+            }
+        }
+
+        // Date Selectors (Year, Month, Day)
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.date_label), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterDropdown(
+                    label = uiState.selectedYear?.toString() ?: stringResource(R.string.year_label),
+                    options = (2020..2030).map { it.toString() },
+                    onOptionSelected = { onYearSelected(it.toInt()) }
+                )
+                FilterDropdown(
+                    label = uiState.selectedMonth?.let { 
+                        java.time.Month.of(it).name.lowercase().replaceFirstChar { char -> char.uppercase() } 
+                    } ?: stringResource(R.string.month_label),
+                    options = (1..12).map { 
+                        java.time.Month.of(it).name.lowercase().replaceFirstChar { char -> char.uppercase() } 
+                    },
+                    onOptionSelected = { onMonthSelected(java.time.Month.valueOf(it.uppercase()).value) }
+                )
+                FilterDropdown(
+                    label = uiState.selectedDay?.toString() ?: stringResource(R.string.day_label),
+                    options = (1..31).map { it.toString() },
+                    onOptionSelected = { onDaySelected(it.toInt()) }
+                )
+            }
+        }
+
+        // Categories
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.category_label), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                DesignFilterChip(
+                    selected = uiState.selectedCategoryId == null,
+                    label = stringResource(R.string.all_categories)
+                ) { onCategorySelected(null) }
+                
+                uiState.categories.forEach { category ->
+                    DesignFilterChip(
+                        selected = uiState.selectedCategoryId == category.id,
+                        label = category.name
+                    ) { onCategorySelected(category.id) }
+                }
+            }
+        }
+        
+        Spacer(modifier = Modifier.height(32.dp))
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FilterDropdown(
+    label: String,
+    options: List<String>,
+    onOptionSelected: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    
+    Box {
+        Surface(
+            onClick = { expanded = true },
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            shape = RoundedCornerShape(8.dp)
+        ) {
+            Text(
+                text = label,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            options.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(option) },
+                    onClick = {
+                        onOptionSelected(option)
+                        expanded = false
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun DateHeader(date: LocalDate) {
+    val displayDate = when (date) {
+        LocalDate.now() -> stringResource(R.string.today)
+        LocalDate.now().minusDays(1) -> stringResource(R.string.yesterday)
+        else -> date.format(DateTimeFormatter.ofPattern("dd MMMM, yyyy", java.util.Locale.getDefault())).uppercase()
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background)
+            .padding(vertical = 12.dp)
+    ) {
+        Text(
+            text = displayDate,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+            fontWeight = FontWeight.ExtraBold,
+            letterSpacing = 1.sp
+        )
+    }
+}

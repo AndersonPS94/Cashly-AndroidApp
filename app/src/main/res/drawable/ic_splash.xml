@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Wallet Icon based on AccountBalanceWallet -->
+    <path
+        android:fillColor="#1B5E20"
+        android:pathData="M84,72L24,72L24,36L84,36L84,72ZM80,54L80,42L28,42L28,66L80,66L80,54ZM68,58.5C68,61.82 65.32,64.5 62,64.5C58.68,64.5 56,61.82 56,58.5C56,55.18 58.68,52.5 62,52.5C65.32,52.5 68,55.18 68,58.5Z"/>
+</vector>

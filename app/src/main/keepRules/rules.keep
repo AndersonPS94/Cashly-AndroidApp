@@ -1,0 +1,50 @@
+# Project specific R8 rules for Cashly
+
+# Hilt rules (usually handled by plugin, but added for safety)
+-keep class com.google.dagger.hilt.** { *; }
+-dontwarn com.google.dagger.hilt.**
+
+# Room rules
+-keep class * extends androidx.room.RoomDatabase
+-keep @androidx.room.Entity class *
+-keep class * {
+    @androidx.room.Dao *;
+    @androidx.room.Entity *;
+}
+
+# Retrofit & OkHttp rules
+-keepattributes Signature, InnerClasses, EnclosingMethod
+-keepattributes *Annotation*
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn javax.annotation.**
+-dontwarn org.conscrypt.**
+-keep class retrofit2.** { *; }
+-keepclassmembers class * {
+    @retrofit2.http.* <methods>;
+}
+
+# Kotlinx Serialization
+-keepattributes *Annotation*, EnclosingMethod, InnerClasses, Signature
+-keepclassmembers class * {
+    @kotlinx.serialization.SerialName <fields>;
+}
+-keepclassmembers class **$serializer {
+    public static ** INSTANCE;
+}
+-keepclassmembers class * {
+    @kotlinx.serialization.Serializable *;
+}
+-keep class kotlinx.serialization.json.** { *; }
+
+# Vico Charts (keeping components and their properties)
+-keep class com.patrykandpatrick.vico.** { *; }
+
+# DataStore rules
+-keep class androidx.datastore.** { *; }
+
+# Keeping models/entities specifically if needed
+# (Optional: if you have a specific package for models, you can add it here)
+-keep class com.andersonps.cashly.data.model.** { *; }
+-keep class com.andersonps.cashly.data.local.entity.** { *; }
+-keep class com.andersonps.cashly.data.remote.dto.** { *; }

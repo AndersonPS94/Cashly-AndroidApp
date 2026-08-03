@@ -1,0 +1,192 @@
+<resources>
+    <string name="app_name">Cashly</string>
+
+    <!-- Dashboard -->
+    <string name="settings">Configurações</string>
+    <string name="add">Adicionar</string>
+    <string name="recent_transactions">Transações Recentes</string>
+    <string name="see_all">Ver Tudo</string>
+    <string name="no_transactions_yet">Nenhuma transação ainda</string>
+    <string name="error">Erro</string>
+    <string name="nothing_here_yet">Nada por aqui ainda</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Início</string>
+    <string name="nav_transactions">Atividade</string>
+    <string name="nav_categories">Categorias</string>
+    <string name="nav_settings">Configurações</string>
+    <string name="back">Voltar</string>
+    <string name="show_balance_desc">Mostrar saldo</string>
+    <string name="hide_balance_desc">Ocultar saldo</string>
+
+    <string name="splash">Splash</string>
+    <string name="welcome">Bem-vindo</string>
+    <string name="add_transaction">Adicionar Transação</string>
+    <string name="add_category">Adicionar Categoria</string>
+
+    <!-- Balance Card -->
+    <string name="total_balance">SALDO TOTAL</string>
+    <string name="income">Receita</string>
+    <string name="expenses">Despesas</string>
+    <string name="delete">Excluir</string>
+
+    <!-- Settings Screen -->
+    <string name="preferred_currency">Moeda Preferida</string>
+    <string name="currency_description">Escolha a moeda para todas as suas transações e taxas de câmbio.</string>
+    <string name="app_theme">Tema do App</string>
+    <string name="theme_description">Selecione como o Cashly deve aparecer.</string>
+    <string name="system_default">Padrão do Sistema</string>
+    <string name="light_mode">Modo Claro</string>
+    <string name="dark_mode">Modo Escuro</string>
+    <string name="settings_back">Voltar</string>
+
+    <!-- New Settings -->
+    <string name="settings_display">Exibição</string>
+    <string name="settings_display_description">Personalize como seu dashboard aparece.</string>
+    <string name="settings_show_balance">Mostrar Saldo Total</string>
+    <string name="settings_show_balance_desc">Alternar visibilidade do seu saldo total no dashboard.</string>
+    <string name="settings_mask_sensitive_info">Ocultar Informações Sensíveis</string>
+    <string name="settings_mask_sensitive_info_desc">Ocultar valores ao tirar capturas de tela ou multitarefa.</string>
+
+    <string name="settings_notifications">Notificações</string>
+    <string name="settings_notifications_description">Mantenha-se atualizado sobre sua atividade financeira.</string>
+    <string name="settings_enable_notifications">Ativar Notificações</string>
+
+    <string name="settings_budgeting">Orçamentos</string>
+    <string name="settings_budgeting_description">Defina regras para os orçamentos de suas categorias.</string>
+    <string name="budget_threshold">Limite de Alerta</string>
+    <string name="settings_budget_threshold_desc">Notifique-me quando eu atingir %1$d%% de um orçamento de categoria.</string>
+
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_description">Selecione seu idioma preferido para o app.</string>
+    <string name="settings_english">Inglês</string>
+    <string name="settings_portuguese">Português</string>
+
+    <string name="settings_data_management">Gerenciamento de Dados</string>
+    <string name="settings_data_management_description">Gerencie seus dados armazenados e exportações.</string>
+    <string name="settings_export_data">Exportar Dados (CSV)</string>
+    <string name="settings_clear_data">Limpar Todos os Dados</string>
+    <string name="settings_clear_data_warning">Tem certeza? Isso excluirá todas as transações e categorias. Esta ação não pode ser desfeita.</string>
+    <string name="settings_confirm">Confirmar</string>
+    <string name="settings_cancel">Cancelar</string>
+
+    <string name="settings_about">Sobre</string>
+    <string name="settings_version">Versão</string>
+    <string name="settings_developer">Desenvolvido por Anderson P.S.</string>
+    <string name="settings_privacy_policy">Política de Privacidade</string>
+    <string name="settings_terms_of_service">Termos de Serviço</string>
+
+    <!-- Categories Screen -->
+    <string name="financial_structure">ESTRUTURA FINANCEIRA</string>
+    <string name="organize_flows">Organize seus fluxos com precisão.</string>
+    <string name="no_categories_yet_desc">Nenhuma categoria ainda. Crie a sua primeira!</string>
+
+    <!-- Categories -->
+    <string name="category_food">Alimentação</string>
+    <string name="category_transport">Transporte</string>
+    <string name="category_shopping">Compras</string>
+    <string name="category_rent">Aluguel</string>
+    <string name="category_salary">Salário</string>
+    <string name="category_freelance">Freelance</string>
+    <string name="category_investments">Investimentos</string>
+    <string name="category_gifts">Presentes</string>
+    <string name="category_bonus">Bônus</string>
+    <string name="category_refund">Reembolso</string>
+    <string name="category_health">Saúde</string>
+    <string name="category_education">Educação</string>
+    <string name="category_leisure">Lazer</string>
+
+    <!-- Category Subtitles -->
+    <string name="subtitle_food">Restaurantes, bares, compras</string>
+    <string name="subtitle_transport">Combustível, táxi, transporte público</string>
+    <string name="subtitle_shopping">Roupas, eletrônicos, hobbies</string>
+    <string name="subtitle_rent">Aluguel, contas, manutenção</string>
+    <string name="subtitle_salary">Pagamentos mensais, renda do empregador</string>
+    <string name="subtitle_freelance">Trabalho por projeto, bicos</string>
+    <string name="subtitle_investments">Dividendos, ações, juros</string>
+    <string name="subtitle_gifts">Aniversário, feriado, família</string>
+    <string name="subtitle_bonus">Fim de ano, desempenho, incentivos</string>
+    <string name="subtitle_refund">Imposto, devoluções, reembolsos</string>
+    <string name="subtitle_generic">Gerencie seu fluxo de %1$s</string>
+
+    <!-- Add Transaction Screen -->
+    <string name="amount_label">VALOR</string>
+    <string name="category_label">CATEGORIA</string>
+    <string name="title_label">TÍTULO</string>
+    <string name="title_placeholder">ex: Almoço com a equipe</string>
+    <string name="date_label">DATA</string>
+    <string name="note_label">NOTA OPCIONAL</string>
+    <string name="note_placeholder">Adicione detalhes adicionais...</string>
+    <string name="attachment_label">ANEXO (BOLETO/COMPROVANTE)</string>
+    <string name="add_attachment">Adicionar Anexo</string>
+    <string name="remove_attachment">Remover Anexo</string>
+    <string name="attachment_added">Anexo adicionado: %1$s</string>
+    <string name="sync_active">Sincronização automática de orçamento ativa</string>
+    <string name="save_transaction">Salvar Transação</string>
+
+    <!-- Errors -->
+    <string name="error_amount_required">O valor é obrigatório</string>
+    <string name="error_invalid_amount">Valor inválido</string>
+    <string name="error_title_required">O título é obrigatório</string>
+
+    <!-- Transactions Screen -->
+    <string name="search_placeholder">Pesquisar transações...</string>
+    <string name="no_transactions_found">Nenhuma transação encontrada.</string>
+    <string name="filters_title">Filtros</string>
+    <string name="clear_all">Limpar Tudo</string>
+    <string name="type_label">Tipo</string>
+    <string name="all">Tudo</string>
+    <string name="year_label">Ano</string>
+    <string name="month_label">Mês</string>
+    <string name="day_label">Dia</string>
+    <string name="all_categories">Todas as Categorias</string>
+    <string name="today">HOJE</string>
+    <string name="yesterday">ONTEM</string>
+    <string name="filter_icon_desc">Filtrar</string>
+
+    <!-- Onboarding Screen -->
+    <string name="welcome_title">Bem-vindo ao Cashly!</string>
+    <string name="personalize_title">Personalize sua experiência</string>
+    <string name="choose_currency_desc">Primeiro, escolha sua moeda preferida.</string>
+    <string name="choose_theme_desc">Agora, selecione seu tema preferido.</string>
+    <string name="continue_btn">Continuar</string>
+    <string name="get_started_btn">Começar</string>
+
+    <!-- Add Category Screen -->
+    <string name="new_category_title">Nova Categoria</string>
+    <string name="create_category_btn">Criar Categoria</string>
+    <string name="tap_to_change_icon">Toque para Mudar o Ícone</string>
+    <string name="category_name_label">Nome da Categoria</string>
+    <string name="category_name_placeholder">ex: Aluguel Mensal</string>
+    <string name="monthly_budget_label">Orçamento Mensal (Opcional)</string>
+    <string name="brand_color_label">Cor da Marca</string>
+
+    <!-- Splash Screen -->
+    <string name="secure_finance">FINANÇAS SEGURAS</string>
+    <string name="loading">Carregando...</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">ORÇAMENTOS MENSAIS</string>
+    <string name="spending_by_category">GASTOS POR CATEGORIA</string>
+    <string name="financial_evolution">EVOLUÇÃO FINANCEIRA</string>
+    <string name="general_category">Geral</string>
+    <string name="unknown_error">Erro desconhecido</string>
+    <string name="settings_security">Segurança</string>
+    <string name="settings_security_desc">Proteja seus dados com biometria.</string>
+    <string name="lock_with_biometrics">Bloquear com Biometria</string>
+    <string name="export_subject">Exportação de Dados Financeiros Cashly</string>
+    <string name="export_data_chooser">Exportar Dados</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Lembretes Diários</string>
+    <string name="notification_channel_desc">Lembretes e atualizações financeiras diárias.</string>
+
+    <string name="notification_morning_title">Atualização da Manhã</string>
+    <string name="notification_morning_body">Confira suas finanças para o dia!</string>
+
+    <string name="notification_afternoon_title">Atualização da Tarde</string>
+    <string name="notification_afternoon_body">Como está indo seu orçamento?</string>
+
+    <string name="notification_evening_title">Atualização da Noite</string>
+    <string name="notification_evening_body">Não se esqueça de registrar suas últimas transações!</string>
+</resources>

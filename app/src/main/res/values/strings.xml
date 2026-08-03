@@ -1,0 +1,192 @@
+<resources>
+    <string name="app_name">Cashly</string>
+
+    <!-- Dashboard -->
+    <string name="settings">Settings</string>
+    <string name="add">Add</string>
+    <string name="recent_transactions">Recent Transactions</string>
+    <string name="see_all">See All</string>
+    <string name="no_transactions_yet">No transactions yet</string>
+    <string name="error">Error</string>
+    <string name="nothing_here_yet">Nothing here yet</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_transactions">Activity</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="show_balance_desc">Show balance</string>
+    <string name="hide_balance_desc">Hide balance</string>
+
+    <string name="splash">Splash</string>
+    <string name="welcome">Welcome</string>
+    <string name="add_transaction">Add Transaction</string>
+    <string name="add_category">Add Category</string>
+
+    <!-- Balance Card -->
+    <string name="total_balance">TOTAL BALANCE</string>
+    <string name="income">Income</string>
+    <string name="expenses">Expenses</string>
+    <string name="delete">Delete</string>
+
+    <!-- Settings Screen -->
+    <string name="preferred_currency">Preferred Currency</string>
+    <string name="currency_description">Choose the currency for all your transactions and exchange rates.</string>
+    <string name="app_theme">App Theme</string>
+    <string name="theme_description">Select how Cashly should look.</string>
+    <string name="system_default">System Default</string>
+    <string name="light_mode">Light Mode</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="settings_back">Back</string>
+
+    <!-- New Settings -->
+    <string name="settings_display">Display</string>
+    <string name="settings_display_description">Customize how your dashboard looks.</string>
+    <string name="settings_show_balance">Show Total Balance</string>
+    <string name="settings_show_balance_desc">Toggle visibility of your total balance on the dashboard.</string>
+    <string name="settings_mask_sensitive_info">Mask Sensitive Info</string>
+    <string name="settings_mask_sensitive_info_desc">Hide values when taking screenshots or multitasking.</string>
+
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_description">Stay updated on your financial activity.</string>
+    <string name="settings_enable_notifications">Enable Notifications</string>
+
+    <string name="settings_budgeting">Budgeting</string>
+    <string name="settings_budgeting_description">Set rules for your category budgets.</string>
+    <string name="budget_threshold">Alert Threshold</string>
+    <string name="settings_budget_threshold_desc">Notify me when I reach %1$d%% of a category budget.</string>
+
+    <string name="settings_language">Language</string>
+    <string name="settings_language_description">Select your preferred language for the app.</string>
+    <string name="settings_english">English</string>
+    <string name="settings_portuguese">Portuguese</string>
+
+    <string name="settings_data_management">Data Management</string>
+    <string name="settings_data_management_description">Manage your stored data and exports.</string>
+    <string name="settings_export_data">Export Data (CSV)</string>
+    <string name="settings_clear_data">Clear All Data</string>
+    <string name="settings_clear_data_warning">Are you sure? This will delete all transactions and categories. This action cannot be undone.</string>
+    <string name="settings_confirm">Confirm</string>
+    <string name="settings_cancel">Cancel</string>
+
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_developer">Developed by Anderson P.S.</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_terms_of_service">Terms of Service</string>
+
+    <!-- Categories Screen -->
+    <string name="financial_structure">FINANCIAL STRUCTURE</string>
+    <string name="organize_flows">Organize your flows with precision.</string>
+    <string name="no_categories_yet_desc">No categories yet. Create your first one!</string>
+
+    <!-- Categories -->
+    <string name="category_food">Food</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_rent">Rent</string>
+    <string name="category_salary">Salary</string>
+    <string name="category_freelance">Freelance</string>
+    <string name="category_investments">Investments</string>
+    <string name="category_gifts">Gifts</string>
+    <string name="category_bonus">Bonus</string>
+    <string name="category_refund">Refund</string>
+    <string name="category_health">Health</string>
+    <string name="category_education">Education</string>
+    <string name="category_leisure">Leisure</string>
+
+    <!-- Category Subtitles -->
+    <string name="subtitle_food">Restaurants, bars, groceries</string>
+    <string name="subtitle_transport">Fuel, taxi, public transit</string>
+    <string name="subtitle_shopping">Clothes, electronics, hobbies</string>
+    <string name="subtitle_rent">Rent, utilities, maintenance</string>
+    <string name="subtitle_salary">Monthly payments, employer income</string>
+    <string name="subtitle_freelance">Project based work, side hustles</string>
+    <string name="subtitle_investments">Dividends, stocks, interest</string>
+    <string name="subtitle_gifts">Birthday, holiday, family</string>
+    <string name="subtitle_bonus">Year-end, performance, incentives</string>
+    <string name="subtitle_refund">Tax, shopping returns, reimbursements</string>
+    <string name="subtitle_generic">Manage your %1$s flow</string>
+
+    <!-- Add Transaction Screen -->
+    <string name="amount_label">AMOUNT</string>
+    <string name="category_label">CATEGORY</string>
+    <string name="title_label">TITLE</string>
+    <string name="title_placeholder">e.g. Lunch with team</string>
+    <string name="date_label">DATE</string>
+    <string name="note_label">OPTIONAL NOTE</string>
+    <string name="note_placeholder">Add additional details...</string>
+    <string name="attachment_label">ATTACHMENT (BILL/RECEIPT)</string>
+    <string name="add_attachment">Add Attachment</string>
+    <string name="remove_attachment">Remove Attachment</string>
+    <string name="attachment_added">Attachment added: %1$s</string>
+    <string name="sync_active">Automatic budget sync active</string>
+    <string name="save_transaction">Save Transaction</string>
+
+    <!-- Errors -->
+    <string name="error_amount_required">Amount is required</string>
+    <string name="error_invalid_amount">Invalid amount</string>
+    <string name="error_title_required">Title is required</string>
+
+    <!-- Transactions Screen -->
+    <string name="search_placeholder">Search transactions...</string>
+    <string name="no_transactions_found">No transactions found.</string>
+    <string name="filters_title">Filters</string>
+    <string name="clear_all">Clear All</string>
+    <string name="type_label">Type</string>
+    <string name="all">All</string>
+    <string name="year_label">Year</string>
+    <string name="month_label">Month</string>
+    <string name="day_label">Day</string>
+    <string name="all_categories">All Categories</string>
+    <string name="today">TODAY</string>
+    <string name="yesterday">YESTERDAY</string>
+    <string name="filter_icon_desc">Filter</string>
+
+    <!-- Onboarding Screen -->
+    <string name="welcome_title">Welcome to Cashly!</string>
+    <string name="personalize_title">Personalize your experience</string>
+    <string name="choose_currency_desc">First, choose your preferred currency.</string>
+    <string name="choose_theme_desc">Now, select your preferred theme.</string>
+    <string name="continue_btn">Continue</string>
+    <string name="get_started_btn">Get Started</string>
+
+    <!-- Add Category Screen -->
+    <string name="new_category_title">New Category</string>
+    <string name="create_category_btn">Create Category</string>
+    <string name="tap_to_change_icon">Tap to Change Icon</string>
+    <string name="category_name_label">Category Name</string>
+    <string name="category_name_placeholder">e.g. Monthly Rent</string>
+    <string name="monthly_budget_label">Monthly Budget (Optional)</string>
+    <string name="brand_color_label">Brand Color</string>
+
+    <!-- Splash Screen -->
+    <string name="secure_finance">SECURE FINANCE</string>
+    <string name="loading">Loading...</string>
+
+    <!-- New UI Strings -->
+    <string name="monthly_budgets">MONTHLY BUDGETS</string>
+    <string name="spending_by_category">SPENDING BY CATEGORY</string>
+    <string name="financial_evolution">FINANCIAL EVOLUTION</string>
+    <string name="general_category">General</string>
+    <string name="unknown_error">Unknown error</string>
+    <string name="settings_security">Security</string>
+    <string name="settings_security_desc">Protect your data with biometrics.</string>
+    <string name="lock_with_biometrics">Lock with Biometrics</string>
+    <string name="export_subject">Cashly Financial Data Export</string>
+    <string name="export_data_chooser">Export Data</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Daily Reminders</string>
+    <string name="notification_channel_desc">Daily financial reminders and updates.</string>
+
+    <string name="notification_morning_title">Morning Update</string>
+    <string name="notification_morning_body">Check your finances for the day!</string>
+
+    <string name="notification_afternoon_title">Afternoon Update</string>
+    <string name="notification_afternoon_body">How is your budget going?</string>
+
+    <string name="notification_evening_title">Evening Update</string>
+    <string name="notification_evening_body">Don\'t forget to log your last transactions!</string>
+</resources>

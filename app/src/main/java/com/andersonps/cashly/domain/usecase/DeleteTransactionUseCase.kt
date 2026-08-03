@@ -1,0 +1,11 @@
+package com.andersonps.cashly.domain.usecase
+
+import com.andersonps.cashly.domain.model.Transaction
+import com.andersonps.cashly.domain.repository.CashlyRepository
+import javax.inject.Inject
+
+class DeleteTransactionUseCase @Inject constructor(
+    private val repository: CashlyRepository
+) {
+    suspend operator fun invoke(transaction: Transaction) = repository.deleteTransaction(transaction)
+}
