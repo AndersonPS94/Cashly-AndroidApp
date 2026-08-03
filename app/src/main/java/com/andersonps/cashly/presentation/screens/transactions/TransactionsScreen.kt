@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -63,7 +64,7 @@ fun TransactionsScreen(
                     shareFile(context, event.file)
                 }
                 is TransactionsEvent.ShowError -> {
-                    // Could show a snackbar here, but keeping it simple
+                    // Simple error handling
                 }
             }
         }
@@ -83,6 +84,7 @@ fun TransactionsScreen(
                 onDaySelected = viewModel::onDaySelected,
                 onCategorySelected = viewModel::onCategorySelected,
                 onTypeSelected = viewModel::onTypeSelected,
+                onGenerateReport = { viewModel.onGenerateReport(context) },
                 onClearFilters = {
                     viewModel.onYearSelected(null)
                     viewModel.onMonthSelected(null)
@@ -190,20 +192,6 @@ fun TransactionsScreen(
     }
 }
 
-private fun shareFile(context: android.content.Context, file: File) {
-    val uri: Uri = FileProvider.getUriForFile(
-        context,
-        "${context.packageName}.fileprovider",
-        file
-    )
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "application/pdf"
-        putExtra(Intent.EXTRA_STREAM, uri)
-        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
-    context.startActivity(Intent.createChooser(intent, context.getString(R.string.export_data_chooser)))
-}
-
 @Composable
 fun DesignFilterChip(
     selected: Boolean,
@@ -225,20 +213,6 @@ fun DesignFilterChip(
     }
 }
 
-private fun shareFile(context: android.content.Context, file: File) {
-    val uri: Uri = FileProvider.getUriForFile(
-        context,
-        "${context.packageName}.fileprovider",
-        file
-    )
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "application/pdf"
-        putExtra(Intent.EXTRA_STREAM, uri)
-        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
-    context.startActivity(Intent.createChooser(intent, context.getString(R.string.export_data_chooser)))
-}
-
 @Composable
 fun FilterBottomSheetContent(
     uiState: TransactionsUiState,
@@ -247,6 +221,7 @@ fun FilterBottomSheetContent(
     onDaySelected: (Int?) -> Unit,
     onCategorySelected: (Int?) -> Unit,
     onTypeSelected: (TransactionType?) -> Unit,
+    onGenerateReport: () -> Unit,
     onClearFilters: () -> Unit
 ) {
     Column(
@@ -324,23 +299,24 @@ fun FilterBottomSheetContent(
                 }
             }
         }
+
+        // Report Section
+        if (uiState.selectedMonth != null && uiState.selectedYear != null) {
+            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+            Button(
+                onClick = onGenerateReport,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                contentPadding = PaddingValues(16.dp)
+            ) {
+                Icon(Icons.Default.PictureAsPdf, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.generate_report))
+            }
+        }
         
         Spacer(modifier = Modifier.height(32.dp))
     }
-}
-
-private fun shareFile(context: android.content.Context, file: File) {
-    val uri: Uri = FileProvider.getUriForFile(
-        context,
-        "${context.packageName}.fileprovider",
-        file
-    )
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "application/pdf"
-        putExtra(Intent.EXTRA_STREAM, uri)
-        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
-    context.startActivity(Intent.createChooser(intent, context.getString(R.string.export_data_chooser)))
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -376,20 +352,6 @@ fun FilterDropdown(
             }
         }
     }
-}
-
-private fun shareFile(context: android.content.Context, file: File) {
-    val uri: Uri = FileProvider.getUriForFile(
-        context,
-        "${context.packageName}.fileprovider",
-        file
-    )
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "application/pdf"
-        putExtra(Intent.EXTRA_STREAM, uri)
-        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
-    context.startActivity(Intent.createChooser(intent, context.getString(R.string.export_data_chooser)))
 }
 
 @Composable
