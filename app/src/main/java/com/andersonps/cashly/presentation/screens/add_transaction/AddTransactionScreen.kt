@@ -135,7 +135,7 @@ fun AddTransactionScreen(
     }
 
     Scaffold(
-        containerColor = if (isDark) Color(0xFF121212) else Color(0xFFF8F9FA),
+        containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             CenterAlignedTopAppBar(
@@ -144,7 +144,7 @@ fun AddTransactionScreen(
                         stringResource(R.string.add_transaction),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
-                        color = if (isDark) Color.White else Color(0xFF1B5E20)
+                        color = MaterialTheme.colorScheme.primary
                     ) 
                 },
                 navigationIcon = {
@@ -156,7 +156,7 @@ fun AddTransactionScreen(
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack, 
                             contentDescription = stringResource(R.string.back),
-                            tint = if (isDark) Color.White else Color.Black
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 },
@@ -197,8 +197,7 @@ fun AddTransactionScreen(
                             fontSize = 56.sp,
                             color = when {
                                 uiState.amountError != null -> MaterialTheme.colorScheme.error
-                                isDark -> Color(0xFF2ECC71)
-                                else -> Color(0xFF1B5E20)
+                                else -> MaterialTheme.colorScheme.primary
                             }
                         )
                     )
@@ -210,13 +209,12 @@ fun AddTransactionScreen(
                             fontSize = 56.sp,
                             color = when {
                                 uiState.amountError != null -> MaterialTheme.colorScheme.error
-                                isDark -> Color(0xFF2ECC71)
-                                else -> Color(0xFF1B5E20)
+                                else -> MaterialTheme.colorScheme.primary
                             },
                             textAlign = TextAlign.Start
                         ),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        cursorBrush = SolidColor(if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)),
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                         modifier = Modifier.width(IntrinsicSize.Min).padding(start = 4.dp),
                         decorationBox = { innerTextField ->
                             if (uiState.amount.isEmpty()) {
@@ -306,8 +304,8 @@ fun AddTransactionScreen(
                                 viewModel.onRecurrenceChange(it)
                             },
                             colors = SwitchDefaults.colors(
-                                checkedThumbColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20),
-                                checkedTrackColor = (if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)).copy(alpha = 0.5f)
+                                checkedThumbColor = MaterialTheme.colorScheme.primary,
+                                checkedTrackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
                             )
                         )
                     }
@@ -341,15 +339,15 @@ fun AddTransactionScreen(
                                     },
                                     shape = CircleShape,
                                     colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = if (isDark) Color(0xFF2ECC71).copy(alpha = 0.2f) else Color(0xFF1B5E20).copy(alpha = 0.1f),
-                                        selectedLabelColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20),
-                                        selectedLeadingIconColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)
+                                        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer
                                     ),
                                     border = FilterChipDefaults.filterChipBorder(
                                         enabled = true,
                                         selected = uiState.recurrenceInterval == interval,
                                         borderColor = Color.Gray.copy(alpha = 0.2f),
-                                        selectedBorderColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)
+                                        selectedBorderColor = MaterialTheme.colorScheme.primary
                                     )
                                 )
                             }
@@ -423,13 +421,13 @@ fun AddTransactionScreen(
                 Icon(
                     Icons.Default.CheckCircle, 
                     contentDescription = null, 
-                    tint = if (isDark) Color(0xFF2ECC71) else Color(0xFF2E7D32),
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = stringResource(R.string.sync_active),
-                    color = if (isDark) Color(0xFF2ECC71) else Color(0xFF2E7D32),
+                    color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Bold
                 )
@@ -449,14 +447,14 @@ fun AddTransactionScreen(
                     .bounceClick(),
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20),
-                    contentColor = if (isDark) Color.Black else Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
                 ),
                 enabled = !uiState.isSaving
             ) {
                 if (uiState.isSaving) {
                     CircularProgressIndicator(
-                        color = if (isDark) Color.Black else Color.White,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(24.dp)
                     )
                 } else {
@@ -512,7 +510,7 @@ fun FormItem(
                         else -> Color.Black
                     }
                 ),
-                cursorBrush = SolidColor(if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)),
+                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                 decorationBox = { innerTextField ->
                     if (value.isEmpty()) {
                         Text(placeholder, color = Color.Gray.copy(alpha = 0.4f))

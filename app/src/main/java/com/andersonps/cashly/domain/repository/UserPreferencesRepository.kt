@@ -21,4 +21,6 @@ interface UserPreferencesRepository {
     suspend fun setBudgetThreshold(threshold: Float)
     fun isSensitiveInfoMasked(): Flow<Boolean>
     suspend fun setSensitiveInfoMasked(masked: Boolean)
+    fun getPrimaryColor(): Flow<Long>
+    suspend fun setPrimaryColor(color: Long)
 }

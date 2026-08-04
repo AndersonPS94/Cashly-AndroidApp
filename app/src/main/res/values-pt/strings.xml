@@ -40,6 +40,9 @@
     <string name="dark_mode">Modo Escuro</string>
     <string name="settings_back">Voltar</string>
 
+    <string name="settings_brand_color">Cor do Tema</string>
+    <string name="settings_brand_color_desc">Personalize o Cashly com sua cor favorita.</string>
+
     <!-- New Settings -->
     <string name="settings_display">Exibição</string>
     <string name="settings_display_description">Personalize como seu dashboard aparece.</string>

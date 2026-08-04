@@ -24,6 +24,7 @@ class UserPreferencesRepositoryImpl @Inject constructor(
         val LANGUAGE = stringPreferencesKey("language")
         val BUDGET_THRESHOLD = androidx.datastore.preferences.core.floatPreferencesKey("budget_threshold")
         val SENSITIVE_INFO_MASKED = booleanPreferencesKey("sensitive_info_masked")
+        val PRIMARY_COLOR = androidx.datastore.preferences.core.longPreferencesKey("primary_color")
     }
 
     override fun getCurrencyCode(): Flow<String> = dataStore.data.map { preferences ->
@@ -113,6 +114,16 @@ class UserPreferencesRepositoryImpl @Inject constructor(
     override suspend fun setSensitiveInfoMasked(masked: Boolean) {
         dataStore.edit { preferences ->
             preferences[PreferencesKeys.SENSITIVE_INFO_MASKED] = masked
+        }
+    }
+
+    override fun getPrimaryColor(): Flow<Long> = dataStore.data.map { preferences ->
+        preferences[PreferencesKeys.PRIMARY_COLOR] ?: 0xFF2E7D32 // Default Green
+    }
+
+    override suspend fun setPrimaryColor(color: Long) {
+        dataStore.edit { preferences ->
+            preferences[PreferencesKeys.PRIMARY_COLOR] = color
         }
     }
 }

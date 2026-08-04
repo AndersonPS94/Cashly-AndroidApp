@@ -18,6 +18,7 @@ import javax.inject.Inject
 data class SettingsUiState(
     val selectedCurrencyCode: String = "BRL",
     val selectedThemeMode: String = "SYSTEM",
+    val selectedPrimaryColor: Long = 0xFF2E7D32,
     val isBiometricEnabled: Boolean = false,
     val isBalanceVisible: Boolean = true,
     val isNotificationsEnabled: Boolean = true,
@@ -33,6 +34,8 @@ class SettingsViewModel @Inject constructor(
     private val setCurrencyCodeUseCase: SetCurrencyCodeUseCase,
     private val getThemeModeUseCase: GetThemeModeUseCase,
     private val setThemeModeUseCase: SetThemeModeUseCase,
+    private val getPrimaryColorUseCase: GetPrimaryColorUseCase,
+    private val setPrimaryColorUseCase: SetPrimaryColorUseCase,
     private val isBiometricEnabledUseCase: IsBiometricEnabledUseCase,
     private val setBiometricEnabledUseCase: SetBiometricEnabledUseCase,
     private val getBalanceVisibilityUseCase: GetBalanceVisibilityUseCase,
@@ -52,27 +55,29 @@ class SettingsViewModel @Inject constructor(
         combine(
             getCurrencyCodeUseCase(),
             getThemeModeUseCase(),
-            isBiometricEnabledUseCase(),
-            getBalanceVisibilityUseCase()
-        ) { currency, theme, biometric, balanceVisible ->
-            listOf(currency, theme, biometric, balanceVisible)
+            getPrimaryColorUseCase(),
+            isBiometricEnabledUseCase()
+        ) { currency, theme, color, biometric ->
+            listOf(currency, theme, color, biometric)
         },
         combine(
+            getBalanceVisibilityUseCase(),
             isNotificationsEnabledUseCase(),
             getBudgetThresholdUseCase(),
             isSensitiveInfoMaskedUseCase()
-        ) { notifications, threshold, masked ->
-            listOf(notifications, threshold, masked)
+        ) { balanceVisible, notifications, threshold, masked ->
+            listOf(balanceVisible, notifications, threshold, masked)
         }
     ) { firstList, secondList ->
         SettingsUiState(
             selectedCurrencyCode = firstList[0] as String,
             selectedThemeMode = firstList[1] as String,
-            isBiometricEnabled = firstList[2] as Boolean,
-            isBalanceVisible = firstList[3] as Boolean,
-            isNotificationsEnabled = secondList[0] as Boolean,
-            budgetThreshold = secondList[1] as Float,
-            isSensitiveInfoMasked = secondList[2] as Boolean,
+            selectedPrimaryColor = firstList[2] as Long,
+            isBiometricEnabled = firstList[3] as Boolean,
+            isBalanceVisible = secondList[0] as Boolean,
+            isNotificationsEnabled = secondList[1] as Boolean,
+            budgetThreshold = secondList[2] as Float,
+            isSensitiveInfoMasked = secondList[3] as Boolean,
             error = null
         )
     }.catch {
@@ -92,6 +97,12 @@ class SettingsViewModel @Inject constructor(
     fun onThemeSelected(mode: String) {
         viewModelScope.launch {
             setThemeModeUseCase(mode)
+        }
+    }
+
+    fun onPrimaryColorSelected(color: Long) {
+        viewModelScope.launch {
+            setPrimaryColorUseCase(color)
         }
     }
 

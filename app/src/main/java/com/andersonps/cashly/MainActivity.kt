@@ -81,6 +81,7 @@ class MainActivity : FragmentActivity() {
         setContent {
             val currencyCode by viewModel.currencyCode.collectAsState()
             val themeMode by viewModel.themeMode.collectAsState()
+            val primaryColor by viewModel.primaryColor.collectAsState()
             val isBiometricEnabled by viewModel.isBiometricEnabled.collectAsState()
             
             var isAuthenticated by remember { mutableStateOf(false) }
@@ -112,6 +113,7 @@ class MainActivity : FragmentActivity() {
             CashlyTheme(
                 currencyCode = currencyCode,
                 themeMode = themeMode,
+                primaryColorLong = primaryColor,
                 windowSizeClass = windowSizeClass
             ) {
                 if (isAuthenticated) {

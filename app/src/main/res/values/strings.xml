@@ -40,6 +40,9 @@
     <string name="dark_mode">Dark Mode</string>
     <string name="settings_back">Back</string>
 
+    <string name="settings_brand_color">App Theme Color</string>
+    <string name="settings_brand_color_desc">Personalize Cashly with your favorite brand color.</string>
+
     <!-- New Settings -->
     <string name="settings_display">Display</string>
     <string name="settings_display_description">Customize how your dashboard looks.</string>

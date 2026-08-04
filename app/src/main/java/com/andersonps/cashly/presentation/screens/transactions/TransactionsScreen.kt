@@ -131,7 +131,7 @@ fun TransactionsScreen(
                         SoundEffectHelper.playClick(context)
                         showFilterSheet = true
                     }) {
-                        Icon(Icons.Default.FilterList, contentDescription = stringResource(R.string.filter_icon_desc), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(Icons.Default.FilterList, contentDescription = stringResource(R.string.filter_icon_desc), tint = MaterialTheme.colorScheme.primary)
                     }
                     IconButton(onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)

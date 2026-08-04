@@ -92,7 +92,11 @@ fun AddCategoryScreen(
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         onNavigateBack()
                     }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack, 
+                            contentDescription = stringResource(R.string.back),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
@@ -117,8 +121,8 @@ fun AddCategoryScreen(
                         .height(64.dp),
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20),
-                        contentColor = if (isDark) Color.Black else Color.White
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
                     ),
                     enabled = name.isNotBlank()
                 ) {
@@ -199,7 +203,7 @@ fun AddCategoryScreen(
                                 imageVector = IconMapper.map(iconName),
                                 contentDescription = null,
                                 tint = if (selectedIcon == iconName) {
-                                    if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)
+                                    MaterialTheme.colorScheme.primary
                                 } else Color.Gray,
                                 modifier = Modifier.size(28.dp)
                             )
@@ -293,7 +297,7 @@ private fun LabelText(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleSmall,
-        color = if (isDark) Color.White else Color(0xFF1B5E20),
+        color = if (isDark) Color.White else MaterialTheme.colorScheme.primary,
         fontWeight = FontWeight.Bold,
         modifier = Modifier
             .fillMaxWidth()

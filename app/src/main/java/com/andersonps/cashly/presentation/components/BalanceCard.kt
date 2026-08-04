@@ -36,12 +36,7 @@ fun BalanceCard(
     val currencyCode = LocalCurrencyCode.current
     val haptic = LocalHapticFeedback.current
 
-    val isDark = LocalIsDark.current
-    val gradientColors = if (isDark) {
-        listOf(Color(0xFF003913), Color(0xFF2ECC71))
-    } else {
-        listOf(Color(0xFF1B5E20), Color(0xFF2E7D32))
-    }
+    val gradientColors = listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.primary)
 
     Card(
         modifier = modifier.fillMaxWidth(),

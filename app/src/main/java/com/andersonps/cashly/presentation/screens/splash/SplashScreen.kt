@@ -34,8 +34,8 @@ fun SplashScreen(
 ) {
     val context = LocalContext.current
     val isDark = LocalIsDark.current
-    val primaryGreen = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)
-    val backgroundColor = if (isDark) Color(0xFF0C0C0C) else Color(0xFFFFFFFF)
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val backgroundColor = MaterialTheme.colorScheme.background
     
     val scale = remember { Animatable(0f) }
     val alpha = remember { Animatable(0f) }
@@ -99,8 +99,8 @@ fun SplashScreen(
         ) {
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val strokeWidth = 2.dp.toPx()
-                drawLine(primaryGreen, start = androidx.compose.ui.geometry.Offset.Zero, end = androidx.compose.ui.geometry.Offset(size.width, 0f), strokeWidth = strokeWidth)
-                drawLine(primaryGreen, start = androidx.compose.ui.geometry.Offset.Zero, end = androidx.compose.ui.geometry.Offset(0f, size.height), strokeWidth = strokeWidth)
+                drawLine(primaryColor, start = androidx.compose.ui.geometry.Offset.Zero, end = androidx.compose.ui.geometry.Offset(size.width, 0f), strokeWidth = strokeWidth)
+                drawLine(primaryColor, start = androidx.compose.ui.geometry.Offset.Zero, end = androidx.compose.ui.geometry.Offset(0f, size.height), strokeWidth = strokeWidth)
             }
         }
 
@@ -114,14 +114,14 @@ fun SplashScreen(
                     .size(120.dp)
                     .scale(scale.value),
                 shape = RoundedCornerShape(24.dp),
-                color = primaryGreen
+                color = primaryColor
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.Default.AccountBalanceWallet,
                         contentDescription = null,
                         modifier = Modifier.size(64.dp),
-                        tint = if (isDark) Color.Black else Color.White
+                        tint = MaterialTheme.colorScheme.onPrimary
                     )
                 }
             }
@@ -133,7 +133,7 @@ fun SplashScreen(
                 text = "Cashly",
                 style = MaterialTheme.typography.displayMedium,
                 fontWeight = FontWeight.Bold,
-                color = if (isDark) Color.White else primaryGreen,
+                color = if (isDark) Color.White else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.alpha(alpha.value)
             )
             
@@ -169,7 +169,7 @@ fun SplashScreen(
                     modifier = Modifier
                         .fillMaxHeight()
                         .fillMaxWidth(progress.value)
-                        .background(primaryGreen, RoundedCornerShape(2.dp))
+                        .background(primaryColor, RoundedCornerShape(2.dp))
                 )
             }
         }

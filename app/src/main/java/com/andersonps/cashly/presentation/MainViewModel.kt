@@ -3,6 +3,7 @@ package com.andersonps.cashly.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.andersonps.cashly.domain.usecase.GetCurrencyCodeUseCase
+import com.andersonps.cashly.domain.usecase.GetPrimaryColorUseCase
 import com.andersonps.cashly.domain.usecase.GetThemeModeUseCase
 import com.andersonps.cashly.domain.usecase.IsBiometricEnabledUseCase
 import com.andersonps.cashly.domain.usecase.IsNotificationsEnabledUseCase
@@ -17,6 +18,7 @@ import javax.inject.Inject
 class MainViewModel @Inject constructor(
     getCurrencyCodeUseCase: GetCurrencyCodeUseCase,
     getThemeModeUseCase: GetThemeModeUseCase,
+    getPrimaryColorUseCase: GetPrimaryColorUseCase,
     isOnboardingCompletedUseCase: IsOnboardingCompletedUseCase,
     isBiometricEnabledUseCase: IsBiometricEnabledUseCase,
     isNotificationsEnabledUseCase: IsNotificationsEnabledUseCase
@@ -33,6 +35,13 @@ class MainViewModel @Inject constructor(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = "SYSTEM"
+        )
+
+    val primaryColor: StateFlow<Long> = getPrimaryColorUseCase()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = 0xFF2E7D32
         )
 
     val isOnboardingCompleted: StateFlow<Boolean?> = isOnboardingCompletedUseCase()

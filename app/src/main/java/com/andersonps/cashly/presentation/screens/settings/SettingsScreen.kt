@@ -1,9 +1,12 @@
 package com.andersonps.cashly.presentation.screens.settings
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -12,6 +15,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -99,7 +103,11 @@ fun SettingsScreen(
                         SoundEffectHelper.playClick(context)
                         onNavigateBack()
                     }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack, 
+                            contentDescription = stringResource(R.string.settings_back),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
                     }
                 }
             )
@@ -151,6 +159,63 @@ fun SettingsScreen(
                         isSelected = uiState.selectedThemeMode == "DARK",
                         onClick = { viewModel.onThemeSelected("DARK") }
                     )
+                }
+            }
+
+            // Primary Color Section
+            item {
+                SettingsHeader(
+                    title = stringResource(R.string.settings_brand_color),
+                    description = stringResource(R.string.settings_brand_color_desc)
+                )
+            }
+            item {
+                val availableColors = listOf(
+                    0xFF2E7D32, // Default Green
+                    0xFFE74C3C, // Red
+                    0xFF3498DB, // Blue
+                    0xFFF39C12, // Orange
+                    0xFF9B59B6, // Purple
+                    0xFF1ABC9C, // Teal
+                    0xFF34495E, // Dark Blue
+                    0xFFD81B60  // Pink
+                )
+                
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(24.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    shadowElevation = 0.dp
+                ) {
+                    LazyRow(
+                        modifier = Modifier.padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        items(availableColors) { colorValue ->
+                            Box(
+                                modifier = Modifier
+                                    .size(if (uiState.selectedPrimaryColor == colorValue) 56.dp else 48.dp)
+                                    .background(Color(colorValue), CircleShape)
+                                    .clickable { 
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        SoundEffectHelper.playClick(context)
+                                        viewModel.onPrimaryColorSelected(colorValue) 
+                                    }
+                                    .padding(4.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (uiState.selectedPrimaryColor == colorValue) {
+                                    Icon(
+                                        imageVector = Icons.Default.Check,
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(24.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
 

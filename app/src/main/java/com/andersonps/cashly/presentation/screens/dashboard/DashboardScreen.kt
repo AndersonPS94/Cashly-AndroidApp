@@ -138,7 +138,7 @@ fun DashboardContent(
                                     Icon(
                                         Icons.Default.Settings,
                                         contentDescription = stringResource(R.string.settings),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        tint = MaterialTheme.colorScheme.primary
                                     )
                                 }
                             }
@@ -266,7 +266,7 @@ fun MonthSelector(
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = stringResource(R.string.nav_prev_month),
-                    tint = MaterialTheme.colorScheme.onSurface
+                    tint = MaterialTheme.colorScheme.primary
                 )
             }
             AnimatedContent(
@@ -299,7 +299,7 @@ fun MonthSelector(
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = stringResource(R.string.nav_next_month),
-                    tint = MaterialTheme.colorScheme.onSurface
+                    tint = MaterialTheme.colorScheme.primary
                 )
             }
         }
