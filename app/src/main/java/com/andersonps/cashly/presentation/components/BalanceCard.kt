@@ -36,7 +36,14 @@ fun BalanceCard(
     val currencyCode = LocalCurrencyCode.current
     val haptic = LocalHapticFeedback.current
 
-    val gradientColors = listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.primary)
+    val isDark = LocalIsDark.current
+    val gradientColors = if (isDark) {
+        listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.surfaceContainer)
+    } else {
+        listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primaryContainer)
+    }
+
+    val contentColor = if (isDark) MaterialTheme.colorScheme.onSurface else Color.White
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -57,7 +64,7 @@ fun BalanceCard(
                     Text(
                         text = stringResource(R.string.total_balance),
                         style = MaterialTheme.typography.labelMedium,
-                        color = Color.White.copy(alpha = 0.7f),
+                        color = contentColor.copy(alpha = 0.7f),
                         fontWeight = FontWeight.Bold
                     )
                     IconButton(
@@ -70,7 +77,7 @@ fun BalanceCard(
                         Icon(
                             imageVector = if (isBalanceVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                             contentDescription = if (isBalanceVisible) stringResource(R.string.hide_balance_desc) else stringResource(R.string.show_balance_desc),
-                            tint = Color.White.copy(alpha = 0.7f)
+                            tint = contentColor.copy(alpha = 0.7f)
                         )
                     }
                 }
@@ -78,9 +85,9 @@ fun BalanceCard(
                     text = if (isBalanceVisible) CurrencyUtils.formatCurrency(balance, currencyCode) else "••••",
                     style = MaterialTheme.typography.displayMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        fontSize = 32.sp // Reduced to fit better on smaller screens
+                        fontSize = 32.sp
                     ),
-                    color = Color.White
+                    color = contentColor
                 )
                 
                 Spacer(modifier = Modifier.height(CashlyTheme.spacing.large))
@@ -93,15 +100,17 @@ fun BalanceCard(
                         label = stringResource(R.string.income),
                         amount = income,
                         icon = "↑",
-                        color = MaterialTheme.colorScheme.secondary,
-                        isVisible = isBalanceVisible
+                        color = if (isDark) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+                        isVisible = isBalanceVisible,
+                        contentColor = contentColor
                     )
                     BalanceItem(
                         label = stringResource(R.string.expenses),
                         amount = expense,
                         icon = "↓",
                         color = MaterialTheme.colorScheme.error,
-                        isVisible = isBalanceVisible
+                        isVisible = isBalanceVisible,
+                        contentColor = contentColor
                     )
                 }
             }
@@ -115,7 +124,8 @@ private fun BalanceItem(
     amount: Double,
     icon: String,
     color: Color,
-    isVisible: Boolean
+    isVisible: Boolean,
+    contentColor: Color
 ) {
     val currencyCode = LocalCurrencyCode.current
     
@@ -123,7 +133,7 @@ private fun BalanceItem(
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
-            color = Color.White.copy(alpha = 0.7f)
+            color = contentColor.copy(alpha = 0.7f)
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -138,7 +148,7 @@ private fun BalanceItem(
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold
                 ),
-                color = Color.White
+                color = contentColor
             )
         }
     }
