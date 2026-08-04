@@ -135,7 +135,13 @@ class AddTransactionViewModel @Inject constructor(
     }
 
     fun onDateChange(date: LocalDateTime) {
-        _uiState.update { it.copy(date = date) }
+        // Adjust the time to be the current time when changing the date
+        val now = LocalDateTime.now()
+        val adjustedDate = date.withHour(now.hour)
+            .withMinute(now.minute)
+            .withSecond(now.second)
+            .withNano(now.nano)
+        _uiState.update { it.copy(date = adjustedDate) }
     }
 
     fun onAttachmentChange(path: String?) {

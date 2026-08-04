@@ -1,7 +1,5 @@
 package com.andersonps.cashly.presentation.screens.onboarding
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -12,18 +10,18 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Currency
 import com.andersonps.cashly.presentation.screens.settings.CurrencyItem
+import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.hapticClickable
 import com.andersonps.cashly.presentation.util.bounceClick
 
@@ -33,6 +31,7 @@ fun OnboardingScreen(
     viewModel: OnboardingViewModel = hiltViewModel()
 ) {
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
     var currentStep by remember { mutableStateOf(0) }
 
@@ -83,6 +82,7 @@ fun OnboardingScreen(
             Button(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    SoundEffectHelper.playClick(context)
                     if (currentStep == 0) {
                         currentStep = 1
                     } else {

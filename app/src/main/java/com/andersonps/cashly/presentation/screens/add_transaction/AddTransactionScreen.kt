@@ -48,6 +48,7 @@ import com.andersonps.cashly.presentation.components.DesignSegmentedToggle
 import com.andersonps.cashly.presentation.components.IconMapper
 import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
 import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.hapticClickable
 import com.andersonps.cashly.presentation.util.bounceClick
 
@@ -96,7 +97,7 @@ fun AddTransactionScreen(
 
     if (showDatePicker) {
         val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = uiState.date.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            initialSelectedDateMillis = uiState.date.atZone(ZoneId.of("UTC")).toInstant().toEpochMilli()
         )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
@@ -149,6 +150,7 @@ fun AddTransactionScreen(
                 navigationIcon = {
                     IconButton(onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        SoundEffectHelper.playClick(context)
                         onNavigateBack()
                     }) {
                         Icon(
@@ -298,7 +300,11 @@ fun AddTransactionScreen(
                         )
                         Switch(
                             checked = uiState.isRecurring,
-                            onCheckedChange = viewModel::onRecurrenceChange,
+                            onCheckedChange = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                SoundEffectHelper.playToggle(context)
+                                viewModel.onRecurrenceChange(it)
+                            },
                             colors = SwitchDefaults.colors(
                                 checkedThumbColor = if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20),
                                 checkedTrackColor = (if (isDark) Color(0xFF2ECC71) else Color(0xFF1B5E20)).copy(alpha = 0.5f)
@@ -321,7 +327,11 @@ fun AddTransactionScreen(
                                 }
                                 FilterChip(
                                     selected = uiState.recurrenceInterval == interval,
-                                    onClick = { viewModel.onIntervalChange(interval) },
+                                    onClick = { 
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        SoundEffectHelper.playClick(context)
+                                        viewModel.onIntervalChange(interval) 
+                                    },
                                     label = { 
                                         Text(
                                             text = label,
@@ -371,7 +381,10 @@ fun AddTransactionScreen(
                         modifier = Modifier.padding(vertical = 12.dp), 
                         color = if (isDark) Color(0xFF2A2A2A) else Color(0xFFF5F5F5)
                     )
-                    Box(modifier = Modifier.hapticClickable { showDatePicker = true }) {
+                    Box(modifier = Modifier.hapticClickable {
+                        SoundEffectHelper.playClick(context)
+                        showDatePicker = true 
+                    }) {
                         FormItem(
                             icon = Icons.Default.DateRange,
                             label = stringResource(R.string.date_label),
@@ -427,6 +440,7 @@ fun AddTransactionScreen(
             Button(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    SoundEffectHelper.playClick(context)
                     viewModel.saveTransaction()
                 },
                 modifier = Modifier

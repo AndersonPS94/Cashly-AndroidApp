@@ -37,6 +37,7 @@ import com.andersonps.cashly.presentation.theme.CashlyTheme
 import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
 import com.andersonps.cashly.presentation.theme.LocalIsDark
 import com.andersonps.cashly.presentation.util.CurrencyUtils
+import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.hapticClickable
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -89,6 +90,7 @@ fun CategoriesScreen(
                 actions = {
                     IconButton(onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        SoundEffectHelper.playClick(context)
                         onSettingsClick()
                     }) {
                         Icon(
@@ -107,6 +109,7 @@ fun CategoriesScreen(
             FloatingActionButton(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    SoundEffectHelper.playClick(context)
                     onAddCategory()
                 },
                 containerColor = MaterialTheme.colorScheme.primary,
@@ -214,13 +217,13 @@ fun CategoryItem(
     category: Category,
     onClick: () -> Unit
 ) {
-    val haptic = LocalHapticFeedback.current
     Surface(
-        onClick = {
-            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-            onClick()
-        },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .hapticClickable(
+                hapticType = HapticFeedbackType.TextHandleMove,
+                onClick = onClick
+            ),
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(20.dp)
     ) {
@@ -285,6 +288,7 @@ fun DesignSegmentedToggle(
 ) {
     val isDark = LocalIsDark.current
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -296,6 +300,7 @@ fun DesignSegmentedToggle(
                 isSelected = selectedType == TransactionType.EXPENSE,
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    SoundEffectHelper.playToggle(context)
                     onTypeSelected(TransactionType.EXPENSE)
                 },
                 modifier = Modifier.weight(1f)
@@ -305,6 +310,7 @@ fun DesignSegmentedToggle(
                 isSelected = selectedType == TransactionType.INCOME,
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    SoundEffectHelper.playToggle(context)
                     onTypeSelected(TransactionType.INCOME)
                 },
                 modifier = Modifier.weight(1f)
@@ -322,6 +328,7 @@ private fun ToggleButton(
 ) {
     val isDark = LocalIsDark.current
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
     val selectedColor = if (isDark) {
         MaterialTheme.colorScheme.primaryContainer
     } else {
@@ -335,6 +342,7 @@ private fun ToggleButton(
     Surface(
         onClick = {
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            SoundEffectHelper.playToggle(context)
             onClick()
         },
         modifier = modifier.height(44.dp),

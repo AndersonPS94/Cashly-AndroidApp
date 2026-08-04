@@ -114,10 +114,28 @@ class TransactionsViewModel @Inject constructor(
 
     fun onYearSelected(year: Int?) {
         _selectedYear.value = year
+        validateDay()
     }
 
     fun onMonthSelected(month: Int?) {
         _selectedMonth.value = month
+        validateDay()
+    }
+
+    private fun validateDay() {
+        val day = _selectedDay.value ?: return
+        val month = _selectedMonth.value ?: return
+        val year = _selectedYear.value ?: LocalDate.now().year
+        
+        val maxDays = try {
+            YearMonth.of(year, month).lengthOfMonth()
+        } catch (e: Exception) {
+            31
+        }
+        
+        if (day > maxDays) {
+            _selectedDay.value = maxDays
+        }
     }
 
     fun onDaySelected(day: Int?) {

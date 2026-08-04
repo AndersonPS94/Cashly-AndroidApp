@@ -40,6 +40,7 @@ import android.net.Uri
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.components.*
+import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.hapticClickable
 import com.andersonps.cashly.presentation.util.bounceClick
 import java.io.File
@@ -126,12 +127,14 @@ fun TransactionsScreen(
                 actions = {
                     IconButton(onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        SoundEffectHelper.playClick(context)
                         showFilterSheet = true
                     }) {
                         Icon(Icons.Default.FilterList, contentDescription = stringResource(R.string.filter_icon_desc), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     IconButton(onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        SoundEffectHelper.playClick(context)
                         onSettingsClick()
                     }) {
                         Icon(
@@ -150,6 +153,7 @@ fun TransactionsScreen(
             FloatingActionButton(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    SoundEffectHelper.playClick(context)
                     onAddTransaction()
                 },
                 containerColor = MaterialTheme.colorScheme.primary,
@@ -226,9 +230,11 @@ fun DesignFilterChip(
     onClick: () -> Unit
 ) {
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
     Surface(
         onClick = {
             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            SoundEffectHelper.playClick(context)
             onClick()
         },
         color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
@@ -302,9 +308,20 @@ fun FilterBottomSheetContent(
                     },
                     onOptionSelected = { onMonthSelected(java.time.Month.valueOf(it.uppercase()).value) }
                 )
+                
+                val daysInMonth = remember(uiState.selectedYear, uiState.selectedMonth) {
+                    val year = uiState.selectedYear ?: LocalDate.now().year
+                    val month = uiState.selectedMonth ?: 1
+                    try {
+                        java.time.YearMonth.of(year, month).lengthOfMonth()
+                    } catch (e: Exception) {
+                        31
+                    }
+                }
+                
                 FilterDropdown(
                     label = uiState.selectedDay?.toString() ?: stringResource(R.string.day_label),
-                    options = (1..31).map { it.toString() },
+                    options = (1..daysInMonth).map { it.toString() },
                     onOptionSelected = { onDaySelected(it.toInt()) }
                 )
             }
@@ -360,11 +377,13 @@ fun FilterDropdown(
 ) {
     var expanded by remember { mutableStateOf(false) }
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
     
     Box {
         Surface(
             onClick = {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                SoundEffectHelper.playClick(context)
                 expanded = true
             },
             color = MaterialTheme.colorScheme.surfaceContainer,

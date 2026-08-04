@@ -12,12 +12,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Category
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.hapticClickable
 
 @Composable
@@ -28,6 +30,7 @@ fun DesignSegmentedToggle(
 ) {
     val isDark = LocalIsDark.current
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -39,6 +42,7 @@ fun DesignSegmentedToggle(
                 isSelected = selectedType == TransactionType.EXPENSE,
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    SoundEffectHelper.playToggle(context)
                     onTypeSelected(TransactionType.EXPENSE)
                 },
                 modifier = Modifier.weight(1f)
@@ -48,6 +52,7 @@ fun DesignSegmentedToggle(
                 isSelected = selectedType == TransactionType.INCOME,
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    SoundEffectHelper.playToggle(context)
                     onTypeSelected(TransactionType.INCOME)
                 },
                 modifier = Modifier.weight(1f)
@@ -64,17 +69,17 @@ fun DesignCategoryItem(
     modifier: Modifier = Modifier
 ) {
     val isDark = LocalIsDark.current
-    val haptic = LocalHapticFeedback.current
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
     ) {
         Surface(
-            onClick = {
-                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                onClick()
-            },
-            modifier = Modifier.size(72.dp),
+            modifier = Modifier
+                .size(72.dp)
+                .hapticClickable(
+                    hapticType = HapticFeedbackType.TextHandleMove,
+                    onClick = onClick
+                ),
             shape = RoundedCornerShape(12.dp),
             color = if (isSelected) {
                 Color(category.color)
@@ -113,13 +118,13 @@ private fun ToggleButton(
     modifier: Modifier = Modifier
 ) {
     val isDark = LocalIsDark.current
-    val haptic = LocalHapticFeedback.current
     Surface(
-        onClick = {
-            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-            onClick()
-        },
-        modifier = modifier.height(44.dp),
+        modifier = modifier
+            .height(44.dp)
+            .hapticClickable(
+                hapticType = HapticFeedbackType.LongPress,
+                onClick = onClick
+            ),
         shape = RoundedCornerShape(8.dp),
         color = if (isSelected) {
             MaterialTheme.colorScheme.primary

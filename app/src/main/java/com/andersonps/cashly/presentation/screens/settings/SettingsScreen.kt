@@ -24,6 +24,7 @@ import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Currency
 import com.andersonps.cashly.presentation.components.CashlyAlertDialog
 import com.andersonps.cashly.presentation.util.CsvExporter
+import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.hapticClickable
 import kotlinx.coroutines.launch
 
@@ -66,6 +67,7 @@ fun SettingsScreen(
                 Button(
                     onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        SoundEffectHelper.playClick(context)
                         viewModel.onClearAllData()
                         showClearDataDialog = false
                     },
@@ -94,6 +96,7 @@ fun SettingsScreen(
                 navigationIcon = {
                     IconButton(onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        SoundEffectHelper.playClick(context)
                         onNavigateBack()
                     }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
@@ -319,6 +322,7 @@ fun ToggleOption(
     onCheckedChange: (Boolean) -> Unit
 ) {
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceVariant,
@@ -338,6 +342,7 @@ fun ToggleOption(
                 checked = checked,
                 onCheckedChange = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    SoundEffectHelper.playToggle(context)
                     onCheckedChange(it)
                 }
             )

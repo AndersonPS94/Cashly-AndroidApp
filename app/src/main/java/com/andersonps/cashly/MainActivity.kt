@@ -44,6 +44,7 @@ import com.andersonps.cashly.presentation.navigation.CashlyNavGraph
 import com.andersonps.cashly.presentation.navigation.Screen
 import com.andersonps.cashly.presentation.theme.CashlyTheme
 import com.andersonps.cashly.presentation.util.BiometricAuthenticator
+import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -153,6 +154,7 @@ class MainActivity : FragmentActivity() {
                                         selected = isSelected,
                                         onClick = {
                                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            SoundEffectHelper.playNavigation(context)
                                             navController.navigate(screen.route) {
                                                 popUpTo(navController.graph.findStartDestination().id) {
                                                     saveState = true
@@ -199,6 +201,8 @@ class MainActivity : FragmentActivity() {
                                                     unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant
                                                 ),
                                                 onClick = {
+                                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                    SoundEffectHelper.playNavigation(context)
                                                     navController.navigate(screen.route) {
                                                         popUpTo(navController.graph.findStartDestination().id) {
                                                             saveState = true

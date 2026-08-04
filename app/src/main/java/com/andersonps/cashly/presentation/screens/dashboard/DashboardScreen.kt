@@ -17,12 +17,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.andersonps.cashly.R
@@ -30,6 +29,7 @@ import com.andersonps.cashly.domain.model.Transaction
 import com.andersonps.cashly.presentation.components.*
 import com.andersonps.cashly.presentation.theme.CashlyTheme
 import com.andersonps.cashly.domain.model.Category
+import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.bounceClick
 
 import java.time.format.DateTimeFormatter
@@ -75,6 +75,7 @@ fun DashboardContent(
     onUpdateBudget: (Category, Double?) -> Unit
 ) {
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
     val monthFormatter = remember { DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault()) }
     
     var categoryToEdit by remember { mutableStateOf<Category?>(null) }
@@ -96,6 +97,7 @@ fun DashboardContent(
             FloatingActionButton(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    SoundEffectHelper.playClick(context)
                     onAddTransaction()
                 },
                 containerColor = MaterialTheme.colorScheme.primary,
@@ -244,6 +246,7 @@ fun MonthSelector(
     onNext: () -> Unit
 ) {
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -256,6 +259,7 @@ fun MonthSelector(
         ) {
             IconButton(onClick = {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                SoundEffectHelper.playNavigation(context)
                 onPrevious()
             }) {
                 Icon(
@@ -288,6 +292,7 @@ fun MonthSelector(
             }
             IconButton(onClick = {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                SoundEffectHelper.playNavigation(context)
                 onNext()
             }) {
                 Icon(
