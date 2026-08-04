@@ -37,13 +37,8 @@ fun BalanceCard(
     val haptic = LocalHapticFeedback.current
 
     val isDark = LocalIsDark.current
-    val gradientColors = if (isDark) {
-        listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.surfaceContainer)
-    } else {
-        listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primaryContainer)
-    }
-
-    val contentColor = if (isDark) MaterialTheme.colorScheme.onSurface else Color.White
+    val gradientColors = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primaryContainer)
+    val contentColor = MaterialTheme.colorScheme.onPrimary
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -100,7 +95,7 @@ fun BalanceCard(
                         label = stringResource(R.string.income),
                         amount = income,
                         icon = "↑",
-                        color = if (isDark) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+                        color = if (isDark) Color.White else contentColor,
                         isVisible = isBalanceVisible,
                         contentColor = contentColor
                     )
@@ -108,7 +103,7 @@ fun BalanceCard(
                         label = stringResource(R.string.expenses),
                         amount = expense,
                         icon = "↓",
-                        color = MaterialTheme.colorScheme.error,
+                        color = if (isDark) Color.Red else MaterialTheme.colorScheme.error,
                         isVisible = isBalanceVisible,
                         contentColor = contentColor
                     )

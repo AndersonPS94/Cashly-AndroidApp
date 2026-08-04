@@ -170,7 +170,8 @@ fun CategoriesScreen(
 
 @Composable
 fun HeroCard() {
-    val gradientColors = listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.primary)
+    val gradientColors = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primaryContainer)
+    val contentColor = MaterialTheme.colorScheme.onPrimary
 
     Surface(
         modifier = Modifier
@@ -191,7 +192,7 @@ fun HeroCard() {
                 Text(
                     text = stringResource(R.string.financial_structure),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.White.copy(alpha = 0.7f),
+                    color = contentColor.copy(alpha = 0.7f),
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 1.sp
                 )
@@ -199,7 +200,7 @@ fun HeroCard() {
                 Text(
                     text = stringResource(R.string.organize_flows),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = Color.White,
+                    color = contentColor,
                     fontWeight = FontWeight.Bold,
                     lineHeight = 32.sp
                 )
