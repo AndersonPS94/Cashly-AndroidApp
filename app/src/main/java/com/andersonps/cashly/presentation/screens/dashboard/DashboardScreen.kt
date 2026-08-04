@@ -29,6 +29,7 @@ import com.andersonps.cashly.domain.model.Transaction
 import com.andersonps.cashly.presentation.components.*
 import com.andersonps.cashly.presentation.theme.CashlyTheme
 import com.andersonps.cashly.domain.model.Category
+import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.bounceClick
 
@@ -222,7 +223,7 @@ fun DashboardContent(
                                         .animateItem()
                                         .bounceClick(),
                                     transaction = transaction,
-                                    categoryName = category?.name ?: generalCategoryName,
+                                    categoryName = getLocalizedCategoryName(category?.name ?: generalCategoryName, category?.icon ?: "💰"),
                                     categoryIcon = category?.icon ?: "💰",
                                     categoryColor = category?.color ?: 0xFF9E9E9E,
                                     onDelete = { onDeleteTransaction(transaction) },

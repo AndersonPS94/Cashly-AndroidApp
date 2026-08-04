@@ -16,6 +16,8 @@ sealed class Screen(val route: String, @StringRes val resourceId: Int, val icon:
     object Transactions : Screen("transactions", R.string.nav_transactions, Icons.AutoMirrored.Filled.List)
     object Categories : Screen("categories", R.string.nav_categories, Icons.Default.Category)
     object Settings : Screen("settings", R.string.nav_settings, Icons.Default.Settings)
-    object AddTransaction : Screen("add_transaction", R.string.add_transaction, null)
+    object AddTransaction : Screen("add_transaction?type={type}&id={id}", R.string.add_transaction, null) {
+        fun createRoute(type: String = "EXPENSE", id: Int = -1) = "add_transaction?type=$type&id=$id"
+    }
     object AddCategory : Screen("add_category", R.string.add_category, null)
 }

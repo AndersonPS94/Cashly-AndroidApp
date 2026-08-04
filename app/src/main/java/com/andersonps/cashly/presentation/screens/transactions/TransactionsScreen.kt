@@ -41,6 +41,7 @@ import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.components.*
 import com.andersonps.cashly.presentation.util.SoundEffectHelper
+import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import com.andersonps.cashly.presentation.util.hapticClickable
 import com.andersonps.cashly.presentation.util.bounceClick
 import java.io.File
@@ -209,7 +210,7 @@ fun TransactionsScreen(
                                     .animateItem()
                                     .bounceClick(),
                                 transaction = transaction,
-                                categoryName = category?.name ?: generalCategoryName,
+                                categoryName = getLocalizedCategoryName(category?.name ?: generalCategoryName, category?.icon ?: "💰"),
                                 categoryIcon = category?.icon ?: "💰",
                                 categoryColor = category?.color ?: 0xFF9E9E9E,
                                 onDelete = { viewModel.onDeleteTransaction(transaction) },
@@ -343,7 +344,7 @@ fun FilterBottomSheetContent(
                 uiState.categories.forEach { category ->
                     DesignFilterChip(
                         selected = uiState.selectedCategoryId == category.id,
-                        label = category.name
+                        label = getLocalizedCategoryName(category.name, category.icon)
                     ) { onCategorySelected(category.id) }
                 }
             }

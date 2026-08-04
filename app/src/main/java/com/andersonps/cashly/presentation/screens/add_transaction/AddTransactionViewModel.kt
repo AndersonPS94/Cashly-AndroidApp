@@ -54,6 +54,7 @@ class AddTransactionViewModel @Inject constructor(
 
     private var allCategories: List<Category> = emptyList()
     private val transactionId: Int = savedStateHandle.get<Int>("id") ?: -1
+    private val initialType: String? = savedStateHandle.get<String>("type")
 
     init {
         loadData()
@@ -62,6 +63,14 @@ class AddTransactionViewModel @Inject constructor(
     private fun loadData() {
         viewModelScope.launch {
             try {
+                // Apply initial type if provided (e.g. from deep link)
+                initialType?.let { typeStr ->
+                    try {
+                        val type = TransactionType.valueOf(typeStr.uppercase())
+                        _uiState.update { it.copy(type = type) }
+                    } catch (e: Exception) {}
+                }
+
                 // Load categories first
                 getCategoriesUseCase().collect { categories ->
                     allCategories = categories

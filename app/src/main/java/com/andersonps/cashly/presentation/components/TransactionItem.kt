@@ -25,6 +25,7 @@ import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.theme.CashlyTheme
 import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
 import com.andersonps.cashly.presentation.util.CurrencyUtils
+import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import com.andersonps.cashly.presentation.util.hapticClickable
 import java.time.format.DateTimeFormatter
 
@@ -128,7 +129,7 @@ fun TransactionItem(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = categoryName.uppercase(),
+                                text = getLocalizedCategoryName(categoryName, categoryIcon).uppercase(),
                                 modifier = Modifier.padding(horizontal = CashlyTheme.spacing.small, vertical = CashlyTheme.spacing.extraSmall / 2),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,

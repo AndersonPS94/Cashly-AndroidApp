@@ -152,6 +152,10 @@
     <string name="continue_btn">Continue</string>
     <string name="get_started_btn">Get Started</string>
 
+    <!-- App Shortcuts -->
+    <string name="shortcut_new_expense">New Expense</string>
+    <string name="shortcut_new_income">New Income</string>
+
     <!-- Add Category Screen -->
     <string name="new_category_title">New Category</string>
     <string name="create_category_btn">Create Category</string>
@@ -194,6 +198,11 @@
 
     <string name="notification_evening_title">Evening Update</string>
     <string name="notification_evening_body">Don\'t forget to log your last transactions!</string>
+
+    <string name="notification_add_expense">Add Expense</string>
+
+    <string name="notification_budget_alert_title">Budget Alert</string>
+    <string name="notification_budget_alert_body">You reached %1$d%% of your %2$s budget!</string>
 
     <!-- Report -->
     <string name="generate_report">Generate Report</string>

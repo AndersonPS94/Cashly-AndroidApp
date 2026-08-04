@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_expense"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/shortcut_new_expense">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.andersonps.cashly"
+            android:targetClass="com.andersonps.cashly.MainActivity"
+            android:data="cashly://add_transaction?type=EXPENSE" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="new_income"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/shortcut_new_income">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.andersonps.cashly"
+            android:targetClass="com.andersonps.cashly.MainActivity"
+            android:data="cashly://add_transaction?type=INCOME" />
+    </shortcut>
+</shortcuts>

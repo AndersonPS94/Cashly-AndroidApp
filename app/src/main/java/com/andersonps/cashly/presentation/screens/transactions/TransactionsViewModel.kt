@@ -1,5 +1,6 @@
 package com.andersonps.cashly.presentation.screens.transactions
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.andersonps.cashly.domain.model.Category
@@ -9,9 +10,11 @@ import com.andersonps.cashly.domain.usecase.DeleteTransactionUseCase
 import com.andersonps.cashly.domain.usecase.GetCategoriesUseCase
 import com.andersonps.cashly.domain.usecase.GetTransactionsUseCase
 import com.andersonps.cashly.presentation.util.UiText
+import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import com.andersonps.cashly.util.PdfGenerator
 import com.andersonps.cashly.R
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.io.File
@@ -50,7 +53,8 @@ data class FilterParams(
 class TransactionsViewModel @Inject constructor(
     private val getTransactionsUseCase: GetTransactionsUseCase,
     private val getCategoriesUseCase: GetCategoriesUseCase,
-    private val deleteTransactionUseCase: DeleteTransactionUseCase
+    private val deleteTransactionUseCase: DeleteTransactionUseCase,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private val _selectedYear = MutableStateFlow<Int?>(null)
@@ -86,9 +90,13 @@ class TransactionsViewModel @Inject constructor(
             val matchesDay = filters.day == null || tx.date.dayOfMonth == filters.day
             val matchesCategory = filters.categoryId == null || tx.categoryId == filters.categoryId
             val matchesType = filters.type == null || tx.type == filters.type
+            
+            val category = categories.find { it.id == tx.categoryId }
+            val localizedCatName = category?.let { getLocalizedCategoryName(context, it.name, it.icon) }
+            
             val matchesQuery = filters.query.isEmpty() || 
                 tx.title.contains(filters.query, ignoreCase = true) ||
-                categories.find { it.id == tx.categoryId }?.name?.contains(filters.query, ignoreCase = true) == true
+                localizedCatName?.contains(filters.query, ignoreCase = true) == true
             
             matchesYear && matchesMonth && matchesDay && matchesCategory && matchesType && matchesQuery
         }
@@ -164,7 +172,7 @@ class TransactionsViewModel @Inject constructor(
         }
     }
 
-    fun onGenerateReport(context: android.content.Context) {
+    fun onGenerateReport(context: Context) {
         val state = uiState.value
         val month = state.selectedMonth ?: return
         val year = state.selectedYear ?: return

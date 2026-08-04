@@ -8,6 +8,7 @@ import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Transaction
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.domain.model.Category
+import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import java.io.File
 import java.io.FileOutputStream
 import java.time.format.DateTimeFormatter
@@ -252,7 +253,8 @@ class PdfGenerator(private val context: Context) {
             paint.textSize = 8f
             paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
             val percentage = if (totalExpense > 0) (pair.second / totalExpense * 100).toInt() else 0
-            val label = "${category?.name ?: context.getString(R.string.pdf_others)}: $percentage%"
+            val catName = category?.let { getLocalizedCategoryName(context, it.name, it.icon) } ?: context.getString(R.string.pdf_others)
+            val label = "$catName: $percentage%"
             canvas.drawText(label, itemX + 15f, itemY, paint)
         }
 
@@ -275,7 +277,7 @@ class PdfGenerator(private val context: Context) {
         var currentY = startY + 20f
         expensesByCategory.take(5).forEach { pair ->
             val category = categories.find { it.id == pair.first }
-            val name = category?.name ?: context.getString(R.string.pdf_others)
+            val name = category?.let { getLocalizedCategoryName(context, it.name, it.icon) } ?: context.getString(R.string.pdf_others)
             val amount = pair.second
             
             paint.color = Color.BLACK
@@ -355,7 +357,7 @@ class PdfGenerator(private val context: Context) {
 
             // Category Pill
             val cat = categories.find { it.id == tx.categoryId }
-            val catName = cat?.name ?: context.getString(R.string.general_category)
+            val catName = cat?.let { getLocalizedCategoryName(context, it.name, it.icon) } ?: context.getString(R.string.general_category)
             val catWidth = paint.measureText(catName) + 12f
             val pillRect = RectF(colCat + 5f, currentY - 10f, colCat + 5f + catWidth, currentY + 4f)
             paint.color = pillBg

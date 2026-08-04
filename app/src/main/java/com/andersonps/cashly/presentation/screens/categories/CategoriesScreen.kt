@@ -38,6 +38,7 @@ import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
 import com.andersonps.cashly.presentation.theme.LocalIsDark
 import com.andersonps.cashly.presentation.util.CurrencyUtils
 import com.andersonps.cashly.presentation.util.SoundEffectHelper
+import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import com.andersonps.cashly.presentation.util.hapticClickable
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -251,8 +252,9 @@ fun CategoryItem(
             Spacer(modifier = Modifier.width(20.dp))
             
             Column(modifier = Modifier.weight(1f)) {
+                val localizedName = getLocalizedCategoryName(category.name, category.icon)
                 Text(
-                    text = category.name,
+                    text = localizedName,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -266,7 +268,7 @@ fun CategoryItem(
                     )
                 }
                 Text(
-                    text = getMockSubtitle(category.name),
+                    text = getMockSubtitle(localizedName),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -361,19 +363,18 @@ private fun ToggleButton(
 }
 
 @Composable
-private fun getMockSubtitle(name: String): String {
-    return when (name.lowercase()) {
-        "food", "dining & food", "alimentação" -> stringResource(R.string.subtitle_food)
-        "transport", "transporte" -> stringResource(R.string.subtitle_transport)
-        "shopping", "compras" -> stringResource(R.string.subtitle_shopping)
-        "rent", "housing", "aluguel" -> stringResource(R.string.subtitle_rent)
-        "salary", "salário" -> stringResource(R.string.subtitle_salary)
-        "freelance" -> stringResource(R.string.subtitle_freelance)
-        "investments", "investimentos" -> stringResource(R.string.subtitle_investments)
-        "gifts", "presentes" -> stringResource(R.string.subtitle_gifts)
-        "bonus", "bônus" -> stringResource(R.string.subtitle_bonus)
-        "refund", "reembolso" -> stringResource(R.string.subtitle_refund)
-        "health", "saúde" -> stringResource(R.string.subtitle_generic, name) // Health doesn't have a specific subtitle yet
-        else -> stringResource(R.string.subtitle_generic, name)
+private fun getMockSubtitle(localizedName: String): String {
+    return when (localizedName) {
+        stringResource(R.string.category_food) -> stringResource(R.string.subtitle_food)
+        stringResource(R.string.category_transport) -> stringResource(R.string.subtitle_transport)
+        stringResource(R.string.category_shopping) -> stringResource(R.string.subtitle_shopping)
+        stringResource(R.string.category_rent) -> stringResource(R.string.subtitle_rent)
+        stringResource(R.string.category_salary) -> stringResource(R.string.subtitle_salary)
+        stringResource(R.string.category_freelance) -> stringResource(R.string.subtitle_freelance)
+        stringResource(R.string.category_investments) -> stringResource(R.string.subtitle_investments)
+        stringResource(R.string.category_gifts) -> stringResource(R.string.subtitle_gifts)
+        stringResource(R.string.category_bonus) -> stringResource(R.string.subtitle_bonus)
+        stringResource(R.string.category_refund) -> stringResource(R.string.subtitle_refund)
+        else -> stringResource(R.string.subtitle_generic, localizedName)
     }
 }

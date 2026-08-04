@@ -73,6 +73,7 @@ class MainActivity : FragmentActivity() {
         lifecycleScope.launch {
             if (viewModel.isNotificationsEnabled.first()) {
                 ReminderWorker.scheduleAll(this@MainActivity)
+                com.andersonps.cashly.data.worker.BudgetWorker.schedule(this@MainActivity)
             }
         }
 

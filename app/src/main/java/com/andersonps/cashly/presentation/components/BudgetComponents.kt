@@ -23,6 +23,7 @@ import com.andersonps.cashly.domain.model.CategoryBudgetProgress
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.util.CurrencyUtils
 import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
+import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import com.andersonps.cashly.presentation.util.hapticClickable
 
 @Composable
@@ -119,7 +120,7 @@ private fun BudgetItem(
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = progress.category.name,
+                    text = getLocalizedCategoryName(progress.category.name, progress.category.icon),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold
                 )

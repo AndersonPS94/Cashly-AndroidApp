@@ -23,6 +23,7 @@ import com.andersonps.cashly.presentation.screens.splash.SplashScreen
 
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import androidx.navigation.navDeepLink
 
 @Composable
 fun CashlyNavGraph(
@@ -88,28 +89,36 @@ fun CashlyNavGraph(
         composable(Screen.Dashboard.route) {
             DashboardScreen(
                 onSeeAllTransactions = { navController.navigate(Screen.Transactions.route) },
-                onAddTransaction = { navController.navigate(Screen.AddTransaction.route) },
-                onEditTransaction = { id -> navController.navigate("${Screen.AddTransaction.route}?id=$id") },
+                onAddTransaction = { navController.navigate(Screen.AddTransaction.createRoute()) },
+                onEditTransaction = { id -> navController.navigate(Screen.AddTransaction.createRoute(id = id)) },
                 onSettingsClick = { navController.navigate(Screen.Settings.route) }
             )
         }
         composable(Screen.Transactions.route) {
             TransactionsScreen(
                 onNavigateBack = { navController.popBackStack() },
-                onAddTransaction = { navController.navigate(Screen.AddTransaction.route) },
-                onEditTransaction = { id -> navController.navigate("${Screen.AddTransaction.route}?id=$id") },
+                onAddTransaction = { navController.navigate(Screen.AddTransaction.createRoute()) },
+                onEditTransaction = { id -> navController.navigate(Screen.AddTransaction.createRoute(id = id)) },
                 onSettingsClick = { navController.navigate(Screen.Settings.route) }
             )
         }
         composable(
-            route = "${Screen.AddTransaction.route}?id={id}",
+            route = Screen.AddTransaction.route,
             arguments = listOf(
                 navArgument("id") {
                     type = NavType.IntType
                     defaultValue = -1
+                },
+                navArgument("type") {
+                    type = NavType.StringType
+                    defaultValue = "EXPENSE"
                 }
+            ),
+            deepLinks = listOf(
+                navDeepLink { uriPattern = "cashly://add_transaction?type={type}&id={id}" }
             )
-        ) {
+        ) { backStackEntry ->
+            val type = backStackEntry.arguments?.getString("type") ?: "EXPENSE"
             AddTransactionScreen(
                 onNavigateBack = { navController.popBackStack() }
             )

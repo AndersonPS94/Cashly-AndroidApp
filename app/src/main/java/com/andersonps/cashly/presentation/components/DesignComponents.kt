@@ -19,6 +19,7 @@ import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Category
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.hapticClickable
 
@@ -100,7 +101,7 @@ fun DesignCategoryItem(
         }
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = category.name,
+            text = getLocalizedCategoryName(category.name, category.icon),
             style = MaterialTheme.typography.labelMedium,
             color = if (isSelected) {
                 if (isDark) Color.White else Color.Black
