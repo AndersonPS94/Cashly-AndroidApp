@@ -88,25 +88,33 @@ class PdfGenerator(private val context: Context) {
     }
 
     private fun drawHeader(canvas: Canvas, paint: Paint, month: Int, year: Int, startY: Float): Float {
-        // Logo
+        // Logo and Brand Name
         val logoSize = 40f
         val logoBitmap = drawableToBitmap(R.drawable.appicon, logoSize.toInt())
+        val brandNameBitmap = drawableToBitmap(R.drawable.cashlyname, (logoSize * 3).toInt(), logoSize.toInt())
+        
         if (logoBitmap != null) {
             canvas.drawBitmap(logoBitmap, margin, startY, paint)
+        }
+        if (brandNameBitmap != null) {
+            canvas.drawBitmap(brandNameBitmap, margin + logoSize + 10f, startY, paint)
         }
 
         // Title and Info on the right
         paint.color = primaryGreen
         paint.textSize = 18f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        val titleText = context.getString(R.string.monthly_report_title)
+        
+        val monthName = java.time.Month.of(month).getDisplayName(java.time.format.TextStyle.FULL, Locale.getDefault())
+            .replaceFirstChar { it.uppercase() }
+            
+        val titleText = context.getString(R.string.monthly_report_title, monthName, year)
         val titleWidth = paint.measureText(titleText)
         canvas.drawText(titleText, pageWidth - margin - titleWidth, startY + 15f, paint)
 
         paint.color = neutralGray
         paint.textSize = 10f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
-        val monthName = java.time.Month.of(month).name.lowercase().replaceFirstChar { it.uppercase() }
         val periodText = "$monthName $year"
         val periodWidth = paint.measureText(periodText)
         canvas.drawText(periodText, pageWidth - margin - periodWidth, startY + 30f, paint)
@@ -397,9 +405,9 @@ class PdfGenerator(private val context: Context) {
         }
     }
 
-    private fun drawableToBitmap(drawableId: Int, size: Int): Bitmap? {
+    private fun drawableToBitmap(drawableId: Int, width: Int, height: Int = width): Bitmap? {
         val drawable = ContextCompat.getDrawable(context, drawableId) ?: return null
-        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         drawable.setBounds(0, 0, canvas.width, canvas.height)
         drawable.draw(canvas)
