@@ -88,16 +88,13 @@ class PdfGenerator(private val context: Context) {
     }
 
     private fun drawHeader(canvas: Canvas, paint: Paint, month: Int, year: Int, startY: Float): Float {
-        // Logo and Brand Name
-        val logoSize = 40f
-        val logoBitmap = drawableToBitmap(R.drawable.appicon, logoSize.toInt())
-        val brandNameBitmap = drawableToBitmap(R.drawable.cashlyname, (logoSize * 3).toInt(), logoSize.toInt())
+        // Brand Name Logo only
+        val logoHeight = 30f
+        val logoWidth = logoHeight * 4.5f // Ratio for cashlyname.png
+        val brandNameBitmap = drawableToBitmap(R.drawable.cashlyname, logoWidth.toInt(), logoHeight.toInt())
         
-        if (logoBitmap != null) {
-            canvas.drawBitmap(logoBitmap, margin, startY, paint)
-        }
         if (brandNameBitmap != null) {
-            canvas.drawBitmap(brandNameBitmap, margin + logoSize + 10f, startY, paint)
+            canvas.drawBitmap(brandNameBitmap, margin, startY, paint)
         }
 
         // Title and Info on the right
@@ -127,7 +124,7 @@ class PdfGenerator(private val context: Context) {
         paint.textSize = 8f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         paint.color = Color.LTGRAY
-        canvas.drawText(context.getString(R.string.pdf_confidential), margin, startY + logoSize + 15f, paint)
+        canvas.drawText(context.getString(R.string.pdf_confidential), margin, startY + logoHeight + 15f, paint)
 
         return startY + 80f
     }
