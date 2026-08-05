@@ -20,11 +20,13 @@ import kotlin.math.sin
 class PdfGenerator(private val context: Context) {
 
     private val primaryGreen = Color.parseColor("#064E3B")
+    private val lightGreenBg = Color.parseColor("#F1F8F1")
     private val incomeGreen = Color.parseColor("#10B981")
     private val expenseRed = Color.parseColor("#EF4444")
     private val neutralGray = Color.parseColor("#6B7280")
     private val tableHeaderBg = Color.parseColor("#F9FAFB")
     private val pillBg = Color.parseColor("#F3F4F6")
+    private val borderGray = Color.parseColor("#E5E7EB")
 
     private val margin = 40f
     private val pageWidth = 595
@@ -137,15 +139,20 @@ class PdfGenerator(private val context: Context) {
         balance: Double,
         startY: Float
     ): Float {
+        // Section Background for Depth
+        val bgRect = RectF(margin - 10f, startY - 25f, pageWidth - margin + 10f, startY + 85f)
+        paint.color = lightGreenBg
+        canvas.drawRoundRect(bgRect, 12f, 12f, paint)
+
         val sectionTitle = context.getString(R.string.pdf_executive_summary)
         paint.color = primaryGreen
         paint.textSize = 12f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        canvas.drawText(sectionTitle, margin, startY, paint)
+        canvas.drawText(sectionTitle, margin, startY - 5f, paint)
 
         val cardWidth = (contentWidth - 20f) / 3f
-        val cardHeight = 50f
-        val cardY = startY + 10f
+        val cardHeight = 55f
+        val cardY = startY + 5f
 
         // SALDO TOTAL
         drawSummaryCard(canvas, paint, context.getString(R.string.net_balance), balance, margin, cardY, cardWidth, cardHeight, if (balance >= 0) incomeGreen else expenseRed)
@@ -154,7 +161,7 @@ class PdfGenerator(private val context: Context) {
         // SAÍDAS
         drawSummaryCard(canvas, paint, context.getString(R.string.total_expenses), expense, margin + 2 * (cardWidth + 10f), cardY, cardWidth, cardHeight, expenseRed)
 
-        return cardY + cardHeight + 40f
+        return cardY + cardHeight + 45f
     }
 
     private fun drawSummaryCard(
@@ -168,26 +175,27 @@ class PdfGenerator(private val context: Context) {
         height: Float,
         valueColor: Int
     ) {
-        paint.color = Color.WHITE
-        paint.style = Paint.Style.FILL
-        canvas.drawRect(x, y, x + width, y + height, paint)
-        
-        paint.color = Color.parseColor("#E5E7EB")
+        // Card Shadow/Border
+        paint.color = borderGray
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 1f
-        canvas.drawRect(x, y, x + width, y + height, paint)
+        canvas.drawRoundRect(RectF(x, y, x + width, y + height), 8f, 8f, paint)
+
+        paint.color = Color.WHITE
+        paint.style = Paint.Style.FILL
+        canvas.drawRoundRect(RectF(x + 0.5f, y + 0.5f, x + width - 0.5f, y + height - 0.5f), 8f, 8f, paint)
 
         paint.style = Paint.Style.FILL
         paint.color = neutralGray
-        paint.textSize = 8f
+        paint.textSize = 7.5f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        canvas.drawText(label, x + 10f, y + 15f, paint)
+        canvas.drawText(label, x + 12f, y + 18f, paint)
 
         paint.color = valueColor
-        paint.textSize = 12f
+        paint.textSize = 11f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         val valueText = String.format(Locale.getDefault(), "$ %.2f", value)
-        canvas.drawText(valueText, x + 10f, y + 35f, paint)
+        canvas.drawText(valueText, x + 12f, y + 38f, paint)
     }
 
     private fun drawExpenseDistribution(
@@ -203,8 +211,8 @@ class PdfGenerator(private val context: Context) {
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         canvas.drawText(context.getString(R.string.pdf_expense_distribution), margin, startY, paint)
 
-        val chartSize = 120f
-        val chartX = margin + (contentWidth / 2f) - (chartSize / 2f)
+        val chartSize = 130f
+        val chartX = margin + 40f
         val chartY = startY + 20f
         val rectF = RectF(chartX, chartY, chartX + chartSize, chartY + chartSize)
 
@@ -214,56 +222,51 @@ class PdfGenerator(private val context: Context) {
                 val category = categories.find { it.id == pair.first }
                 val sweepAngle = (pair.second / totalExpense).toFloat() * 360f
                 paint.color = category?.color?.toInt() ?: Color.LTGRAY
-                canvas.drawArc(rectF, currentAngle, sweepAngle, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 25f })
+                canvas.drawArc(rectF, currentAngle, sweepAngle, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 30f })
                 currentAngle += sweepAngle
             }
             // Draw remaining as "Others"
             if (currentAngle < 360f) {
-                paint.color = Color.LTGRAY
-                canvas.drawArc(rectF, currentAngle, 360f - currentAngle, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 25f })
+                paint.color = Color.parseColor("#E5E7EB")
+                canvas.drawArc(rectF, currentAngle, 360f - currentAngle, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 30f })
             }
         } else {
-            paint.color = Color.parseColor("#F3F4F6")
-            canvas.drawArc(rectF, 0f, 360f, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 25f })
+            paint.color = pillBg
+            canvas.drawArc(rectF, 0f, 360f, false, paint.apply { style = Paint.Style.STROKE; strokeWidth = 30f })
         }
 
         // Center Text
         paint.style = Paint.Style.FILL
         paint.textAlign = Paint.Align.CENTER
         paint.color = neutralGray
-        paint.textSize = 8f
+        paint.textSize = 7.5f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        canvas.drawText(context.getString(R.string.pdf_total_outflow), chartX + chartSize / 2f, chartY + chartSize / 2f - 5f, paint)
+        canvas.drawText(context.getString(R.string.pdf_total_outflow), chartX + chartSize / 2f, chartY + chartSize / 2f - 4f, paint)
         
         paint.color = Color.BLACK
         paint.textSize = 10f
-        canvas.drawText(String.format(Locale.getDefault(), "$ %.2f", totalExpense), chartX + chartSize / 2f, chartY + chartSize / 2f + 10f, paint)
+        canvas.drawText(String.format(Locale.getDefault(), "$ %.2f", totalExpense), chartX + chartSize / 2f, chartY + chartSize / 2f + 11f, paint)
         paint.textAlign = Paint.Align.LEFT
 
-        // Legend below chart
-        val legendY = chartY + chartSize + 30f
-        val itemsPerRow = 3
-        val colWidth = contentWidth / itemsPerRow
-        expensesByCategory.take(6).forEachIndexed { index, pair ->
-            val row = index / itemsPerRow
-            val col = index % itemsPerRow
-            val itemX = margin + col * colWidth
-            val itemY = legendY + row * 20f
-            
+        // Legend on the right of chart
+        val legendX = chartX + chartSize + 50f
+        var legendY = chartY + 15f
+        expensesByCategory.take(6).forEach { pair ->
             val category = categories.find { it.id == pair.first }
             paint.color = category?.color?.toInt() ?: Color.LTGRAY
-            canvas.drawCircle(itemX + 5f, itemY - 3f, 4f, paint)
+            canvas.drawRoundRect(RectF(legendX, legendY - 8f, legendX + 12f, legendY), 3f, 3f, paint)
             
             paint.color = Color.BLACK
-            paint.textSize = 8f
+            paint.textSize = 8.5f
             paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
             val percentage = if (totalExpense > 0) (pair.second / totalExpense * 100).toInt() else 0
             val catName = category?.let { getLocalizedCategoryName(context, it.name, it.icon) } ?: context.getString(R.string.pdf_others)
-            val label = "$catName: $percentage%"
-            canvas.drawText(label, itemX + 15f, itemY, paint)
+            canvas.drawText("$catName ($percentage%)", legendX + 20f, legendY, paint)
+            
+            legendY += 20f
         }
 
-        return legendY + (expensesByCategory.take(6).size / itemsPerRow + 1) * 20f + 20f
+        return startY + chartSize + 60f
     }
 
     private fun drawCategoryAllocation(
@@ -279,7 +282,7 @@ class PdfGenerator(private val context: Context) {
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         canvas.drawText(context.getString(R.string.pdf_category_allocation), margin, startY, paint)
 
-        var currentY = startY + 20f
+        var currentY = startY + 25f
         expensesByCategory.take(5).forEach { pair ->
             val category = categories.find { it.id == pair.first }
             val name = category?.let { getLocalizedCategoryName(context, it.name, it.icon) } ?: context.getString(R.string.pdf_others)
@@ -287,29 +290,30 @@ class PdfGenerator(private val context: Context) {
             
             paint.color = Color.BLACK
             paint.textSize = 9f
-            paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
+            paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             canvas.drawText(name, margin, currentY, paint)
             
+            paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
             val amountText = String.format(Locale.getDefault(), "$ %.2f", amount)
             val amountWidth = paint.measureText(amountText)
             canvas.drawText(amountText, pageWidth - margin - amountWidth, currentY, paint)
 
             // Progress Bar
-            val barWidth = contentWidth * 0.6f
-            val barX = margin + 100f
+            val barWidth = contentWidth * 0.65f
+            val barX = margin + 110f
             val barY = currentY - 8f
             val progress = if (totalExpense > 0) (amount / totalExpense).toFloat() else 0f
             
             paint.color = Color.parseColor("#F3F4F6")
-            canvas.drawRoundRect(barX, barY, barX + barWidth, barY + 6f, 3f, 3f, paint)
+            canvas.drawRoundRect(barX, barY, barX + barWidth, barY + 7f, 4f, 4f, paint)
             
             paint.color = category?.color?.toInt() ?: primaryGreen
-            canvas.drawRoundRect(barX, barY, barX + (barWidth * progress), barY + 6f, 3f, 3f, paint)
+            canvas.drawRoundRect(barX, barY, barX + (barWidth * progress), barY + 7f, 4f, 4f, paint)
 
-            currentY += 20f
+            currentY += 25f
         }
 
-        return currentY + 20f
+        return currentY + 15f
     }
 
     private fun drawTopExpenses(
@@ -319,64 +323,78 @@ class PdfGenerator(private val context: Context) {
         categories: List<Category>,
         startY: Float
     ): Float {
+        // Section Header with Background
+        val headerBg = RectF(margin - 5f, startY - 15f, pageWidth - margin + 5f, startY + 10f)
+        paint.color = lightGreenBg
+        canvas.drawRoundRect(headerBg, 8f, 8f, paint)
+
         paint.color = primaryGreen
         paint.textSize = 12f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         canvas.drawText(context.getString(R.string.pdf_top_expenses), margin, startY, paint)
 
-        val tableY = startY + 15f
+        val tableY = startY + 20f
         val colDate = margin
-        val colDesc = margin + 60f
-        val colCat = margin + 280f
+        val colDesc = margin + 65f
+        val colCat = margin + 285f
         val colValue = pageWidth - margin
 
-        // Header
+        // Table Header
         paint.color = tableHeaderBg
-        canvas.drawRect(margin, tableY, pageWidth - margin, tableY + 25f, paint)
+        canvas.drawRect(margin, tableY, pageWidth - margin, tableY + 28f, paint)
         
         paint.color = neutralGray
-        paint.textSize = 8f
+        paint.textSize = 8.5f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        canvas.drawText(context.getString(R.string.pdf_date), colDate + 5f, tableY + 16f, paint)
-        canvas.drawText(context.getString(R.string.pdf_description), colDesc + 5f, tableY + 16f, paint)
-        canvas.drawText(context.getString(R.string.pdf_category), colCat + 5f, tableY + 16f, paint)
+        canvas.drawText(context.getString(R.string.pdf_date), colDate + 8f, tableY + 18f, paint)
+        canvas.drawText(context.getString(R.string.pdf_description), colDesc + 8f, tableY + 18f, paint)
+        canvas.drawText(context.getString(R.string.pdf_category), colCat + 8f, tableY + 18f, paint)
         paint.textAlign = Paint.Align.RIGHT
-        canvas.drawText(context.getString(R.string.pdf_net_value), colValue - 5f, tableY + 16f, paint)
+        canvas.drawText(context.getString(R.string.pdf_net_value), colValue - 8f, tableY + 18f, paint)
         paint.textAlign = Paint.Align.LEFT
 
-        var currentY = tableY + 40f
+        var currentY = tableY + 45f
         val sortedExpenses = expenses.sortedByDescending { it.amount }.take(10)
         val dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
         sortedExpenses.forEach { tx ->
-            if (currentY > pageHeight - 100f) return@forEach // Basic overflow check
+            if (currentY > pageHeight - 60f) return@forEach 
+
+            // Row background for alternating depth
+            paint.color = Color.WHITE
+            canvas.drawRect(margin, currentY - 15f, pageWidth - margin, currentY + 10f, paint)
 
             paint.color = Color.BLACK
             paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
             paint.textSize = 9f
-            canvas.drawText(tx.date.format(dateFormatter), colDate + 5f, currentY, paint)
+            canvas.drawText(tx.date.format(dateFormatter), colDate + 8f, currentY, paint)
 
-            // Description with wrap
-            val desc = if (tx.title.length > 40) tx.title.take(37) + "..." else tx.title
-            canvas.drawText(desc, colDesc + 5f, currentY, paint)
+            val desc = if (tx.title.length > 35) tx.title.take(32) + "..." else tx.title
+            canvas.drawText(desc, colDesc + 8f, currentY, paint)
 
-            // Category Pill
+            // Category with color dot
             val cat = categories.find { it.id == tx.categoryId }
             val catName = cat?.let { getLocalizedCategoryName(context, it.name, it.icon) } ?: context.getString(R.string.general_category)
-            val catWidth = paint.measureText(catName) + 12f
-            val pillRect = RectF(colCat + 5f, currentY - 10f, colCat + 5f + catWidth, currentY + 4f)
-            paint.color = pillBg
-            canvas.drawRoundRect(pillRect, 7f, 7f, paint)
+            
+            paint.color = cat?.color?.toInt() ?: Color.GRAY
+            canvas.drawCircle(colCat + 12f, currentY - 3f, 3.5f, paint)
+            
             paint.color = Color.BLACK
-            canvas.drawText(catName, colCat + 11f, currentY, paint)
+            canvas.drawText(catName, colCat + 22f, currentY, paint)
 
             // Amount
             paint.color = expenseRed
+            paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             paint.textAlign = Paint.Align.RIGHT
-            canvas.drawText(String.format(Locale.getDefault(), "- $ %.2f", tx.amount), colValue - 5f, currentY, paint)
+            canvas.drawText(String.format(Locale.getDefault(), "- $ %.2f", tx.amount), colValue - 8f, currentY, paint)
             paint.textAlign = Paint.Align.LEFT
 
-            currentY += 25f
+            // Thin separator line
+            paint.color = borderGray
+            paint.strokeWidth = 0.5f
+            canvas.drawLine(margin, currentY + 12f, pageWidth - margin, currentY + 12f, paint)
+
+            currentY += 30f
         }
 
         return currentY + 20f
@@ -390,15 +408,17 @@ class PdfGenerator(private val context: Context) {
         val text = context.getString(R.string.powered_by)
         val textWidth = paint.measureText(text)
         
+        val logoHeight = 12f
+        val logoWidth = logoHeight * 4.5f
+        
         val centerX = pageWidth / 2f
-        val logoSize = 15f
-        val startX = centerX - (textWidth + 5f + logoSize) / 2f
+        val startX = centerX - (textWidth + 8f + logoWidth) / 2f
         
         canvas.drawText(text, startX, footerY, paint)
         
-        val logoBitmap = drawableToBitmap(R.drawable.appicon, logoSize.toInt())
-        if (logoBitmap != null) {
-            canvas.drawBitmap(logoBitmap, startX + textWidth + 5f, footerY - 11f, paint)
+        val brandNameBitmap = drawableToBitmap(R.drawable.cashlyname, logoWidth.toInt(), logoHeight.toInt())
+        if (brandNameBitmap != null) {
+            canvas.drawBitmap(brandNameBitmap, startX + textWidth + 8f, footerY - 9f, paint)
         }
     }
 
