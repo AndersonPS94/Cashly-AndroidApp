@@ -86,7 +86,14 @@ fun AddCategoryScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.new_category_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) },
+                title = { 
+                    Text(
+                        stringResource(R.string.new_category_title), 
+                        style = MaterialTheme.typography.titleLarge, 
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    ) 
+                },
                 navigationIcon = {
                     IconButton(onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
