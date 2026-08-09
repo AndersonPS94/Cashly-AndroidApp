@@ -1,7 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
 
-    <!-- Dashboard -->
+    
     <string name="settings">설정</string>
     <string name="add">추가</string>
     <string name="recent_transactions">최근 거래</string>
@@ -10,7 +11,7 @@
     <string name="error">오류</string>
     <string name="nothing_here_yet">여기에 아무것도 없습니다</string>
 
-    <!-- Navigation -->
+    
     <string name="nav_dashboard">홈</string>
     <string name="nav_transactions">활동</string>
     <string name="nav_categories">카테고리</string>
@@ -24,13 +25,13 @@
     <string name="add_transaction">거래 추가</string>
     <string name="add_category">카테고리 추가</string>
 
-    <!-- Balance Card -->
+    
     <string name="total_balance">총 잔액</string>
     <string name="income">수입</string>
     <string name="expenses">지출</string>
     <string name="delete">삭제</string>
 
-    <!-- Settings Screen -->
+    
     <string name="preferred_currency">기본 통화</string>
     <string name="currency_description">모든 거래 및 환율에 사용할 통화를 선택하세요.</string>
     <string name="app_theme">앱 테마</string>
@@ -40,7 +41,7 @@
     <string name="dark_mode">다크 모드</string>
     <string name="settings_back">뒤로</string>
 
-    <!-- New Settings -->
+    
     <string name="settings_display">표시</string>
     <string name="settings_display_description">대시보드 모양을 맞춤설정합니다.</string>
     <string name="settings_show_balance">총 잔액 표시</string>
@@ -76,12 +77,12 @@
     <string name="settings_privacy_policy">개인정보 처리방침</string>
     <string name="settings_terms_of_service">서비스 약관</string>
 
-    <!-- Categories Screen -->
+    
     <string name="financial_structure">재무 구조</string>
     <string name="organize_flows">흐름을 정밀하게 구성하세요.</string>
     <string name="no_categories_yet_desc">카테고리가 없습니다. 첫 번째 카테고리를 만드세요!</string>
 
-    <!-- Categories -->
+    
     <string name="category_food">음식</string>
     <string name="category_transport">교통</string>
     <string name="category_shopping">쇼핑</string>
@@ -96,7 +97,7 @@
     <string name="category_education">교육</string>
     <string name="category_leisure">여가</string>
 
-    <!-- Category Subtitles -->
+    
     <string name="subtitle_food">레스토랑, 바, 식료품</string>
     <string name="subtitle_transport">연료, 택시, 대중교통</string>
     <string name="subtitle_shopping">의류, 전자제품, 취미</string>
@@ -109,7 +110,7 @@
     <string name="subtitle_refund">세금, 쇼핑 반품, 환급</string>
     <string name="subtitle_generic">%1$s 흐름 관리</string>
 
-    <!-- Add Transaction Screen -->
+    
     <string name="amount_label">금액</string>
     <string name="category_label">카테고리</string>
     <string name="title_label">제목</string>
@@ -124,12 +125,12 @@
     <string name="sync_active">자동 예산 동기화 활성</string>
     <string name="save_transaction">거래 저장</string>
 
-    <!-- Errors -->
+    
     <string name="error_amount_required">금액을 입력해야 합니다</string>
     <string name="error_invalid_amount">유효하지 않은 금액</string>
     <string name="error_title_required">제목을 입력해야 합니다</string>
 
-    <!-- Transactions Screen -->
+    
     <string name="search_placeholder">거래 검색...</string>
     <string name="no_transactions_found">거래를 찾을 수 없습니다.</string>
     <string name="filters_title">필터</string>
@@ -144,7 +145,7 @@
     <string name="yesterday">어제</string>
     <string name="filter_icon_desc">필터</string>
 
-    <!-- Onboarding Screen -->
+    
     <string name="welcome_title">Cashly에 오신 것을 환영합니다!</string>
     <string name="personalize_title">경험 개인화</string>
     <string name="choose_currency_desc">먼저, 선호하는 통화를 선택하세요.</string>
@@ -152,7 +153,7 @@
     <string name="continue_btn">계속</string>
     <string name="get_started_btn">시작하기</string>
 
-    <!-- Add Category Screen -->
+    
     <string name="new_category_title">새 카테고리</string>
     <string name="create_category_btn">카테고리 생성</string>
     <string name="tap_to_change_icon">아이콘 변경하려면 탭하세요</string>
@@ -161,7 +162,7 @@
     <string name="monthly_budget_label">월간 예산 (선택 사항)</string>
     <string name="brand_color_label">브랜드 색상</string>
 
-    <!-- Splash Screen -->
+    
     <string name="secure_finance">안전한 금융</string>
     <string name="loading">로딩 중...</string>
 
@@ -170,7 +171,7 @@
     <string name="save">저장</string>
     <string name="cancel">취소</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">월간 예산</string>
     <string name="spending_by_category">카테고리별 지출</string>
     <string name="financial_evolution">재정 변동</string>
@@ -182,7 +183,7 @@
     <string name="export_subject">Cashly 재무 데이터 내보내기</string>
     <string name="export_data_chooser">데이터 내보내기</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">일일 알림</string>
     <string name="notification_channel_desc">일일 재정 알림 및 업데이트.</string>
 
@@ -195,7 +196,7 @@
     <string name="notification_evening_title">저녁 업데이트</string>
     <string name="notification_evening_body">마지막 거래 기록을 잊지 마세요!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">보고서 생성</string>
     <string name="monthly_report_title">월간 보고서: %1$s %2$d</string>
     <string name="powered_by">POWERED BY</string>
@@ -216,19 +217,19 @@
     <string name="pdf_category">카테고리</string>
     <string name="pdf_net_value">순가치</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">Cashly 보안</string>
     <string name="biometric_subtitle">앱을 열려면 인증하세요</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">이전 달</string>
     <string name="nav_next_month">다음 달</string>
     <string name="budget_placeholder">예: 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">반복 거래</string>
     <string name="daily">매일</string>
     <string name="weekly">매주</string>
     <string name="monthly">매월</string>
     <string name="yearly">매년</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

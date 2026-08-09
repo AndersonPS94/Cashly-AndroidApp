@@ -90,45 +90,55 @@ class PdfGenerator(private val context: Context) {
     }
 
     private fun drawHeader(canvas: Canvas, paint: Paint, month: Int, year: Int, startY: Float): Float {
-        // Brand Name Logo only
-        val logoHeight = 30f
-        val logoWidth = logoHeight * 4.5f // Ratio for cashlyname.png
-        val brandNameBitmap = drawableToBitmap(R.drawable.cashlyname, logoWidth.toInt(), logoHeight.toInt())
+        // Square Logo on the left (Green box with Cashly icon)
+        val logoSize = 40f
+        val logoRect = RectF(margin, startY, margin + logoSize, startY + logoSize)
+        paint.color = Color.parseColor("#F1F8F1") // lightGreenBg
+        canvas.drawRoundRect(logoRect, 4f, 4f, paint)
         
-        if (brandNameBitmap != null) {
-            canvas.drawBitmap(brandNameBitmap, margin, startY, paint)
+        val iconSize = 25f
+        val iconBitmap = drawableToBitmap(R.drawable.ic_splash, iconSize.toInt(), iconSize.toInt())
+        if (iconBitmap != null) {
+            canvas.drawBitmap(
+                iconBitmap, 
+                margin + (logoSize - iconSize) / 2f, 
+                startY + (logoSize - iconSize) / 2f, 
+                null
+            )
         }
 
         // Title and Info on the right
         paint.color = primaryGreen
-        paint.textSize = 18f
+        paint.textSize = 14f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        
+        val reportTitle = context.getString(R.string.pdf_report_title)
+        val titleWidth = paint.measureText(reportTitle)
+        canvas.drawText(reportTitle, pageWidth - margin - titleWidth, startY + 12f, paint)
+
+        paint.color = Color.parseColor("#065F46") // Slightly lighter primary green for labels
+        paint.textSize = 11f
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
         
         val monthName = java.time.Month.of(month).getDisplayName(java.time.format.TextStyle.FULL, Locale.getDefault())
             .replaceFirstChar { it.uppercase() }
-            
-        val titleText = context.getString(R.string.monthly_report_title, monthName, year)
-        val titleWidth = paint.measureText(titleText)
-        canvas.drawText(titleText, pageWidth - margin - titleWidth, startY + 15f, paint)
+        val periodText = context.getString(R.string.pdf_period_label, monthName, year)
+        val periodWidth = paint.measureText(periodText)
+        canvas.drawText(periodText, pageWidth - margin - periodWidth, startY + 28f, paint)
 
         paint.color = neutralGray
-        paint.textSize = 10f
-        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
-        val periodText = "$monthName $year"
-        val periodWidth = paint.measureText(periodText)
-        canvas.drawText(periodText, pageWidth - margin - periodWidth, startY + 30f, paint)
-
-        val reportId = "ID: #${System.currentTimeMillis().toString().takeLast(6)}"
+        paint.textSize = 8f
+        val reportId = context.getString(R.string.pdf_report_id_label, year, month)
         val idWidth = paint.measureText(reportId)
-        canvas.drawText(reportId, pageWidth - margin - idWidth, startY + 45f, paint)
+        canvas.drawText(reportId, pageWidth - margin - idWidth, startY + 42f, paint)
 
         // Subtitle below logo
-        paint.textSize = 8f
+        paint.textSize = 10f
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        paint.color = Color.LTGRAY
-        canvas.drawText(context.getString(R.string.pdf_confidential), margin, startY + logoHeight + 15f, paint)
+        paint.color = neutralGray
+        canvas.drawText(context.getString(R.string.pdf_confidential), margin, startY + logoSize + 25f, paint)
 
-        return startY + 80f
+        return startY + 100f
     }
 
     private fun drawExecutiveSummary(

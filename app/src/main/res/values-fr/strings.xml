@@ -1,7 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
 
-    <!-- Dashboard -->
+    
     <string name="settings">Paramètres</string>
     <string name="add">Ajouter</string>
     <string name="recent_transactions">Transactions Récentes</string>
@@ -10,7 +11,7 @@
     <string name="error">Erreur</string>
     <string name="nothing_here_yet">Rien ici pour le moment</string>
 
-    <!-- Navigation -->
+    
     <string name="nav_dashboard">Accueil</string>
     <string name="nav_transactions">Activité</string>
     <string name="nav_categories">Catégories</string>
@@ -24,13 +25,13 @@
     <string name="add_transaction">Ajouter une Transaction</string>
     <string name="add_category">Ajouter une Catégorie</string>
 
-    <!-- Balance Card -->
+    
     <string name="total_balance">SOLDE TOTAL</string>
     <string name="income">Revenus</string>
     <string name="expenses">Dépenses</string>
     <string name="delete">Supprimer</string>
 
-    <!-- Settings Screen -->
+    
     <string name="preferred_currency">Devise Préférée</string>
     <string name="currency_description">Choisissez la devise pour toutes vos transactions et taux de change.</string>
     <string name="app_theme">Thème de l\'App</string>
@@ -40,7 +41,7 @@
     <string name="dark_mode">Mode Sombre</string>
     <string name="settings_back">Retour</string>
 
-    <!-- New Settings -->
+    
     <string name="settings_display">Affichage</string>
     <string name="settings_display_description">Personnalisez l\'apparence de votre tableau de bord.</string>
     <string name="settings_show_balance">Afficher le Solde Total</string>
@@ -76,12 +77,12 @@
     <string name="settings_privacy_policy">Politique de Confidentialité</string>
     <string name="settings_terms_of_service">Conditions d\'Utilisation</string>
 
-    <!-- Categories Screen -->
+    
     <string name="financial_structure">STRUCTURE FINANCIÈRE</string>
     <string name="organize_flows">Organisez vos flux avec précision.</string>
     <string name="no_categories_yet_desc">Aucune catégorie pour le moment. Créez votre première !</string>
 
-    <!-- Categories -->
+    
     <string name="category_food">Alimentation</string>
     <string name="category_transport">Transport</string>
     <string name="category_shopping">Shopping</string>
@@ -96,7 +97,7 @@
     <string name="category_education">Éducation</string>
     <string name="category_leisure">Loisirs</string>
 
-    <!-- Category Subtitles -->
+    
     <string name="subtitle_food">Restaurants, bars, courses</string>
     <string name="subtitle_transport">Carburant, taxi, transports en commun</string>
     <string name="subtitle_shopping">Vêtements, électronique, loisirs</string>
@@ -109,7 +110,7 @@
     <string name="subtitle_refund">Taxes, retours d\'achat, remboursements</string>
     <string name="subtitle_generic">Gérez votre flux de %1$s</string>
 
-    <!-- Add Transaction Screen -->
+    
     <string name="amount_label">MONTANT</string>
     <string name="category_label">CATÉGORIE</string>
     <string name="title_label">TITRE</string>
@@ -124,12 +125,12 @@
     <string name="sync_active">Synchronisation automatique du budget active</string>
     <string name="save_transaction">Enregistrer la Transaction</string>
 
-    <!-- Errors -->
+    
     <string name="error_amount_required">Le montant est requis</string>
     <string name="error_invalid_amount">Montant invalide</string>
     <string name="error_title_required">Le titre est requis</string>
 
-    <!-- Transactions Screen -->
+    
     <string name="search_placeholder">Rechercher des transactions...</string>
     <string name="no_transactions_found">Aucune transaction trouvée.</string>
     <string name="filters_title">Filtres</string>
@@ -144,7 +145,7 @@
     <string name="yesterday">HIER</string>
     <string name="filter_icon_desc">Filtrer</string>
 
-    <!-- Onboarding Screen -->
+    
     <string name="welcome_title">Bienvenue sur Cashly !</string>
     <string name="personalize_title">Personnalisez votre expérience</string>
     <string name="choose_currency_desc">Tout d\'abord, choisissez votre devise préférée.</string>
@@ -152,7 +153,7 @@
     <string name="continue_btn">Continuer</string>
     <string name="get_started_btn">Commencer</string>
 
-    <!-- Add Category Screen -->
+    
     <string name="new_category_title">Nouvelle Catégorie</string>
     <string name="create_category_btn">Créer une Catégorie</string>
     <string name="tap_to_change_icon">Appuyez pour changer l\'icône</string>
@@ -161,7 +162,7 @@
     <string name="monthly_budget_label">Budget Mensuel (Optionnel)</string>
     <string name="brand_color_label">Couleur de la Marque</string>
 
-    <!-- Splash Screen -->
+    
     <string name="secure_finance">FINANCE SÉCURISÉE</string>
     <string name="loading">Chargement...</string>
 
@@ -170,7 +171,7 @@
     <string name="save">Enregistrer</string>
     <string name="cancel">Annuler</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">BUDGETS MENSUELS</string>
     <string name="spending_by_category">DÉPENSES PAR CATÉGORIE</string>
     <string name="financial_evolution">ÉVOLUTION FINANCIÈRE</string>
@@ -182,7 +183,7 @@
     <string name="export_subject">Exportation des Données Financières Cashly</string>
     <string name="export_data_chooser">Exporter les Données</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">Rappels Quotidiens</string>
     <string name="notification_channel_desc">Rappels et mises à jour financières quotidiennes.</string>
 
@@ -195,7 +196,7 @@
     <string name="notification_evening_title">Mise à jour du Soir</string>
     <string name="notification_evening_body">N\'oubliez pas de noter vos dernières transactions !</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">Générer un Rapport</string>
     <string name="monthly_report_title">Rapport Mensuel : %1$s %2$d</string>
     <string name="powered_by">PROPULSÉ PAR</string>
@@ -216,19 +217,19 @@
     <string name="pdf_category">CATÉGORIE</string>
     <string name="pdf_net_value">VALEUR NETTE</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">Sécurité Cashly</string>
     <string name="biometric_subtitle">Veuillez vous authentifier pour ouvrir l\'application</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">Mois Précédent</string>
     <string name="nav_next_month">Mois Suivant</string>
     <string name="budget_placeholder">ex. 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">Transaction Récurrente</string>
     <string name="daily">Quotidien</string>
     <string name="weekly">Hebdomadaire</string>
     <string name="monthly">Mensuel</string>
     <string name="yearly">Annuel</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

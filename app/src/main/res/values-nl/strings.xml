@@ -1,7 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
 
-    <!-- Dashboard -->
+    
     <string name="settings">Instellingen</string>
     <string name="add">Toevoegen</string>
     <string name="recent_transactions">Recente Transacties</string>
@@ -10,7 +11,7 @@
     <string name="error">Fout</string>
     <string name="nothing_here_yet">Nog niets hier</string>
 
-    <!-- Navigation -->
+    
     <string name="nav_dashboard">Home</string>
     <string name="nav_transactions">Activiteit</string>
     <string name="nav_categories">Categorieën</string>
@@ -24,13 +25,13 @@
     <string name="add_transaction">Transactie Toevoegen</string>
     <string name="add_category">Categorie Toevoegen</string>
 
-    <!-- Balance Card -->
+    
     <string name="total_balance">TOTAAL SALDO</string>
     <string name="income">Inkomsten</string>
     <string name="expenses">Uitgaven</string>
     <string name="delete">Verwijderen</string>
 
-    <!-- Settings Screen -->
+    
     <string name="preferred_currency">Voorkeursvaluta</string>
     <string name="currency_description">Kies de valuta voor al je transacties en wisselkoersen.</string>
     <string name="app_theme">App-thema</string>
@@ -40,7 +41,7 @@
     <string name="dark_mode">Donkere Modus</string>
     <string name="settings_back">Terug</string>
 
-    <!-- New Settings -->
+    
     <string name="settings_display">Weergave</string>
     <string name="settings_display_description">Pas het uiterlijk van je dashboard aan.</string>
     <string name="settings_show_balance">Toon totaal saldo</string>
@@ -76,12 +77,12 @@
     <string name="settings_privacy_policy">Privacybeleid</string>
     <string name="settings_terms_of_service">Servicevoorwaarden</string>
 
-    <!-- Categories Screen -->
+    
     <string name="financial_structure">FINANCIËLE STRUCTUUR</string>
     <string name="organize_flows">Organiseer je stromen met precisie.</string>
     <string name="no_categories_yet_desc">Nog geen categorieën. Maak je eerste aan!</string>
 
-    <!-- Categories -->
+    
     <string name="category_food">Voeding</string>
     <string name="category_transport">Vervoer</string>
     <string name="category_shopping">Winkelen</string>
@@ -96,7 +97,7 @@
     <string name="category_education">Onderwijs</string>
     <string name="category_leisure">Ontspanning</string>
 
-    <!-- Category Subtitles -->
+    
     <string name="subtitle_food">Restaurants, bars, boodschappen</string>
     <string name="subtitle_transport">Brandstof, taxi, openbaar vervoer</string>
     <string name="subtitle_shopping">Kleding, elektronica, hobby\'s</string>
@@ -109,7 +110,7 @@
     <string name="subtitle_refund">Belasting, retouren, vergoedingen</string>
     <string name="subtitle_generic">Beheer je %1$s stroom</string>
 
-    <!-- Add Transaction Screen -->
+    
     <string name="amount_label">BEDRAG</string>
     <string name="category_label">CATEGORIE</string>
     <string name="title_label">TITEL</string>
@@ -124,12 +125,12 @@
     <string name="sync_active">Automatische budgetsynchronisatie actief</string>
     <string name="save_transaction">Transactie Opslaan</string>
 
-    <!-- Errors -->
+    
     <string name="error_amount_required">Bedrag is verplicht</string>
     <string name="error_invalid_amount">Ongeldig bedrag</string>
     <string name="error_title_required">Titel is verplicht</string>
 
-    <!-- Transactions Screen -->
+    
     <string name="search_placeholder">Transacties zoeken...</string>
     <string name="no_transactions_found">Geen transacties gevonden.</string>
     <string name="filters_title">Filters</string>
@@ -144,7 +145,7 @@
     <string name="yesterday">GISTEREN</string>
     <string name="filter_icon_desc">Filter</string>
 
-    <!-- Onboarding Screen -->
+    
     <string name="welcome_title">Welkom bij Cashly!</string>
     <string name="personalize_title">Personaliseer je ervaring</string>
     <string name="choose_currency_desc">Kies eerst je voorkeursvaluta.</string>
@@ -152,7 +153,7 @@
     <string name="continue_btn">Doorgaan</string>
     <string name="get_started_btn">Aan de Slag</string>
 
-    <!-- Add Category Screen -->
+    
     <string name="new_category_title">Nieuwe Categorie</string>
     <string name="create_category_btn">Categorie Aanmaken</string>
     <string name="tap_to_change_icon">Tik om Icoon te Wijzigen</string>
@@ -161,7 +162,7 @@
     <string name="monthly_budget_label">Maandelijks budget (optioneel)</string>
     <string name="brand_color_label">Merkkleur</string>
 
-    <!-- Splash Screen -->
+    
     <string name="secure_finance">VEILIGE FINANCIËN</string>
     <string name="loading">Laden...</string>
 
@@ -170,7 +171,7 @@
     <string name="save">Opslaan</string>
     <string name="cancel">Annuleren</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">MAANDELIJKSE BUDGETTEN</string>
     <string name="spending_by_category">UITGAVEN PER CATEGORIE</string>
     <string name="financial_evolution">FINANCIËLE EVOLUTIE</string>
@@ -182,7 +183,7 @@
     <string name="export_subject">Cashly export van financiële gegevens</string>
     <string name="export_data_chooser">Gegevens exporteren</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">Dagelijkse herinneringen</string>
     <string name="notification_channel_desc">Dagelijkse financiële herinneringen en updates.</string>
 
@@ -195,7 +196,7 @@
     <string name="notification_evening_title">Avondupdate</string>
     <string name="notification_evening_body">Vergeet niet je laatste transacties te loggen!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">Rapport genereren</string>
     <string name="monthly_report_title">Maandelijks rapport: %1$s %2$d</string>
     <string name="powered_by">MOGELIJK GEMAAKT DOOR</string>
@@ -216,19 +217,19 @@
     <string name="pdf_category">CATEGORIE</string>
     <string name="pdf_net_value">NETTO WAARDE</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">Cashly Beveiliging</string>
     <string name="biometric_subtitle">Authenticeer om de app te openen</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">Vorige maand</string>
     <string name="nav_next_month">Volgende maand</string>
     <string name="budget_placeholder">bijv. 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">Terugkerende transactie</string>
     <string name="daily">Dagelijks</string>
     <string name="weekly">Wekelijks</string>
     <string name="monthly">Maandelijks</string>
     <string name="yearly">Jaarlijks</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

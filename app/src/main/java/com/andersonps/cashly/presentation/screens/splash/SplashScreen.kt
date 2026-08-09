@@ -25,6 +25,9 @@ import androidx.compose.ui.unit.sp
 import com.andersonps.cashly.R
 import com.andersonps.cashly.presentation.theme.LocalIsDark
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 @Composable
 fun SplashScreen(
@@ -43,34 +46,37 @@ fun SplashScreen(
 
     val mediaPlayer = remember { MediaPlayer.create(context, R.raw.cashsound) }
 
-    // Use rememberUpdatedState to ensure the LaunchedEffect uses the latest value
     val currentOnboardingCompleted by rememberUpdatedState(isOnboardingCompleted)
 
     LaunchedEffect(Unit) {
         mediaPlayer?.start()
         
         // Animation sequence
-        scale.animateTo(
-            targetValue = 1f,
-            animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow)
-        )
-        alpha.animateTo(1f, animationSpec = tween(1000))
-        
-        // Progress simulation
-        progress.animateTo(
-            targetValue = 1f,
-            animationSpec = tween(durationMillis = 1500, easing = LinearOutSlowInEasing)
-        )
-        
-        delay(500)
-        
-        // Wait for the state to be loaded if it hasn't yet
-        // currentOnboardingCompleted is a State<Boolean?>, so we can check its latest value
-        while (currentOnboardingCompleted == null) {
-            delay(100)
+        val animationJob = launch {
+            scale.animateTo(
+                targetValue = 1f,
+                animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow)
+            )
+            alpha.animateTo(1f, animationSpec = tween(1000))
+            
+            // Progress simulation
+            progress.animateTo(
+                targetValue = 1f,
+                animationSpec = tween(durationMillis = 1500, easing = LinearOutSlowInEasing)
+            )
+            
+            delay(500)
         }
 
-        if (currentOnboardingCompleted == true) {
+        // Wait for animations to finish
+        animationJob.join()
+        
+        // Wait for the state to be loaded if it hasn't yet
+        val completed = snapshotFlow { currentOnboardingCompleted }
+            .filterNotNull()
+            .first()
+
+        if (completed) {
             onNavigateToDashboard()
         } else {
             onNavigateToOnboarding()

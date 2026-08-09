@@ -1,7 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
 
-    <!-- Dashboard -->
+    
     <string name="settings">الإعدادات</string>
     <string name="add">إضافة</string>
     <string name="recent_transactions">أحدث المعاملات</string>
@@ -10,7 +11,7 @@
     <string name="error">خطأ</string>
     <string name="nothing_here_yet">لا يوجد شيء هنا بعد</string>
 
-    <!-- Navigation -->
+    
     <string name="nav_dashboard">الرئيسية</string>
     <string name="nav_transactions">النشاط</string>
     <string name="nav_categories">الفئات</string>
@@ -24,13 +25,13 @@
     <string name="add_transaction">إضافة معاملة</string>
     <string name="add_category">إضافة فئة</string>
 
-    <!-- Balance Card -->
+    
     <string name="total_balance">إجمالي الرصيد</string>
     <string name="income">الدخل</string>
     <string name="expenses">المصاريف</string>
     <string name="delete">حذف</string>
 
-    <!-- Settings Screen -->
+    
     <string name="preferred_currency">العملة المفضلة</string>
     <string name="currency_description">اختر العملة لجميع معاملاتك وأسعار الصرف.</string>
     <string name="app_theme">سمة التطبيق</string>
@@ -40,7 +41,7 @@
     <string name="dark_mode">الوضع الداكن</string>
     <string name="settings_back">رجوع</string>
 
-    <!-- New Settings -->
+    
     <string name="settings_display">العرض</string>
     <string name="settings_display_description">خصص مظهر لوحة التحكم الخاصة بك.</string>
     <string name="settings_show_balance">إظهار إجمالي الرصيد</string>
@@ -76,12 +77,12 @@
     <string name="settings_privacy_policy">سياسة الخصوصية</string>
     <string name="settings_terms_of_service">شروط الخدمة</string>
 
-    <!-- Categories Screen -->
+    
     <string name="financial_structure">الهيكل المالي</string>
     <string name="organize_flows">نظّم تدفقاتك بدقة.</string>
     <string name="no_categories_yet_desc">لا توجد فئات بعد. أنشئ فئتك الأولى!</string>
 
-    <!-- Categories -->
+    
     <string name="category_food">الطعام</string>
     <string name="category_transport">المواصلات</string>
     <string name="category_shopping">التسوق</string>
@@ -96,7 +97,7 @@
     <string name="category_education">التعليم</string>
     <string name="category_leisure">الترفيه</string>
 
-    <!-- Category Subtitles -->
+    
     <string name="subtitle_food">مطاعم، مقاهي، بقالة</string>
     <string name="subtitle_transport">وقود، سيارات أجرة، مواصلات عامة</string>
     <string name="subtitle_shopping">ملابس، إلكترونيات، هوايات</string>
@@ -109,7 +110,7 @@
     <string name="subtitle_refund">ضرائب، مرتجعات تسوق، تعويضات</string>
     <string name="subtitle_generic">إدارة تدفقات %1$s</string>
 
-    <!-- Add Transaction Screen -->
+    
     <string name="amount_label">المبلغ</string>
     <string name="category_label">الفئة</string>
     <string name="title_label">العنوان</string>
@@ -124,12 +125,12 @@
     <string name="sync_active">المزامنة التلقائية للميزانية نشطة</string>
     <string name="save_transaction">حفظ المعاملة</string>
 
-    <!-- Errors -->
+    
     <string name="error_amount_required">المبلغ مطلوب</string>
     <string name="error_invalid_amount">المبلغ غير صالح</string>
     <string name="error_title_required">العنوان مطلوب</string>
 
-    <!-- Transactions Screen -->
+    
     <string name="search_placeholder">البحث في المعاملات...</string>
     <string name="no_transactions_found">لم يتم العثور على معاملات.</string>
     <string name="filters_title">الفلاتر</string>
@@ -144,7 +145,7 @@
     <string name="yesterday">أمس</string>
     <string name="filter_icon_desc">تصفية</string>
 
-    <!-- Onboarding Screen -->
+    
     <string name="welcome_title">مرحباً بك في Cashly!</string>
     <string name="personalize_title">خصص تجربتك</string>
     <string name="choose_currency_desc">أولاً، اختر عملتك المفضلة.</string>
@@ -152,7 +153,7 @@
     <string name="continue_btn">متابعة</string>
     <string name="get_started_btn">ابدأ الآن</string>
 
-    <!-- Add Category Screen -->
+    
     <string name="new_category_title">فئة جديدة</string>
     <string name="create_category_btn">إنشاء فئة</string>
     <string name="tap_to_change_icon">اضغط لتغيير الأيقونة</string>
@@ -161,7 +162,7 @@
     <string name="monthly_budget_label">الميزانية الشهرية (اختياري)</string>
     <string name="brand_color_label">لون العلامة التجارية</string>
 
-    <!-- Splash Screen -->
+    
     <string name="secure_finance">تمويل آمن</string>
     <string name="loading">جاري التحميل...</string>
 
@@ -170,7 +171,7 @@
     <string name="save">حفظ</string>
     <string name="cancel">إلغاء</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">الميزانيات الشهرية</string>
     <string name="spending_by_category">الإنفاق حسب الفئة</string>
     <string name="financial_evolution">التطور المالي</string>
@@ -182,7 +183,7 @@
     <string name="export_subject">تصدير البيانات المالية لـ Cashly</string>
     <string name="export_data_chooser">تصدير البيانات</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">تذكيرات يومية</string>
     <string name="notification_channel_desc">تذكيرات وتحديثات مالية يومية.</string>
 
@@ -195,7 +196,7 @@
     <string name="notification_evening_title">تحديث المساء</string>
     <string name="notification_evening_body">لا تنسَ تسجيل آخر معاملاتك!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">إنشاء تقرير</string>
     <string name="monthly_report_title">التقرير الشهري: %1$s %2$d</string>
     <string name="powered_by">مدعوم من</string>
@@ -216,19 +217,19 @@
     <string name="pdf_category">الفئات</string>
     <string name="pdf_net_value">القيمة الصافية</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">أمان Cashly</string>
     <string name="biometric_subtitle">يرجى المصادقة لفتح التطبيق</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">الشهر السابق</string>
     <string name="nav_next_month">الشهر التالي</string>
     <string name="budget_placeholder">مثلاً 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">معاملة متكررة</string>
     <string name="daily">يومي</string>
     <string name="weekly">أسبوعي</string>
     <string name="monthly">شهري</string>
     <string name="yearly">سنوي</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
     <string name="settings">Inställningar</string>
@@ -85,7 +86,7 @@
     <string name="save">Spara</string>
     <string name="cancel">Avbryt</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">MÅNATLIGA BUDGETAR</string>
     <string name="spending_by_category">SPENDERANDE PER KATEGORI</string>
     <string name="financial_evolution">FINANSIELL UTVECKLING</string>
@@ -97,7 +98,7 @@
     <string name="export_subject">Cashly Finansiell Dataexport</string>
     <string name="export_data_chooser">Exportera data</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">Dagliga påminnelser</string>
     <string name="notification_channel_desc">Dagliga finansiella påminnelser och uppdateringar.</string>
 
@@ -110,7 +111,7 @@
     <string name="notification_evening_title">Kvällsuppdatering</string>
     <string name="notification_evening_body">Glöm inte att logga dina sista transaktioner!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">Generera rapport</string>
     <string name="monthly_report_title">Månadsrapport: %1$s %2$d</string>
     <string name="powered_by">DRIVS AV</string>
@@ -131,19 +132,19 @@
     <string name="pdf_category">KATEGORI</string>
     <string name="pdf_net_value">NETTOVÄRDE</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">Cashly Säkerhet</string>
     <string name="biometric_subtitle">Vänligen autentisera för att öppna appen</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">Föregående månad</string>
     <string name="nav_next_month">Nästa månad</string>
     <string name="budget_placeholder">t.ex. 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">Återkommande transaktion</string>
     <string name="daily">Dagligen</string>
     <string name="weekly">Veckovis</string>
     <string name="monthly">Månadsvis</string>
     <string name="yearly">Årligen</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

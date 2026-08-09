@@ -1,7 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
 
-    <!-- Dashboard -->
+    
     <string name="settings">Postavke</string>
     <string name="add">Dodaj</string>
     <string name="recent_transactions">Nedavne transakcije</string>
@@ -10,7 +11,7 @@
     <string name="error">Pogreška</string>
     <string name="nothing_here_yet">Ovdje još nema ničega</string>
 
-    <!-- Navigation -->
+    
     <string name="nav_dashboard">Početna</string>
     <string name="nav_transactions">Aktivnost</string>
     <string name="nav_categories">Kategorije</string>
@@ -24,13 +25,13 @@
     <string name="add_transaction">Dodaj transakciju</string>
     <string name="add_category">Dodaj kategoriju</string>
 
-    <!-- Balance Card -->
+    
     <string name="total_balance">UKUPNI SALDO</string>
     <string name="income">Prihodi</string>
     <string name="expenses">Troškovi</string>
     <string name="delete">Obriši</string>
 
-    <!-- Settings Screen -->
+    
     <string name="preferred_currency">Željena valuta</string>
     <string name="currency_description">Odaberite valutu za sve vaše transakcije i tečajeve.</string>
     <string name="app_theme">Tema aplikacije</string>
@@ -40,7 +41,7 @@
     <string name="dark_mode">Tamni način</string>
     <string name="settings_back">Natrag</string>
 
-    <!-- New Settings -->
+    
     <string name="settings_display">Zaslon</string>
     <string name="settings_display_description">Prilagodite izgled svoje nadzorne ploče.</string>
     <string name="settings_show_balance">Prikaži ukupni saldo</string>
@@ -76,12 +77,12 @@
     <string name="settings_privacy_policy">Pravila o privatnosti</string>
     <string name="settings_terms_of_service">Uvjeti pružanja usluge</string>
 
-    <!-- Categories Screen -->
+    
     <string name="financial_structure">FINANCIJSKA STRUKTURA</string>
     <string name="organize_flows">Precizno organizirajte svoje tijekove.</string>
     <string name="no_categories_yet_desc">Još nema kategorija. Kreirajte svoju prvu!</string>
 
-    <!-- Categories -->
+    
     <string name="category_food">Hrana</string>
     <string name="category_transport">Prijevoz</string>
     <string name="category_shopping">Kupovina</string>
@@ -96,7 +97,7 @@
     <string name="category_education">Obrazovanje</string>
     <string name="category_leisure">Slobodno vrijeme</string>
 
-    <!-- Category Subtitles -->
+    
     <string name="subtitle_food">Restorani, barovi, namirnice</string>
     <string name="subtitle_transport">Gorivo, taksi, javni prijevoz</string>
     <string name="subtitle_shopping">Odjeća, elektronika, hobiji</string>
@@ -109,7 +110,7 @@
     <string name="subtitle_refund">Porez, povrat kupnje, nadoknade</string>
     <string name="subtitle_generic">Upravljajte svojim %1$s tokom</string>
 
-    <!-- Add Transaction Screen -->
+    
     <string name="amount_label">IZNOS</string>
     <string name="category_label">KATEGORIJA</string>
     <string name="title_label">NASLOV</string>
@@ -124,12 +125,12 @@
     <string name="sync_active">Automatska sinkronizacija proračuna aktivna</string>
     <string name="save_transaction">Spremi transakciju</string>
 
-    <!-- Errors -->
+    
     <string name="error_amount_required">Iznos je obavezan</string>
     <string name="error_invalid_amount">Neispravan iznos</string>
     <string name="error_title_required">Naslov je obavezan</string>
 
-    <!-- Transactions Screen -->
+    
     <string name="search_placeholder">Pretraži transakcije...</string>
     <string name="no_transactions_found">Nema pronađenih transakcija.</string>
     <string name="filters_title">Filteri</string>
@@ -144,7 +145,7 @@
     <string name="yesterday">JUČER</string>
     <string name="filter_icon_desc">Filtriraj</string>
 
-    <!-- Onboarding Screen -->
+    
     <string name="welcome_title">Dobrodošli u Cashly!</string>
     <string name="personalize_title">Personalizirajte svoje iskustvo</string>
     <string name="choose_currency_desc">Prvo odaberite željenu valutu.</string>
@@ -152,7 +153,7 @@
     <string name="continue_btn">Nastavi</string>
     <string name="get_started_btn">Započni</string>
 
-    <!-- Add Category Screen -->
+    
     <string name="new_category_title">Nova kategorija</string>
     <string name="create_category_btn">Kreiraj kategoriju</string>
     <string name="tap_to_change_icon">Dodirnite za promjenu ikone</string>
@@ -161,7 +162,7 @@
     <string name="monthly_budget_label">Mjesečni proračun (opcionalno)</string>
     <string name="brand_color_label">Boja brenda</string>
 
-    <!-- Splash Screen -->
+    
     <string name="secure_finance">SIGURNE FINANCIJE</string>
     <string name="loading">Učitavanje...</string>
 
@@ -170,7 +171,7 @@
     <string name="save">Spremi</string>
     <string name="cancel">Odustani</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">MJESEČNI PRORAČUNI</string>
     <string name="spending_by_category">POTROŠNJA PO KATEGORIJAMA</string>
     <string name="financial_evolution">FINANCIJSKA EVOLUCIJA</string>
@@ -182,7 +183,7 @@
     <string name="export_subject">Cashly izvoz financijskih podataka</string>
     <string name="export_data_chooser">Izvoz podataka</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">Dnevni podsjetnici</string>
     <string name="notification_channel_desc">Dnevni financijski podsjetnici i ažuriranja.</string>
 
@@ -195,7 +196,7 @@
     <string name="notification_evening_title">Večernje ažuriranje</string>
     <string name="notification_evening_body">Ne zaboravite zapisati svoje posljednje transakcije!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">Generiraj izvještaj</string>
     <string name="monthly_report_title">Mjesečni izvještaj: %1$s %2$d</string>
     <string name="powered_by">POKREĆE</string>
@@ -216,19 +217,19 @@
     <string name="pdf_category">KATEGORIJA</string>
     <string name="pdf_net_value">NETO VRIJEDNOST</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">Cashly sigurnost</string>
     <string name="biometric_subtitle">Molimo autentificirajte se za otvaranje aplikacije</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">Prethodni mjesec</string>
     <string name="nav_next_month">Sljedeći mjesec</string>
     <string name="budget_placeholder">npr. 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">Ponavljajuća transakcija</string>
     <string name="daily">Dnevno</string>
     <string name="weekly">Tjedno</string>
     <string name="monthly">Mjesečno</string>
     <string name="yearly">Godišnje</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

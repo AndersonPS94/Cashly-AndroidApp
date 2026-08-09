@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
     <string name="settings">การตั้งค่า</string>
@@ -85,7 +86,7 @@
     <string name="save">บันทึก</string>
     <string name="cancel">ยกเลิก</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">งบประมาณรายเดือน</string>
     <string name="spending_by_category">การใช้จ่ายตามหมวดหมู่</string>
     <string name="financial_evolution">วิวัฒนาการทางการเงิน</string>
@@ -97,7 +98,7 @@
     <string name="export_subject">การส่งออกข้อมูลทางการเงิน Cashly</string>
     <string name="export_data_chooser">ส่งออกข้อมูล</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">การแจ้งเตือนรายวัน</string>
     <string name="notification_channel_desc">การแจ้งเตือนและอัปเดตทางการเงินรายวัน</string>
 
@@ -110,7 +111,7 @@
     <string name="notification_evening_title">อัปเดตตอนเย็น</string>
     <string name="notification_evening_body">อย่าลืมบันทึกรายการสุดท้ายของคุณ!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">สร้างรายงาน</string>
     <string name="monthly_report_title">รายงานประจำเดือน: %1$s %2$d</string>
     <string name="powered_by">สนับสนุนโดย</string>
@@ -131,19 +132,19 @@
     <string name="pdf_category">หมวดหมู่</string>
     <string name="pdf_net_value">มูลค่าสุทธิ</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">ความปลอดภัย Cashly</string>
     <string name="biometric_subtitle">โปรดยืนยันตัวตนเพื่อเปิดแอป</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">เดือนก่อนหน้า</string>
     <string name="nav_next_month">เดือนถัดไป</string>
     <string name="budget_placeholder">เช่น 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">รายการที่เกิดขึ้นซ้ำ</string>
     <string name="daily">รายวัน</string>
     <string name="weekly">รายสัปดาห์</string>
     <string name="monthly">รายเดือน</string>
     <string name="yearly">รายปี</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

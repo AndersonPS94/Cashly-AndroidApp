@@ -1,7 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
 
-    <!-- Dashboard -->
+    
     <string name="settings">Innstillinger</string>
     <string name="add">Legg til</string>
     <string name="recent_transactions">Siste transaksjoner</string>
@@ -10,7 +11,7 @@
     <string name="error">Feil</string>
     <string name="nothing_here_yet">Ingenting her ennå</string>
 
-    <!-- Navigation -->
+    
     <string name="nav_dashboard">Hjem</string>
     <string name="nav_transactions">Aktivitet</string>
     <string name="nav_categories">Kategorier</string>
@@ -24,13 +25,13 @@
     <string name="add_transaction">Legg til transaksjon</string>
     <string name="add_category">Legg til kategori</string>
 
-    <!-- Balance Card -->
+    
     <string name="total_balance">TOTAL SALDO</string>
     <string name="income">Inntekter</string>
     <string name="expenses">Utgifter</string>
     <string name="delete">Slett</string>
 
-    <!-- Settings Screen -->
+    
     <string name="preferred_currency">Foretrukket valuta</string>
     <string name="currency_description">Velg valuta for alle dine transaksjoner og valutakurser.</string>
     <string name="app_theme">App-tema</string>
@@ -40,7 +41,7 @@
     <string name="dark_mode">Mørkt modus</string>
     <string name="settings_back">Tilbake</string>
 
-    <!-- New Settings -->
+    
     <string name="settings_display">Skjerm</string>
     <string name="settings_display_description">Tilpass hvordan dashbordet ditt ser ut.</string>
     <string name="settings_show_balance">Vis totalsaldo</string>
@@ -76,12 +77,12 @@
     <string name="settings_privacy_policy">Personvernregler</string>
     <string name="settings_terms_of_service">Brukervilkår</string>
 
-    <!-- Categories Screen -->
+    
     <string name="financial_structure">FINANSIELL STRUKTUR</string>
     <string name="organize_flows">Organiser strømmene dine med presisjon.</string>
     <string name="no_categories_yet_desc">Ingen kategorier ennå. Opprett din første!</string>
 
-    <!-- Categories -->
+    
     <string name="category_food">Mat</string>
     <string name="category_transport">Transport</string>
     <string name="category_shopping">Shopping</string>
@@ -96,7 +97,7 @@
     <string name="category_education">Utdanning</string>
     <string name="category_leisure">Fritid</string>
 
-    <!-- Category Subtitles -->
+    
     <string name="subtitle_food">Restauranter, barer, dagligvarer</string>
     <string name="subtitle_transport">Drivstoff, taxi, kollektivtransport</string>
     <string name="subtitle_shopping">Klær, elektronikk, hobbyer</string>
@@ -109,7 +110,7 @@
     <string name="subtitle_refund">Skatt, returer, refusjoner</string>
     <string name="subtitle_generic">Administrer din %1$s strøm</string>
 
-    <!-- Add Transaction Screen -->
+    
     <string name="amount_label">BELØP</string>
     <string name="category_label">KATEGORI</string>
     <string name="title_label">TITTEL</string>
@@ -124,12 +125,12 @@
     <string name="sync_active">Automatisk budsjettsynkronisering aktiv</string>
     <string name="save_transaction">Lagre transaksjon</string>
 
-    <!-- Errors -->
+    
     <string name="error_amount_required">Beløp er påkrevd</string>
     <string name="error_invalid_amount">Ugyldig beløp</string>
     <string name="error_title_required">Tittel er påkrevd</string>
 
-    <!-- Transactions Screen -->
+    
     <string name="search_placeholder">Søk i transaksjoner...</string>
     <string name="no_transactions_found">Ingen transaksjoner funnet.</string>
     <string name="filters_title">Filter</string>
@@ -144,7 +145,7 @@
     <string name="yesterday">I GÅR</string>
     <string name="filter_icon_desc">Filtrer</string>
 
-    <!-- Onboarding Screen -->
+    
     <string name="welcome_title">Velkommen til Cashly!</string>
     <string name="personalize_title">Personliggjør opplevelsen din</string>
     <string name="choose_currency_desc">Først, velg din foretrukne valuta.</string>
@@ -152,7 +153,7 @@
     <string name="continue_btn">Fortsett</string>
     <string name="get_started_btn">Kom i gang</string>
 
-    <!-- Add Category Screen -->
+    
     <string name="new_category_title">Ny kategori</string>
     <string name="create_category_btn">Opprett kategori</string>
     <string name="tap_to_change_icon">Trykk for å endre ikon</string>
@@ -161,7 +162,7 @@
     <string name="monthly_budget_label">Månedlig budsjett (valgfritt)</string>
     <string name="brand_color_label">Merkevarefarge</string>
 
-    <!-- Splash Screen -->
+    
     <string name="secure_finance">SIKKER ØKONOMI</string>
     <string name="loading">Laster...</string>
 
@@ -170,7 +171,7 @@
     <string name="save">Lagre</string>
     <string name="cancel">Avbryt</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">MÅNEDLIGE BUDSJETTER</string>
     <string name="spending_by_category">FORBRUK PER KATEGORI</string>
     <string name="financial_evolution">ØKONOMISK UTVIKLING</string>
@@ -182,7 +183,7 @@
     <string name="export_subject">Cashly Eksport av økonomiske data</string>
     <string name="export_data_chooser">Eksporter data</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">Daglige påmindelser</string>
     <string name="notification_channel_desc">Daglige økonomiske påmindelser og oppdateringer.</string>
 
@@ -195,7 +196,7 @@
     <string name="notification_evening_title">Kvelds-oppdatering</string>
     <string name="notification_evening_body">Ikke glem å logge dine siste transaksjoner!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">Generer rapport</string>
     <string name="monthly_report_title">Månedlig rapport: %1$s %2$d</string>
     <string name="powered_by">LEVERT AV</string>
@@ -216,19 +217,19 @@
     <string name="pdf_category">KATEGORI</string>
     <string name="pdf_net_value">NETTOVERDI</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">Cashly-sikkerhet</string>
     <string name="biometric_subtitle">Vennligst autentiser for å åpne appen</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">Forrige måned</string>
     <string name="nav_next_month">Neste måned</string>
     <string name="budget_placeholder">f.eks. 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">Gjentakende transaksjon</string>
     <string name="daily">Daglig</string>
     <string name="weekly">Ukentlig</string>
     <string name="monthly">Månedlig</string>
     <string name="yearly">Årlig</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

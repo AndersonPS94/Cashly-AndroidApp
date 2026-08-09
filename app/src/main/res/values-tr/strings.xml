@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
     <string name="settings">Ayarlar</string>
@@ -85,7 +86,7 @@
     <string name="save">Kaydet</string>
     <string name="cancel">İptal</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">AYLIK BÜTÇELER</string>
     <string name="spending_by_category">KATEGORİYE GÖRE HARCAMA</string>
     <string name="financial_evolution">FİNANSAL GELİŞİM</string>
@@ -97,7 +98,7 @@
     <string name="export_subject">Cashly Finansal Veri Dışa Aktarımı</string>
     <string name="export_data_chooser">Veriyi Dışa Aktar</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">Günlük Hatırlatıcılar</string>
     <string name="notification_channel_desc">Günlük finansal hatırlatıcılar ve güncellemeler.</string>
 
@@ -110,7 +111,7 @@
     <string name="notification_evening_title">Akşam Güncellemesi</string>
     <string name="notification_evening_body">Son işlemlerinizi kaydetmeyi unutmayın!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">Rapor Oluştur</string>
     <string name="monthly_report_title">Aylık Rapor: %1$s %2$d</string>
     <string name="powered_by">DESTEKLEYEN</string>
@@ -131,19 +132,19 @@
     <string name="pdf_category">KATEGORİ</string>
     <string name="pdf_net_value">NET DEĞER</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">Cashly Güvenliği</string>
     <string name="biometric_subtitle">Uygulamayı açmak için lütfen kimliğinizi doğrulayın</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">Önceki Ay</string>
     <string name="nav_next_month">Sonraki Ay</string>
     <string name="budget_placeholder">örn. 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">Tekrarlanan İşlem</string>
     <string name="daily">Günlük</string>
     <string name="weekly">Haftalık</string>
     <string name="monthly">Aylık</string>
     <string name="yearly">Yıllık</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

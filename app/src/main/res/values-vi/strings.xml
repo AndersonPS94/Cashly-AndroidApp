@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
     <string name="settings">Cài đặt</string>
@@ -85,7 +86,7 @@
     <string name="save">Lưu</string>
     <string name="cancel">Hủy</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">NGÂN SÁCH HÀNG THÁNG</string>
     <string name="spending_by_category">CHI TIÊU THEO DANH MỤC</string>
     <string name="financial_evolution">TIẾN TRIỂN TÀI CHÍNH</string>
@@ -97,7 +98,7 @@
     <string name="export_subject">Xuất dữ liệu tài chính Cashly</string>
     <string name="export_data_chooser">Xuất dữ liệu</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">Nhắc nhở hàng ngày</string>
     <string name="notification_channel_desc">Các nhắc nhở và cập nhật tài chính hàng ngày.</string>
 
@@ -110,7 +111,7 @@
     <string name="notification_evening_title">Cập nhật buổi tối</string>
     <string name="notification_evening_body">Đừng quên ghi lại các giao dịch cuối cùng của bạn!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">Tạo báo cáo</string>
     <string name="monthly_report_title">Báo cáo hàng tháng: %1$s %2$d</string>
     <string name="powered_by">CUNG CẤP BỞI</string>
@@ -131,19 +132,19 @@
     <string name="pdf_category">DANH MỤC</string>
     <string name="pdf_net_value">GIÁ TRỊ THUẦN</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">Bảo mật Cashly</string>
     <string name="biometric_subtitle">Vui lòng xác thực để mở ứng dụng</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">Tháng trước</string>
     <string name="nav_next_month">Tháng sau</string>
     <string name="budget_placeholder">ví dụ: 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">Giao dịch định kỳ</string>
     <string name="daily">Hàng ngày</string>
     <string name="weekly">Hàng tuần</string>
     <string name="monthly">Hàng tháng</string>
     <string name="yearly">Hàng năm</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

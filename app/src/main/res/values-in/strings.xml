@@ -1,7 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
 
-    <!-- Dashboard -->
+    
     <string name="settings">Pengaturan</string>
     <string name="add">Tambah</string>
     <string name="recent_transactions">Transaksi Terbaru</string>
@@ -10,7 +11,7 @@
     <string name="error">Kesalahan</string>
     <string name="nothing_here_yet">Belum ada apa-apa di sini</string>
 
-    <!-- Navigation -->
+    
     <string name="nav_dashboard">Beranda</string>
     <string name="nav_transactions">Aktivitas</string>
     <string name="nav_categories">Kategori</string>
@@ -24,13 +25,13 @@
     <string name="add_transaction">Tambah Transaksi</string>
     <string name="add_category">Tambah Kategori</string>
 
-    <!-- Balance Card -->
+    
     <string name="total_balance">TOTAL SALDO</string>
     <string name="income">Pemasukan</string>
     <string name="expenses">Pengeluaran</string>
     <string name="delete">Hapus</string>
 
-    <!-- Settings Screen -->
+    
     <string name="preferred_currency">Mata Uang Pilihan</string>
     <string name="currency_description">Pilih mata uang untuk semua transaksi dan nilai tukar Anda.</string>
     <string name="app_theme">Tema Aplikasi</string>
@@ -40,7 +41,7 @@
     <string name="dark_mode">Mode Gelap</string>
     <string name="settings_back">Kembali</string>
 
-    <!-- New Settings -->
+    
     <string name="settings_display">Tampilan</string>
     <string name="settings_display_description">Sesuaikan tampilan dasbor Anda.</string>
     <string name="settings_show_balance">Tampilkan Total Saldo</string>
@@ -76,12 +77,12 @@
     <string name="settings_privacy_policy">Kebijakan Privasi</string>
     <string name="settings_terms_of_service">Ketentuan Layanan</string>
 
-    <!-- Categories Screen -->
+    
     <string name="financial_structure">STRUKTUR FINANSIAL</string>
     <string name="organize_flows">Atur alur keuangan Anda dengan presisi.</string>
     <string name="no_categories_yet_desc">Belum ada kategori. Buat yang pertama!</string>
 
-    <!-- Categories -->
+    
     <string name="category_food">Makanan</string>
     <string name="category_transport">Transportasi</string>
     <string name="category_shopping">Belanja</string>
@@ -96,7 +97,7 @@
     <string name="category_education">Pendidikan</string>
     <string name="category_leisure">Hiburan</string>
 
-    <!-- Category Subtitles -->
+    
     <string name="subtitle_food">Restoran, bar, bahan makanan</string>
     <string name="subtitle_transport">Bahan bakar, taksi, transportasi umum</string>
     <string name="subtitle_shopping">Pakaian, elektronik, hobi</string>
@@ -109,7 +110,7 @@
     <string name="subtitle_refund">Pajak, pengembalian belanja, penggantian biaya</string>
     <string name="subtitle_generic">Kelola alur %1$s Anda</string>
 
-    <!-- Add Transaction Screen -->
+    
     <string name="amount_label">JUMLAH</string>
     <string name="category_label">KATEGORI</string>
     <string name="title_label">JUDUL</string>
@@ -124,12 +125,12 @@
     <string name="sync_active">Sinkronisasi anggaran otomatis aktif</string>
     <string name="save_transaction">Simpan Transaksi</string>
 
-    <!-- Errors -->
+    
     <string name="error_amount_required">Jumlah wajib diisi</string>
     <string name="error_invalid_amount">Jumlah tidak valid</string>
     <string name="error_title_required">Judul wajib diisi</string>
 
-    <!-- Transactions Screen -->
+    
     <string name="search_placeholder">Cari transaksi...</string>
     <string name="no_transactions_found">Transaksi tidak ditemukan.</string>
     <string name="filters_title">Filter</string>
@@ -144,7 +145,7 @@
     <string name="yesterday">KEMARIN</string>
     <string name="filter_icon_desc">Filter</string>
 
-    <!-- Onboarding Screen -->
+    
     <string name="welcome_title">Selamat datang di Cashly!</string>
     <string name="personalize_title">Personalisasikan pengalaman Anda</string>
     <string name="choose_currency_desc">Pertama, pilih mata uang pilihan Anda.</string>
@@ -152,7 +153,7 @@
     <string name="continue_btn">Lanjutkan</string>
     <string name="get_started_btn">Mulai</string>
 
-    <!-- Add Category Screen -->
+    
     <string name="new_category_title">Kategori Baru</string>
     <string name="create_category_btn">Buat Kategori</string>
     <string name="tap_to_change_icon">Ketuk untuk Mengubah Ikon</string>
@@ -161,7 +162,7 @@
     <string name="monthly_budget_label">Anggaran Bulanan (Opsional)</string>
     <string name="brand_color_label">Warna Merek</string>
 
-    <!-- Splash Screen -->
+    
     <string name="secure_finance">KEUANGAN AMAN</string>
     <string name="loading">Memuat...</string>
 
@@ -170,7 +171,7 @@
     <string name="save">Simpan</string>
     <string name="cancel">Batal</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">ANGGARAN BULANAN</string>
     <string name="spending_by_category">PENGELUARAN PER KATEGORI</string>
     <string name="financial_evolution">EVOLUSI KEUANGAN</string>
@@ -182,7 +183,7 @@
     <string name="export_subject">Ekspor Data Keuangan Cashly</string>
     <string name="export_data_chooser">Ekspor Data</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">Pengingat Harian</string>
     <string name="notification_channel_desc">Pengingat dan pembaruan keuangan harian.</string>
 
@@ -195,7 +196,7 @@
     <string name="notification_evening_title">Pembaruan Malam</string>
     <string name="notification_evening_body">Jangan lupa mencatat transaksi terakhir Anda!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">Buat Laporan</string>
     <string name="monthly_report_title">Laporan Bulanan: %1$s %2$d</string>
     <string name="powered_by">DIDUKUNG OLEH</string>
@@ -216,19 +217,19 @@
     <string name="pdf_category">KATEGORI</string>
     <string name="pdf_net_value">NILAI BERSIH</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">Keamanan Cashly</string>
     <string name="biometric_subtitle">Silakan autentikasi untuk membuka aplikasi</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">Bulan Sebelumnya</string>
     <string name="nav_next_month">Bulan Berikutnya</string>
     <string name="budget_placeholder">mis. 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">Transaksi Berulang</string>
     <string name="daily">Harian</string>
     <string name="weekly">Mingguan</string>
     <string name="monthly">Bulanan</string>
     <string name="yearly">Tahunan</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

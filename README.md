@@ -9,6 +9,7 @@
   [![Target SDK](https://img.shields.io/badge/Target%20SDK-37-green.svg)](https://developer.android.com/about/dashboards)
   [![Material 3](https://img.shields.io/badge/Material-3-purple.svg)](https://m3.material.io)
   [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+  [![Version](https://img.shields.io/badge/Version-1.3-blue.svg)](https://github.com/AndersonPS94/Cashly-AndroidApp/releases)
 
   [English](#english) • [Português](#português)
 </div>

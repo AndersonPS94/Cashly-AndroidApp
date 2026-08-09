@@ -152,21 +152,29 @@ fun OnboardingScreen(
                     if (currentStep < totalSteps - 1) {
                         currentStep++
                     } else {
-                        viewModel.onFinishOnboarding()
-                        onNavigateToDashboard()
+                        viewModel.onFinishOnboarding(onSuccess = onNavigateToDashboard)
                     }
                 },
+                enabled = !uiState.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(64.dp)
                     .bounceClick(),
                 shape = RoundedCornerShape(20.dp)
             ) {
-                Text(
-                    text = if (currentStep < totalSteps - 1) stringResource(R.string.continue_btn) else stringResource(R.string.get_started_btn),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
+                if (uiState.isLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(24.dp),
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        strokeWidth = 2.dp
+                    )
+                } else {
+                    Text(
+                        text = if (currentStep < totalSteps - 1) stringResource(R.string.continue_btn) else stringResource(R.string.get_started_btn),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }

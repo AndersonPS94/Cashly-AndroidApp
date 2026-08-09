@@ -1,7 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
 
-    <!-- Dashboard -->
+    
     <string name="settings">Setări</string>
     <string name="add">Adaugă</string>
     <string name="recent_transactions">Tranzacții Recente</string>
@@ -10,7 +11,7 @@
     <string name="error">Eroare</string>
     <string name="nothing_here_yet">Nimic aici momentan</string>
 
-    <!-- Navigation -->
+    
     <string name="nav_dashboard">Acasă</string>
     <string name="nav_transactions">Activitate</string>
     <string name="nav_categories">Categorii</string>
@@ -24,13 +25,13 @@
     <string name="add_transaction">Adaugă Tranzacție</string>
     <string name="add_category">Adaugă Categorie</string>
 
-    <!-- Balance Card -->
+    
     <string name="total_balance">BALANȚĂ TOTALĂ</string>
     <string name="income">Venituri</string>
     <string name="expenses">Cheltuieli</string>
     <string name="delete">Șterge</string>
 
-    <!-- Settings Screen -->
+    
     <string name="preferred_currency">Monedă Preferată</string>
     <string name="currency_description">Alege moneda pentru toate tranzacțiile și cursurile de schimb.</string>
     <string name="app_theme">Tema Aplicației</string>
@@ -40,7 +41,7 @@
     <string name="dark_mode">Mod Întunecat</string>
     <string name="settings_back">Înapoi</string>
 
-    <!-- New Settings -->
+    
     <string name="settings_display">Afișaj</string>
     <string name="settings_display_description">Personalizează aspectul tabloului tău de bord.</string>
     <string name="settings_show_balance">Arată balanța totală</string>
@@ -76,12 +77,12 @@
     <string name="settings_privacy_policy">Politica de confidențialitate</string>
     <string name="settings_terms_of_service">Termeni și condiții</string>
 
-    <!-- Categories Screen -->
+    
     <string name="financial_structure">STRUCTURĂ FINANCIARĂ</string>
     <string name="organize_flows">Organizează-ți fluxurile cu precizie.</string>
     <string name="no_categories_yet_desc">Nicio categorie momentan. Creează prima ta categorie!</string>
 
-    <!-- Categories -->
+    
     <string name="category_food">Mâncare</string>
     <string name="category_transport">Transport</string>
     <string name="category_shopping">Cumpărături</string>
@@ -96,7 +97,7 @@
     <string name="category_education">Educație</string>
     <string name="category_leisure">Timp liber</string>
 
-    <!-- Category Subtitles -->
+    
     <string name="subtitle_food">Restaurante, baruri, alimente</string>
     <string name="subtitle_transport">Combustibil, taxi, transport public</string>
     <string name="subtitle_shopping">Haine, electronice, hobby-uri</string>
@@ -109,7 +110,7 @@
     <string name="subtitle_refund">Taxe, returnări cumpărături, rambursări</string>
     <string name="subtitle_generic">Gestionează fluxul de %1$s</string>
 
-    <!-- Add Transaction Screen -->
+    
     <string name="amount_label">SUMĂ</string>
     <string name="category_label">CATEGORIE</string>
     <string name="title_label">TITLU</string>
@@ -124,12 +125,12 @@
     <string name="sync_active">Sincronizarea automată a bugetului este activă</string>
     <string name="save_transaction">Salvează Tranzacția</string>
 
-    <!-- Errors -->
+    
     <string name="error_amount_required">Suma este obligatorie</string>
     <string name="error_invalid_amount">Sumă invalidă</string>
     <string name="error_title_required">Titlul este obligatoriu</string>
 
-    <!-- Transactions Screen -->
+    
     <string name="search_placeholder">Caută tranzacții...</string>
     <string name="no_transactions_found">Nicio tranzacție găsită.</string>
     <string name="filters_title">Filtre</string>
@@ -144,7 +145,7 @@
     <string name="yesterday">IERI</string>
     <string name="filter_icon_desc">Filtrează</string>
 
-    <!-- Onboarding Screen -->
+    
     <string name="welcome_title">Bun venit la Cashly!</string>
     <string name="personalize_title">Personalizează-ți experiența</string>
     <string name="choose_currency_desc">Mai întâi, alege moneda preferată.</string>
@@ -152,7 +153,7 @@
     <string name="continue_btn">Continuă</string>
     <string name="get_started_btn">Începe</string>
 
-    <!-- Add Category Screen -->
+    
     <string name="new_category_title">Categorie Nouă</string>
     <string name="create_category_btn">Creează Categorie</string>
     <string name="tap_to_change_icon">Atinge pentru a Schimba Iconița</string>
@@ -161,7 +162,7 @@
     <string name="monthly_budget_label">Buget lunar (opțional)</string>
     <string name="brand_color_label">Culoare Brand</string>
 
-    <!-- Splash Screen -->
+    
     <string name="secure_finance">FINANȚE SIGURE</string>
     <string name="loading">Se încarcă...</string>
 
@@ -170,7 +171,7 @@
     <string name="save">Salvează</string>
     <string name="cancel">Anulează</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">BUGETE LUNARE</string>
     <string name="spending_by_category">CHELTUIELI PE CATEGORIE</string>
     <string name="financial_evolution">EVOLUȚIE FINANCIARĂ</string>
@@ -182,7 +183,7 @@
     <string name="export_subject">Export de date financiare Cashly</string>
     <string name="export_data_chooser">Exportă date</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">Mementouri zilnice</string>
     <string name="notification_channel_desc">Mementouri și actualizări financiare zilnice.</string>
 
@@ -195,7 +196,7 @@
     <string name="notification_evening_title">Actualizare de seară</string>
     <string name="notification_evening_body">Nu uita să înregistrezi ultimele tranzacții!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">Generează raport</string>
     <string name="monthly_report_title">Raport lunar: %1$s %2$d</string>
     <string name="powered_by">SUSȚINUT DE</string>
@@ -216,19 +217,19 @@
     <string name="pdf_category">CATEGORIE</string>
     <string name="pdf_net_value">VALOARE NETĂ</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">Securitate Cashly</string>
     <string name="biometric_subtitle">Te rugăm să te autentifici pentru a deschide aplicația</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">Luna precedentă</string>
     <string name="nav_next_month">Luna următoare</string>
     <string name="budget_placeholder">ex. 500.00</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">Tranzacție recurentă</string>
     <string name="daily">Zilnic</string>
     <string name="weekly">Săptămânal</string>
     <string name="monthly">Lunar</string>
     <string name="yearly">Anual</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

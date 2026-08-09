@@ -25,6 +25,7 @@ data class OnboardingUiState(
     val isNotificationsEnabled: Boolean = true,
     val budgetThreshold: Float = 0.8f,
     val isSensitiveInfoMasked: Boolean = false,
+    val isLoading: Boolean = false,
     val currencies: List<Currency> = supportedCurrencies
 )
 
@@ -77,21 +78,28 @@ class OnboardingViewModel @Inject constructor(
         _uiState.update { it.copy(isSensitiveInfoMasked = masked) }
     }
 
-    fun onFinishOnboarding() {
+    fun onFinishOnboarding(onSuccess: () -> Unit) {
         viewModelScope.launch {
-            val state = _uiState.value
-            setCurrencyCodeUseCase(state.selectedCurrencyCode)
-            setThemeModeUseCase(state.selectedThemeMode)
-            setPrimaryColorUseCase(state.selectedPrimaryColor)
-            setBiometricEnabledUseCase(state.isBiometricEnabled)
-            setBalanceVisibilityUseCase(state.isBalanceVisible)
-            setNotificationsEnabledUseCase(state.isNotificationsEnabled)
-            setBudgetThresholdUseCase(state.budgetThreshold)
-            setSensitiveInfoMaskedUseCase(state.isSensitiveInfoMasked)
-            setOnboardingCompletedUseCase(true)
-            
-            if (state.isNotificationsEnabled) {
-                ReminderWorker.scheduleAll(context)
+            _uiState.update { it.copy(isLoading = true) }
+            try {
+                val state = _uiState.value
+                setCurrencyCodeUseCase(state.selectedCurrencyCode)
+                setThemeModeUseCase(state.selectedThemeMode)
+                setPrimaryColorUseCase(state.selectedPrimaryColor)
+                setBiometricEnabledUseCase(state.isBiometricEnabled)
+                setBalanceVisibilityUseCase(state.isBalanceVisible)
+                setNotificationsEnabledUseCase(state.isNotificationsEnabled)
+                setBudgetThresholdUseCase(state.budgetThreshold)
+                setSensitiveInfoMaskedUseCase(state.isSensitiveInfoMasked)
+                setOnboardingCompletedUseCase(true)
+                
+                if (state.isNotificationsEnabled) {
+                    ReminderWorker.scheduleAll(context)
+                }
+                onSuccess()
+            } catch (e: Exception) {
+                // In a real app, we might want to show an error message
+                _uiState.update { it.copy(isLoading = false) }
             }
         }
     }

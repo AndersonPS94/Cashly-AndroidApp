@@ -1,7 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
 
-    <!-- Dashboard -->
+    
     <string name="settings">সেটিংস</string>
     <string name="add">যোগ করুন</string>
     <string name="recent_transactions">সাম্প্রতিক লেনদেন</string>
@@ -10,7 +11,7 @@
     <string name="error">ত্রুটি</string>
     <string name="nothing_here_yet">এখানে এখনো কিছু নেই</string>
 
-    <!-- Navigation -->
+    
     <string name="nav_dashboard">হোম</string>
     <string name="nav_transactions">কার্যকলাপ</string>
     <string name="nav_categories">বিভাগ</string>
@@ -24,13 +25,13 @@
     <string name="add_transaction">লেনদেন যোগ করুন</string>
     <string name="add_category">বিভাগ যোগ করুন</string>
 
-    <!-- Balance Card -->
+    
     <string name="total_balance">মোট ব্যালেন্স</string>
     <string name="income">আয়</string>
     <string name="expenses">ব্যয়</string>
     <string name="delete">মুছুন</string>
 
-    <!-- Settings Screen -->
+    
     <string name="preferred_currency">পছন্দের মুদ্রা</string>
     <string name="currency_description">আপনার সব লেনদেন এবং বিনিময় হারের জন্য মুদ্রা চয়ন করুন।</string>
     <string name="app_theme">অ্যাপ থিম</string>
@@ -40,7 +41,7 @@
     <string name="dark_mode">ডার্ক মোড</string>
     <string name="settings_back">পিছনে</string>
 
-    <!-- New Settings -->
+    
     <string name="settings_display">ডিসপ্লে</string>
     <string name="settings_display_description">আপনার ড্যাশবোর্ড কেমন দেখাবে তা কাস্টমাইজ করুন।</string>
     <string name="settings_show_balance">মোট ব্যালেন্স দেখান</string>
@@ -76,12 +77,12 @@
     <string name="settings_privacy_policy">গোপনীয়তা নীতি</string>
     <string name="settings_terms_of_service">পরিষেবার শর্তাবলী</string>
 
-    <!-- Categories Screen -->
+    
     <string name="financial_structure">আর্থিক কাঠামো</string>
     <string name="organize_flows">নির্ভুলতার সাথে আপনার প্রবাহ সংগঠিত করুন।</string>
     <string name="no_categories_yet_desc">এখনো কোন বিভাগ নেই। আপনার প্রথম বিভাগটি তৈরি করুন!</string>
 
-    <!-- Categories -->
+    
     <string name="category_food">খাবার</string>
     <string name="category_transport">পরিবহন</string>
     <string name="category_shopping">কেনাকাটা</string>
@@ -96,7 +97,7 @@
     <string name="category_education">শিক্ষা</string>
     <string name="category_leisure">অবসর</string>
 
-    <!-- Category Subtitles -->
+    
     <string name="subtitle_food">রেস্তোরাঁ, বার, মুদিখানা</string>
     <string name="subtitle_transport">জ্বালানি, ট্যাক্সি, গণপরিবহন</string>
     <string name="subtitle_shopping">পোশাক, ইলেকট্রনিক্স, শখ</string>
@@ -109,7 +110,7 @@
     <string name="subtitle_refund">ট্যাক্স, কেনাকাটা ফেরত, প্রতিদান</string>
     <string name="subtitle_generic">আপনার %1$s প্রবাহ পরিচালনা করুন</string>
 
-    <!-- Add Transaction Screen -->
+    
     <string name="amount_label">পরিমাণ</string>
     <string name="category_label">বিভাগ</string>
     <string name="title_label">শিরোনাম</string>
@@ -124,12 +125,12 @@
     <string name="sync_active">স্বয়ংক্রিয় বাজেট সিঙ্ক সক্রিয়</string>
     <string name="save_transaction">লেনদেন সংরক্ষণ করুন</string>
 
-    <!-- Errors -->
+    
     <string name="error_amount_required">পরিমাণ প্রয়োজন</string>
     <string name="error_invalid_amount">অকার্যকর পরিমাণ</string>
     <string name="error_title_required">শিরোনাম প্রয়োজন</string>
 
-    <!-- Transactions Screen -->
+    
     <string name="search_placeholder">লেনদেন খুঁজুন...</string>
     <string name="no_transactions_found">কোন লেনদেন পাওয়া যায়নি।</string>
     <string name="filters_title">ফিল্টার</string>
@@ -144,7 +145,7 @@
     <string name="yesterday">গতকাল</string>
     <string name="filter_icon_desc">ফিল্টার</string>
 
-    <!-- Onboarding Screen -->
+    
     <string name="welcome_title">Cashly-তে স্বাগতম!</string>
     <string name="personalize_title">আপনার অভিজ্ঞতা ব্যক্তিগতকৃত করুন</string>
     <string name="choose_currency_desc">প্রথমে, আপনার পছন্দের মুদ্রা চয়ন করুন।</string>
@@ -152,7 +153,7 @@
     <string name="continue_btn">চালিয়ে যান</string>
     <string name="get_started_btn">শুরু করুন</string>
 
-    <!-- Add Category Screen -->
+    
     <string name="new_category_title">নতুন বিভাগ</string>
     <string name="create_category_btn">বিভাগ তৈরি করুন</string>
     <string name="tap_to_change_icon">আইকন পরিবর্তন করতে ট্যাপ করুন</string>
@@ -161,7 +162,7 @@
     <string name="monthly_budget_label">মাসিক বাজেট (ঐচ্ছিক)</string>
     <string name="brand_color_label">ব্র্যান্ড কালার</string>
 
-    <!-- Splash Screen -->
+    
     <string name="secure_finance">নিরাপদ অর্থায়ন</string>
     <string name="loading">LOAD হচ্ছে...</string>
 
@@ -170,7 +171,7 @@
     <string name="save">সংরক্ষণ করুন</string>
     <string name="cancel">বাতিল করুন</string>
 
-    <!-- New UI Strings -->
+    
     <string name="monthly_budgets">মাসিক বাজেট</string>
     <string name="spending_by_category">বিভাগ অনুযায়ী ব্যয়</string>
     <string name="financial_evolution">আর্থিক বিবর্তন</string>
@@ -182,7 +183,7 @@
     <string name="export_subject">ক্যাশলি আর্থিক ডেটা এক্সপোর্ট</string>
     <string name="export_data_chooser">ডেটা এক্সপোর্ট করুন</string>
 
-    <!-- Notifications -->
+    
     <string name="notification_channel_name">দৈনিক অনুস্মারক</string>
     <string name="notification_channel_desc">দৈনিক আর্থিক অনুস্মারক এবং আপডেট।</string>
 
@@ -195,7 +196,7 @@
     <string name="notification_evening_title"> সন্ধ্যার আপডেট</string>
     <string name="notification_evening_body">আপনার শেষ লেনদেনগুলো লগ করতে ভুলবেন না!</string>
 
-    <!-- Report -->
+    
     <string name="generate_report">রিপোর্ট তৈরি করুন</string>
     <string name="monthly_report_title">মাসিক রিপোর্ট: %1$s %2$d</string>
     <string name="powered_by">চালিত</string>
@@ -216,19 +217,19 @@
     <string name="pdf_category">বিভাগ</string>
     <string name="pdf_net_value">নেট মূল্য</string>
 
-    <!-- Biometric -->
+    
     <string name="biometric_title">ক্যাশলি নিরাপত্তা</string>
     <string name="biometric_subtitle">অ্যাপটি খুলতে অনুগ্রহ করে প্রমাণীকরণ করুন</string>
 
-    <!-- Misc -->
+    
     <string name="nav_prev_month">গত মাস</string>
     <string name="nav_next_month">আগামী মাস</string>
     <string name="budget_placeholder">যেমন: ৫০০.০০</string>
 
-    <!-- Recurring Transactions -->
+    
     <string name="recurring_transaction">পুনরাবৃত্ত লেনদেন</string>
     <string name="daily">দৈনিক</string>
     <string name="weekly">সাপ্তাহিক</string>
     <string name="monthly">মাসিক</string>
     <string name="yearly">বার্ষিক</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>

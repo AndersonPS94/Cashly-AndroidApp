@@ -207,6 +207,9 @@
     <string name="net_balance">Saldo Líquido</string>
 
     <string name="pdf_confidential">DOCUMENTO CONFIDENCIAL</string>
+    <string name="pdf_report_title">Relatório Mensal Financeiro</string>
+    <string name="pdf_period_label">Período: %1$s %2$d</string>
+    <string name="pdf_report_id_label">ID do Relatório: #CSH-%1$d-%2$03d</string>
     <string name="pdf_executive_summary">RESUMO EXECUTIVO</string>
     <string name="pdf_expense_distribution">DISTRIBUIÇÃO DE DESPESAS</string>
     <string name="pdf_total_outflow">SAÍDA TOTAL</string>

@@ -1,7 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Cashly</string>
 
-    <!-- Dashboard -->
+    
     <string name="settings">Definições</string>
     <string name="add">Adicionar</string>
     <string name="recent_transactions">Transações Recentes</string>
@@ -10,7 +11,7 @@
     <string name="error">Erro</string>
     <string name="nothing_here_yet">Ainda não há nada aqui</string>
 
-    <!-- Navigation -->
+    
     <string name="nav_dashboard">Início</string>
     <string name="nav_transactions">Atividade</string>
     <string name="nav_categories">Categorias</string>
@@ -21,13 +22,13 @@
     <string name="add_transaction">Adicionar Transação</string>
     <string name="add_category">Adicionar Categoria</string>
 
-    <!-- Balance Card -->
+    
     <string name="total_balance">SALDO TOTAL</string>
     <string name="income">Rendimento</string>
     <string name="expenses">Gastos</string>
     <string name="delete">Apagar</string>
 
-    <!-- Settings Screen -->
+    
     <string name="preferred_currency">Moeda Preferida</string>
     <string name="currency_description">Escolha a moeda para todas as suas transações e taxas de câmbio.</string>
     <string name="app_theme">Tema da Aplicação</string>
@@ -37,7 +38,7 @@
     <string name="dark_mode">Modo Escuro</string>
     <string name="settings_back">Retroceder</string>
 
-    <!-- New Settings -->
+    
     <string name="settings_display">Ecrã</string>
     <string name="settings_display_description">Personalize como o seu dashboard aparece.</string>
     <string name="settings_show_balance">Mostrar Saldo Total</string>
@@ -73,12 +74,12 @@
     <string name="settings_privacy_policy">Política de Privacidade</string>
     <string name="settings_terms_of_service">Termos de Utilização</string>
 
-    <!-- Categories Screen -->
+    
     <string name="financial_structure">ESTRUTURA FINANCEIRA</string>
     <string name="organize_flows">Organize os seus fluxos com precisão.</string>
     <string name="no_categories_yet_desc">Ainda sem categorias. Crie a sua primeira!</string>
 
-    <!-- Category Subtitles -->
+    
     <string name="subtitle_food">Restaurantes, bares, mercearia</string>
     <string name="subtitle_transport">Combustível, táxi, transportes públicos</string>
     <string name="subtitle_shopping">Roupa, eletrónica, passatempos</string>
@@ -91,7 +92,7 @@
     <string name="subtitle_refund">Impostos, devoluções, reembolsos</string>
     <string name="subtitle_generic">Gerir o seu fluxo de %1$s</string>
 
-    <!-- Add Transaction Screen -->
+    
     <string name="amount_label">QUANTIA</string>
     <string name="category_label">CATEGORIA</string>
     <string name="title_label">TÍTULO</string>
@@ -102,12 +103,12 @@
     <string name="sync_active">Sincronização automática de orçamento ativa</string>
     <string name="save_transaction">Guardar Transação</string>
 
-    <!-- Errors -->
+    
     <string name="error_amount_required">A quantia é obrigatória</string>
     <string name="error_invalid_amount">Quantia inválida</string>
     <string name="error_title_required">O título é obrigatório</string>
 
-    <!-- Transactions Screen -->
+    
     <string name="search_placeholder">Pesquisar transações...</string>
     <string name="no_transactions_found">Nenhuma transação encontrada.</string>
     <string name="filters_title">Filtros</string>
@@ -122,7 +123,7 @@
     <string name="yesterday">ONTEM</string>
     <string name="filter_icon_desc">Filtrar</string>
 
-    <!-- Onboarding Screen -->
+    
     <string name="welcome_title">Bem-vindo ao Cashly!</string>
     <string name="personalize_title">Personalize a sua experiência</string>
     <string name="choose_currency_desc">Primeiro, escolha a sua moeda preferida.</string>
@@ -130,7 +131,7 @@
     <string name="continue_btn">Continuar</string>
     <string name="get_started_btn">Começar</string>
 
-    <!-- Add Category Screen -->
+    
     <string name="new_category_title">Nova Categoria</string>
     <string name="create_category_btn">Criar Categoria</string>
     <string name="tap_to_change_icon">Toque para Mudar o Ícone</string>
@@ -138,11 +139,11 @@
     <string name="category_name_placeholder">ex: Renda Mensal</string>
     <string name="brand_color_label">Cor da Marca</string>
 
-    <!-- Splash Screen -->
+    
     <string name="secure_finance">FINANÇAS SEGURAS</string>
     <string name="loading">A carregar...</string>
     <string name="edit_budget_title">Editar Orçamento: %1$s</string>
     <string name="amount">Quantia</string>
     <string name="save">Guardar</string>
     <string name="cancel">Cancelar</string>
-</resources>
+<string name="pdf_report_title">Monthly Financial Report</string><string name="pdf_period_label">Period: %1 %2</string><string name="pdf_report_id_label">Report ID: #CSH-%1-%2</string></resources>
