@@ -19,9 +19,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.andersonps.cashly.R
-import com.andersonps.cashly.presentation.theme.CashlyTheme
-import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
-import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.core.theme.CashlyTheme
+import com.andersonps.cashly.core.theme.LocalCurrencyCode
+import com.andersonps.cashly.core.theme.LocalIsDark
 import com.andersonps.cashly.presentation.util.CurrencyUtils
 
 @Composable

@@ -7,7 +7,7 @@ import com.andersonps.cashly.domain.model.Currency
 import com.andersonps.cashly.domain.model.supportedCurrencies
 import com.andersonps.cashly.domain.usecase.*
 import com.andersonps.cashly.presentation.util.ReminderWorker
-import com.andersonps.cashly.presentation.util.UiText
+import com.andersonps.cashly.core.util.UiText
 import com.andersonps.cashly.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext

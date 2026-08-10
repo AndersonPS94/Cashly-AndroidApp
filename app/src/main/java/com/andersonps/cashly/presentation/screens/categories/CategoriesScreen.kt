@@ -1,5 +1,9 @@
 package com.andersonps.cashly.presentation.screens.categories
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -7,9 +11,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Settings
@@ -17,8 +21,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -35,13 +42,15 @@ import com.andersonps.cashly.presentation.components.DesignSegmentedToggle
 import com.andersonps.cashly.presentation.components.EmptyState
 import com.andersonps.cashly.presentation.components.IconMapper
 import com.andersonps.cashly.presentation.components.LoadingState
-import com.andersonps.cashly.presentation.theme.CashlyTheme
-import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
-import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.core.theme.CashlyTheme
+import com.andersonps.cashly.core.theme.LocalCurrencyCode
+import com.andersonps.cashly.core.theme.LocalIsDark
 import com.andersonps.cashly.presentation.util.CurrencyUtils
 import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import com.andersonps.cashly.presentation.util.hapticClickable
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,6 +90,19 @@ fun CategoriesScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             CenterAlignedTopAppBar(
+                navigationIcon = {
+                    IconButton(onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        SoundEffectHelper.playClick(context)
+                        onNavigateBack()
+                    }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                },
                 title = { 
                     Text(
                         stringResource(R.string.nav_categories), 
@@ -149,20 +171,185 @@ fun CategoriesScreen(
                         HeroCard()
                     }
 
-                    items(uiState.categories) { category ->
-                        CategoryItem(
-                            category = category,
-                            onClick = {
-                                categoryToEdit = category
-                                showBudgetDialog = true
-                            },
-                            onEdit = {
-                                onAddCategory(category.id)
-                            },
-                            onDelete = {
-                                viewModel.deleteCategory(category)
+                    var firstHintShown = false
+                    items(uiState.categories, key = { it.id }) { category ->
+                        if (!category.isDefault) {
+                            val dismissState = rememberSwipeToDismissBoxState()
+                            var isHintAnimating by remember { mutableStateOf(false) }
+                            var hintOffset by remember { mutableStateOf(0.dp) }
+                            
+                            val animatedHintOffset by animateDpAsState(
+                                targetValue = hintOffset,
+                                animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
+                                label = "hint_offset"
+                            )
+                            
+                            val showHint = !firstHintShown
+                            firstHintShown = true
+
+                            // Peek animation logic (Tutorial)
+                            LaunchedEffect(Unit) {
+                                if (showHint) {
+                                    isHintAnimating = true
+                                    delay(500.milliseconds)
+                                    
+                                    // Peek Edit
+                                    hintOffset = 60.dp
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    delay(600.milliseconds)
+                                    
+                                    // Back to center
+                                    hintOffset = 0.dp
+                                    delay(300.milliseconds)
+                                    
+                                    // Peek Delete
+                                    hintOffset = (-60).dp
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    delay(600.milliseconds)
+                                    
+                                    // Back to center
+                                    hintOffset = 0.dp
+                                    delay(300.milliseconds)
+                                    isHintAnimating = false
+                                }
                             }
-                        )
+                            
+                            LaunchedEffect(dismissState.currentValue) {
+                                if (isHintAnimating) return@LaunchedEffect
+
+                                when (dismissState.currentValue) {
+                                    SwipeToDismissBoxValue.EndToStart -> {
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        viewModel.deleteCategory(category)
+                                        dismissState.snapTo(SwipeToDismissBoxValue.Settled)
+                                    }
+                                    SwipeToDismissBoxValue.StartToEnd -> {
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        onAddCategory(category.id)
+                                        dismissState.snapTo(SwipeToDismissBoxValue.Settled)
+                                    }
+                                    else -> {}
+                                }
+                            }
+
+                            Box {
+                                // Manual Background for Tutorial Peek
+                                if (isHintAnimating && animatedHintOffset != 0.dp) {
+                                    Row(
+                                        modifier = Modifier
+                                            .matchParentSize()
+                                            .clip(RoundedCornerShape(20.dp))
+                                    ) {
+                                        if (animatedHintOffset > 0.dp) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxHeight()
+                                                    .fillMaxWidth(0.5f)
+                                                    .background(Color(0xFF2196F3))
+                                                    .padding(start = 24.dp),
+                                                contentAlignment = Alignment.CenterStart
+                                            ) {
+                                                Icon(Icons.Default.Edit, null, tint = Color.White)
+                                            }
+                                        } else {
+                                            Spacer(modifier = Modifier.weight(1f))
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxHeight()
+                                                    .fillMaxWidth(0.5f)
+                                                    .background(Color(0xFFF44336))
+                                                    .padding(end = 24.dp),
+                                                contentAlignment = Alignment.CenterEnd
+                                            ) {
+                                                Icon(Icons.Default.Delete, null, tint = Color.White)
+                                            }
+                                        }
+                                    }
+                                }
+
+                                SwipeToDismissBox(
+                                    state = dismissState,
+                                    backgroundContent = {
+                                        val direction = dismissState.dismissDirection
+                                        val scale by animateFloatAsState(
+                                            if (dismissState.targetValue != SwipeToDismissBoxValue.Settled) 1.25f else 1f,
+                                            animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                                            label = "icon_scale"
+                                        )
+                                        val rotation by animateFloatAsState(
+                                            if (dismissState.targetValue != SwipeToDismissBoxValue.Settled) 15f else 0f,
+                                            animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy),
+                                            label = "icon_rotation"
+                                        )
+                                        
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .clip(RoundedCornerShape(20.dp))
+                                        ) {
+                                            // Left side (revealed when swiping right) - Edit (Blue)
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxHeight()
+                                                    .weight(1f)
+                                                    .background(Color(0xFF2196F3))
+                                                    .padding(start = 24.dp),
+                                                contentAlignment = Alignment.CenterStart
+                                            ) {
+                                                if (direction == SwipeToDismissBoxValue.StartToEnd) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.Edit,
+                                                        contentDescription = stringResource(R.string.edit),
+                                                        tint = Color.White,
+                                                        modifier = Modifier
+                                                            .scale(scale)
+                                                            .graphicsLayer { rotationZ = rotation }
+                                                    )
+                                                }
+                                            }
+                                            
+                                            // Right side (revealed when swiping left) - Delete (Red)
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxHeight()
+                                                    .weight(1f)
+                                                    .background(Color(0xFFF44336))
+                                                    .padding(end = 24.dp),
+                                                contentAlignment = Alignment.CenterEnd
+                                            ) {
+                                                if (direction == SwipeToDismissBoxValue.EndToStart) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.Delete,
+                                                        contentDescription = stringResource(R.string.delete),
+                                                        tint = Color.White,
+                                                        modifier = Modifier
+                                                            .scale(scale)
+                                                            .graphicsLayer { rotationZ = -rotation }
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    },
+                                    modifier = Modifier.offset(x = animatedHintOffset)
+                                ) {
+                                    CategoryItem(
+                                        category = category,
+                                        onClick = {
+                                            categoryToEdit = category
+                                            showBudgetDialog = true
+                                        }
+                                    )
+                                }
+                            }
+                        } else {
+                            CategoryItem(
+                                category = category,
+                                onClick = {
+                                    categoryToEdit = category
+                                    showBudgetDialog = true
+                                }
+                            )
+                        }
                     }
 
                     if (uiState.categories.isEmpty()) {
@@ -220,9 +407,7 @@ fun HeroCard() {
 @Composable
 fun CategoryItem(
     category: Category,
-    onClick: () -> Unit,
-    onEdit: () -> Unit,
-    onDelete: () -> Unit
+    onClick: () -> Unit
 ) {
     Surface(
         modifier = Modifier
@@ -258,7 +443,7 @@ fun CategoryItem(
             Spacer(modifier = Modifier.width(20.dp))
             
             Column(modifier = Modifier.weight(1f)) {
-                val localizedName = getLocalizedCategoryName(category.name, category.icon)
+                val localizedName = getLocalizedCategoryName(category.name, category.icon, category.isDefault)
                 Text(
                     text = localizedName,
                     style = MaterialTheme.typography.titleMedium,
@@ -290,32 +475,11 @@ fun CategoryItem(
                 }
             }
             
-            if (!category.isDefault) {
-                Row {
-                    IconButton(onClick = onEdit) {
-                        Icon(
-                            Icons.Default.Edit,
-                            contentDescription = stringResource(R.string.edit),
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                    IconButton(onClick = onDelete) {
-                        Icon(
-                            Icons.Default.Delete,
-                            contentDescription = stringResource(R.string.delete),
-                            tint = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
-            } else {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-                )
-            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+            )
         }
     }
 }

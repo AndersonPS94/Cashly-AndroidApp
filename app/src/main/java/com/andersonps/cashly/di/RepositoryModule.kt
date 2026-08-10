@@ -6,6 +6,8 @@ import com.andersonps.cashly.data.repository.UserPreferencesRepositoryImpl
 import com.andersonps.cashly.domain.repository.CashlyRepository
 import com.andersonps.cashly.domain.repository.CurrencyRepository
 import com.andersonps.cashly.domain.repository.UserPreferencesRepository
+import com.andersonps.cashly.domain.service.NotificationService
+import com.andersonps.cashly.presentation.util.NotificationServiceImpl
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -36,6 +38,12 @@ abstract class RepositoryModule {
     abstract fun bindUserPreferencesRepository(
         userPreferencesRepositoryImpl: UserPreferencesRepositoryImpl
     ): UserPreferencesRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNotificationService(
+        notificationServiceImpl: NotificationServiceImpl
+    ): NotificationService
 
     companion object {
         @Provides

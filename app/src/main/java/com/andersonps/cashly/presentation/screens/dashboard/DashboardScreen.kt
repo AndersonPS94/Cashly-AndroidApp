@@ -27,7 +27,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Transaction
 import com.andersonps.cashly.presentation.components.*
-import com.andersonps.cashly.presentation.theme.CashlyTheme
+import com.andersonps.cashly.core.theme.CashlyTheme
 import com.andersonps.cashly.domain.model.Category
 import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import com.andersonps.cashly.presentation.util.SoundEffectHelper
@@ -110,14 +110,14 @@ fun DashboardContent(
         }
     ) { paddingValues ->
         Box(modifier = Modifier.padding(paddingValues)) {
-            when (val state = uiState) {
+            when (uiState) {
                 is DashboardUiState.Loading -> LoadingState()
                 is DashboardUiState.Error -> EmptyState(
                     title = stringResource(R.string.error),
-                    message = state.uiText.asString()
+                    message = uiState.uiText.asString()
                 )
                 is DashboardUiState.Success -> {
-                    val data = state.data
+                    val data = uiState.data
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(
@@ -145,7 +145,7 @@ fun DashboardContent(
                         }
                         item {
                             MonthSelector(
-                                currentMonth = state.selectedMonth.format(monthFormatter),
+                                currentMonth = uiState.selectedMonth.format(monthFormatter),
                                 onPrevious = onPreviousMonth,
                                 onNext = onNextMonth
                             )
@@ -157,7 +157,7 @@ fun DashboardContent(
                                 balance = data.balance,
                                 income = data.totalIncome,
                                 expense = data.totalExpense,
-                                isBalanceVisible = state.isBalanceVisible,
+                                isBalanceVisible = uiState.isBalanceVisible,
                                 onToggleVisibility = onToggleBalanceVisibility
                             )
                         }
@@ -166,7 +166,7 @@ fun DashboardContent(
                             LineChartCard(
                                 modifier = Modifier.bounceClick(),
                                 data = data.balanceEvolution,
-                                isVisible = state.isBalanceVisible
+                                isVisible = uiState.isBalanceVisible
                             )
                         }
 
@@ -184,8 +184,8 @@ fun DashboardContent(
                         item {
                             ExchangeRateCard(
                                 modifier = Modifier.bounceClick(),
-                                rates = state.exchangeRates,
-                                isVisible = state.isBalanceVisible
+                                rates = uiState.exchangeRates,
+                                isVisible = uiState.isBalanceVisible
                             )
                         }
 
@@ -223,11 +223,16 @@ fun DashboardContent(
                                         .animateItem()
                                         .bounceClick(),
                                     transaction = transaction,
-                                    categoryName = getLocalizedCategoryName(category?.name ?: generalCategoryName, category?.icon ?: "💰"),
+                                    categoryName = getLocalizedCategoryName(
+                                        name = category?.name ?: generalCategoryName,
+                                        icon = category?.icon ?: "💰",
+                                        isDefault = category?.isDefault ?: true
+                                    ),
                                     categoryIcon = category?.icon ?: "💰",
                                     categoryColor = category?.color ?: 0xFF9E9E9E,
                                     onDelete = { onDeleteTransaction(transaction) },
-                                    isVisible = state.isBalanceVisible,
+                                    onEdit = { onEditTransaction(transaction.id) },
+                                    isVisible = uiState.isBalanceVisible,
                                     onClick = { onEditTransaction(transaction.id) }
                                 )
                             }

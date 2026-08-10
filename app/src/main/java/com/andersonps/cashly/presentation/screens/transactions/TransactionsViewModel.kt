@@ -9,7 +9,8 @@ import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.domain.usecase.DeleteTransactionUseCase
 import com.andersonps.cashly.domain.usecase.GetCategoriesUseCase
 import com.andersonps.cashly.domain.usecase.GetTransactionsUseCase
-import com.andersonps.cashly.presentation.util.UiText
+import com.andersonps.cashly.domain.util.Resource
+import com.andersonps.cashly.core.util.UiText
 import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import com.andersonps.cashly.util.PdfGenerator
 import com.andersonps.cashly.R
@@ -24,7 +25,7 @@ import javax.inject.Inject
 
 sealed class TransactionsEvent {
     data class ShareReport(val file: File) : TransactionsEvent()
-    data class ShowError(val message: String) : TransactionsEvent()
+    data class ShowError(val uiText: UiText) : TransactionsEvent()
 }
 
 data class TransactionsUiState(
@@ -83,37 +84,58 @@ class TransactionsViewModel @Inject constructor(
         getTransactionsUseCase(),
         getCategoriesUseCase(),
         filterParams
-    ) { transactions, categories, filters ->
-        val filtered = transactions.filter { tx ->
-            val matchesYear = filters.year == null || tx.date.year == filters.year
-            val matchesMonth = filters.month == null || tx.date.monthValue == filters.month
-            val matchesDay = filters.day == null || tx.date.dayOfMonth == filters.day
-            val matchesCategory = filters.categoryId == null || tx.categoryId == filters.categoryId
-            val matchesType = filters.type == null || tx.type == filters.type
-            
-            val category = categories.find { it.id == tx.categoryId }
-            val localizedCatName = category?.let { getLocalizedCategoryName(context, it.name, it.icon) }
-            
-            val matchesQuery = filters.query.isEmpty() || 
-                tx.title.contains(filters.query, ignoreCase = true) ||
-                localizedCatName?.contains(filters.query, ignoreCase = true) == true
-            
-            matchesYear && matchesMonth && matchesDay && matchesCategory && matchesType && matchesQuery
+    ) { transactionsRes, categoriesRes, filters ->
+        when {
+            transactionsRes is Resource.Error -> {
+                TransactionsUiState(
+                    error = transactionsRes.message ?: UiText.StringResource(R.string.unknown_error),
+                    isLoading = false
+                )
+            }
+            categoriesRes is Resource.Error -> {
+                TransactionsUiState(
+                    error = categoriesRes.message ?: UiText.StringResource(R.string.unknown_error),
+                    isLoading = false
+                )
+            }
+            transactionsRes is Resource.Loading || categoriesRes is Resource.Loading || 
+            transactionsRes.data == null || categoriesRes.data == null -> {
+                TransactionsUiState(isLoading = true)
+            }
+            else -> {
+                val transactions = transactionsRes.data!!
+                val categories = categoriesRes.data!!
+                
+                val filtered = transactions.filter { tx ->
+                    val matchesYear = filters.year == null || tx.date.year == filters.year
+                    val matchesMonth = filters.month == null || tx.date.monthValue == filters.month
+                    val matchesDay = filters.day == null || tx.date.dayOfMonth == filters.day
+                    val matchesCategory = filters.categoryId == null || tx.categoryId == filters.categoryId
+                    val matchesType = filters.type == null || tx.type == filters.type
+                    
+                    val category = categories.find { it.id == tx.categoryId }
+                    val localizedCatName = category?.let { getLocalizedCategoryName(context, it.name, it.icon, it.isDefault) }
+                    
+                    val matchesQuery = filters.query.isEmpty() || 
+                        tx.title.contains(filters.query, ignoreCase = true) ||
+                        localizedCatName?.contains(filters.query, ignoreCase = true) == true
+                    
+                    matchesYear && matchesMonth && matchesDay && matchesCategory && matchesType && matchesQuery
+                }
+                TransactionsUiState(
+                    transactions = filtered,
+                    categories = categories,
+                    isLoading = false,
+                    selectedYear = filters.year,
+                    selectedMonth = filters.month,
+                    selectedDay = filters.day,
+                    selectedCategoryId = filters.categoryId,
+                    selectedType = filters.type,
+                    searchQuery = filters.query,
+                    error = null
+                )
+            }
         }
-        TransactionsUiState(
-            transactions = filtered,
-            categories = categories,
-            isLoading = false,
-            selectedYear = filters.year,
-            selectedMonth = filters.month,
-            selectedDay = filters.day,
-            selectedCategoryId = filters.categoryId,
-            selectedType = filters.type,
-            searchQuery = filters.query,
-            error = null
-        )
-    }.catch {
-        emit(TransactionsUiState(error = UiText.StringResource(R.string.unknown_error)))
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -164,10 +186,9 @@ class TransactionsViewModel @Inject constructor(
 
     fun onDeleteTransaction(transaction: Transaction) {
         viewModelScope.launch {
-            try {
-                deleteTransactionUseCase(transaction)
-            } catch (e: Exception) {
-                _events.emit(TransactionsEvent.ShowError(e.message ?: "Failed to delete transaction"))
+            val result = deleteTransactionUseCase(transaction)
+            if (result is Resource.Error) {
+                _events.emit(TransactionsEvent.ShowError(result.message ?: UiText.StringResource(R.string.unknown_error)))
             }
         }
     }
@@ -190,10 +211,10 @@ class TransactionsViewModel @Inject constructor(
                 if (file != null) {
                     _events.emit(TransactionsEvent.ShareReport(file))
                 } else {
-                    _events.emit(TransactionsEvent.ShowError(context.getString(R.string.unknown_error)))
+                    _events.emit(TransactionsEvent.ShowError(UiText.StringResource(R.string.unknown_error)))
                 }
             } catch (e: Exception) {
-                _events.emit(TransactionsEvent.ShowError(e.message ?: "Failed to generate report"))
+                _events.emit(TransactionsEvent.ShowError(UiText.DynamicString(e.message ?: "Failed to generate report")))
             }
         }
     }

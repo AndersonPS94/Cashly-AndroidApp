@@ -13,7 +13,7 @@ import com.andersonps.cashly.domain.model.ExchangeRate
 import java.text.NumberFormat
 import java.util.Locale
 
-import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
+import com.andersonps.cashly.core.theme.LocalCurrencyCode
 
 @Composable
 fun ExchangeRateCard(
@@ -62,13 +62,14 @@ fun ExchangeRateItem(
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(4.dp))
+            val variation = rate.variation
             Text(
                 text = if (isVisible) String.format(Locale.US, "%.2f", rate.rate) else "••••",
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = 28.sp
                 ),
-                color = if (isVisible && rate.variation != null && rate.variation >= 0) 
+                color = if (isVisible && variation != null && variation >= 0) 
                     MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
             )
         }

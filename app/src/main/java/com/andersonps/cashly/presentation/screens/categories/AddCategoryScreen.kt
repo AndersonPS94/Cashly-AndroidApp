@@ -34,7 +34,7 @@ import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.presentation.components.DesignCategoryItem
 import com.andersonps.cashly.presentation.components.DesignSegmentedToggle
 import com.andersonps.cashly.presentation.components.IconMapper
-import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.core.theme.LocalIsDark
 import com.andersonps.cashly.presentation.util.hapticClickable
 
 @OptIn(ExperimentalMaterial3Api::class)

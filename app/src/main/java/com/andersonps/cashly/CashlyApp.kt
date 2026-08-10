@@ -5,6 +5,7 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.*
 import com.andersonps.cashly.data.worker.RecurringTransactionWorker
 import dagger.hilt.android.HiltAndroidApp
+import timber.log.Timber
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -21,6 +22,11 @@ class CashlyApp : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        
+        if (BuildConfig.DEBUG) {
+            Timber.plant(Timber.DebugTree())
+        }
+        
         scheduleRecurringTransactions()
     }
 

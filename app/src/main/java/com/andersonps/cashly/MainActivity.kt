@@ -42,7 +42,7 @@ import kotlinx.coroutines.flow.first
 import com.andersonps.cashly.presentation.MainViewModel
 import com.andersonps.cashly.presentation.navigation.CashlyNavGraph
 import com.andersonps.cashly.presentation.navigation.Screen
-import com.andersonps.cashly.presentation.theme.CashlyTheme
+import com.andersonps.cashly.core.theme.CashlyTheme
 import com.andersonps.cashly.presentation.util.BiometricAuthenticator
 import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import dagger.hilt.android.AndroidEntryPoint

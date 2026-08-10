@@ -270,7 +270,7 @@ class PdfGenerator(private val context: Context) {
             paint.textSize = 8.5f
             paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
             val percentage = if (totalExpense > 0) (pair.second / totalExpense * 100).toInt() else 0
-            val catName = category?.let { getLocalizedCategoryName(context, it.name, it.icon) } ?: context.getString(R.string.pdf_others)
+            val catName = category?.let { getLocalizedCategoryName(context, it.name, it.icon, it.isDefault) } ?: context.getString(R.string.pdf_others)
             canvas.drawText("$catName ($percentage%)", legendX + 20f, legendY, paint)
             
             legendY += 20f
@@ -295,7 +295,7 @@ class PdfGenerator(private val context: Context) {
         var currentY = startY + 25f
         expensesByCategory.take(5).forEach { pair ->
             val category = categories.find { it.id == pair.first }
-            val name = category?.let { getLocalizedCategoryName(context, it.name, it.icon) } ?: context.getString(R.string.pdf_others)
+            val name = category?.let { getLocalizedCategoryName(context, it.name, it.icon, it.isDefault) } ?: context.getString(R.string.pdf_others)
             val amount = pair.second
             
             paint.color = Color.BLACK
@@ -384,7 +384,7 @@ class PdfGenerator(private val context: Context) {
 
             // Category with color dot
             val cat = categories.find { it.id == tx.categoryId }
-            val catName = cat?.let { getLocalizedCategoryName(context, it.name, it.icon) } ?: context.getString(R.string.general_category)
+            val catName = cat?.let { getLocalizedCategoryName(context, it.name, it.icon, it.isDefault) } ?: context.getString(R.string.general_category)
             
             paint.color = cat?.color?.toInt() ?: Color.GRAY
             canvas.drawCircle(colCat + 12f, currentY - 3f, 3.5f, paint)

@@ -33,7 +33,7 @@ import com.andersonps.cashly.presentation.screens.settings.ToggleOption
 import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.hapticClickable
 import com.andersonps.cashly.presentation.util.bounceClick
-import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.core.theme.LocalIsDark
 
 @Composable
 fun OnboardingScreen(

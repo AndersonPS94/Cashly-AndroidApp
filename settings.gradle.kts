@@ -24,3 +24,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "Cashly"
 include(":app")
+include(":core")
+include(":domain")
+include(":data")

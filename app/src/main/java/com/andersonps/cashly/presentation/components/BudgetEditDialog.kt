@@ -15,7 +15,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Category
-import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.core.theme.LocalIsDark
 
 @Composable
 fun BudgetEditDialog(

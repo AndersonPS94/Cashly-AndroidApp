@@ -6,12 +6,14 @@ import androidx.compose.ui.platform.LocalContext
 import com.andersonps.cashly.R
 
 @Composable
-fun getLocalizedCategoryName(name: String, icon: String): String {
+fun getLocalizedCategoryName(name: String, icon: String, isDefault: Boolean = false): String {
     val context = LocalContext.current
-    return getLocalizedCategoryName(context, name, icon)
+    return getLocalizedCategoryName(context, name, icon, isDefault)
 }
 
-fun getLocalizedCategoryName(context: Context, name: String, icon: String): String {
+fun getLocalizedCategoryName(context: Context, name: String, icon: String, isDefault: Boolean = false): String {
+    if (!isDefault) return name
+
     return when (icon.lowercase()) {
         "restaurant", "food" -> context.getString(R.string.category_food)
         "directions_car", "transport", "uber", "directionscar" -> context.getString(R.string.category_transport)

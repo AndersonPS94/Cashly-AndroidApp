@@ -14,7 +14,8 @@ import com.andersonps.cashly.domain.usecase.GetCurrencyCodeUseCase
 import com.andersonps.cashly.domain.usecase.GetDashboardDataUseCase
 import com.andersonps.cashly.domain.usecase.GetExchangeRatesUseCase
 import com.andersonps.cashly.domain.usecase.SetBalanceVisibilityUseCase
-import com.andersonps.cashly.presentation.util.UiText
+import com.andersonps.cashly.domain.util.Resource
+import com.andersonps.cashly.core.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
@@ -58,21 +59,29 @@ class DashboardViewModel @Inject constructor(
         combine(
             getDashboardDataUseCase(month),
             getExchangeRatesUseCase(currencyCode)
-        ) { dashboardData, exchangeRates ->
-            DashboardUiState.Success(dashboardData, exchangeRates, month, isBalanceVisible)
+        ) { dashboardRes, exchangeRatesRes ->
+            when {
+                dashboardRes is Resource.Error -> {
+                    DashboardUiState.Error(dashboardRes.message ?: UiText.StringResource(R.string.unknown_error))
+                }
+                dashboardRes is Resource.Loading || (dashboardRes.data == null) -> {
+                    DashboardUiState.Loading
+                }
+                else -> {
+                    DashboardUiState.Success(
+                        data = dashboardRes.data!!,
+                        exchangeRates = exchangeRatesRes.data ?: emptyList(),
+                        selectedMonth = month,
+                        isBalanceVisible = isBalanceVisible
+                    )
+                }
+            }
         }
-    }.map<DashboardUiState.Success, DashboardUiState> { it }
-        .onStart { emit(DashboardUiState.Loading) }
-        .catch { 
-            val uiText = it.message?.let { msg -> UiText.DynamicString(msg) } 
-                ?: UiText.StringResource(R.string.unknown_error)
-            emit(DashboardUiState.Error(uiText)) 
-        }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = DashboardUiState.Loading
-        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = DashboardUiState.Loading
+    )
 
     fun onPreviousMonth() {
         _selectedMonth.update { it.minusMonths(1) }

@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.andersonps.cashly.R
-import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
+import com.andersonps.cashly.core.theme.LocalCurrencyCode
 import com.andersonps.cashly.presentation.util.CurrencyUtils
 
 @Composable

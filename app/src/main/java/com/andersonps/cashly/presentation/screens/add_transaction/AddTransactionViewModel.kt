@@ -11,7 +11,8 @@ import com.andersonps.cashly.domain.model.Transaction
 import com.andersonps.cashly.domain.model.TransactionType
 import com.andersonps.cashly.domain.usecase.*
 import com.andersonps.cashly.presentation.util.ReminderWorker
-import com.andersonps.cashly.presentation.util.UiText
+import com.andersonps.cashly.domain.util.Resource
+import com.andersonps.cashly.core.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.*
@@ -72,27 +73,34 @@ class AddTransactionViewModel @Inject constructor(
                 }
 
                 // Load categories first
-                getCategoriesUseCase().collect { categories ->
-                    allCategories = categories
-                    
-                    // If editing, load transaction
-                    if (transactionId != -1) {
-                        val transaction = getTransactionByIdUseCase(transactionId)
-                        transaction?.let { tx ->
-                            _uiState.update { it.copy(
-                                id = tx.id,
-                                title = tx.title,
-                                amount = tx.amount.toString(),
-                                note = tx.note ?: "",
-                                date = tx.date,
-                                type = tx.type,
-                                attachmentPath = tx.attachmentPath,
-                                isRecurring = tx.isRecurring,
-                                recurrenceInterval = tx.recurrenceInterval
-                            ) }
+                getCategoriesUseCase().collect { resource ->
+                    if (resource is Resource.Success) {
+                        allCategories = resource.data ?: emptyList()
+                        
+                        // If editing, load transaction
+                        if (transactionId != -1) {
+                            val txResource = getTransactionByIdUseCase(transactionId)
+                            if (txResource is Resource.Success) {
+                                val tx = txResource.data
+                                tx?.let { 
+                                    _uiState.update { it.copy(
+                                        id = tx.id,
+                                        title = tx.title,
+                                        amount = tx.amount.toString(),
+                                        note = tx.note,
+                                        date = tx.date,
+                                        type = tx.type,
+                                        attachmentPath = tx.attachmentPath,
+                                        isRecurring = tx.isRecurring,
+                                        recurrenceInterval = tx.recurrenceInterval
+                                    ) }
+                                }
+                            }
                         }
+                        updateFilteredCategories()
+                    } else if (resource is Resource.Error) {
+                        _uiState.update { it.copy(error = resource.message ?: UiText.StringResource(R.string.unknown_error)) }
                     }
-                    updateFilteredCategories()
                 }
             } catch (e: Exception) {
                 _uiState.update { it.copy(error = UiText.StringResource(R.string.unknown_error)) }
@@ -118,11 +126,14 @@ class AddTransactionViewModel @Inject constructor(
         // Refinement: if editing, set the correct category
         if (transactionId != -1) {
             viewModelScope.launch {
-                val transaction = getTransactionByIdUseCase(transactionId)
-                transaction?.let { tx ->
-                    val cat = allCategories.find { it.id == tx.categoryId }
-                    if (cat != null) {
-                        _uiState.update { it.copy(selectedCategory = cat) }
+                val txResource = getTransactionByIdUseCase(transactionId)
+                if (txResource is Resource.Success) {
+                    val tx = txResource.data
+                    tx?.let { 
+                        val cat = allCategories.find { it.id == tx.categoryId }
+                        if (cat != null) {
+                            _uiState.update { it.copy(selectedCategory = cat) }
+                        }
                     }
                 }
             }

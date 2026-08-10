@@ -30,7 +30,8 @@ class CashlyWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val repository = EntryPoints.get(context.applicationContext, WidgetEntryPoint::class.java).repository()
         
-        val transactions = repository.getTransactions().first()
+        val resource = repository.getTransactions().first()
+        val transactions = resource.data ?: emptyList()
         val income = transactions.filter { it.type == TransactionType.INCOME }.sumOf { it.amount }
         val expense = transactions.filter { it.type == TransactionType.EXPENSE }.sumOf { it.amount }
         val balance = income - expense

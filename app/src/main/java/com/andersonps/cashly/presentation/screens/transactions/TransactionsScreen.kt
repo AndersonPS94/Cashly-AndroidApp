@@ -79,7 +79,7 @@ fun TransactionsScreen(
                     shareFile(context, event.file)
                 }
                 is TransactionsEvent.ShowError -> {
-                    snackbarHostState.showSnackbar(event.message)
+                    snackbarHostState.showSnackbar(event.uiText.asString(context))
                 }
             }
         }
@@ -198,6 +198,7 @@ fun TransactionsScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 80.dp)
                 ) {
+                    var firstItemShown = false
                     groupedTransactions.forEach { (date, transactions) ->
                         stickyHeader {
                             DateHeader(date = date)
@@ -205,16 +206,26 @@ fun TransactionsScreen(
                         items(transactions, key = { it.id }) { transaction ->
                             val category = uiState.categories.find { it.id == transaction.categoryId }
                             val generalCategoryName = stringResource(R.string.general_category)
+                            
+                            val isFirst = !firstItemShown
+                            firstItemShown = true
+
                             TransactionItem(
                                 modifier = Modifier
                                     .animateItem()
                                     .bounceClick(),
                                 transaction = transaction,
-                                categoryName = getLocalizedCategoryName(category?.name ?: generalCategoryName, category?.icon ?: "💰"),
+                                categoryName = getLocalizedCategoryName(
+                                    name = category?.name ?: generalCategoryName,
+                                    icon = category?.icon ?: "💰",
+                                    isDefault = category?.isDefault ?: true
+                                ),
                                 categoryIcon = category?.icon ?: "💰",
                                 categoryColor = category?.color ?: 0xFF9E9E9E,
                                 onDelete = { viewModel.onDeleteTransaction(transaction) },
-                                onClick = { onEditTransaction(transaction.id) }
+                                onEdit = { onEditTransaction(transaction.id) },
+                                onClick = { onEditTransaction(transaction.id) },
+                                showHint = isFirst
                             )
                         }
                     }
@@ -344,7 +355,7 @@ fun FilterBottomSheetContent(
                 uiState.categories.forEach { category ->
                     DesignFilterChip(
                         selected = uiState.selectedCategoryId == category.id,
-                        label = getLocalizedCategoryName(category.name, category.icon)
+                        label = getLocalizedCategoryName(category.name, category.icon, category.isDefault)
                     ) { onCategorySelected(category.id) }
                 }
             }

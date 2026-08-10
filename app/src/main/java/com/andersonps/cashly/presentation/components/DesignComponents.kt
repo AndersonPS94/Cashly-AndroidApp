@@ -18,7 +18,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.Category
 import com.andersonps.cashly.domain.model.TransactionType
-import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.core.theme.LocalIsDark
 import com.andersonps.cashly.presentation.util.getLocalizedCategoryName
 import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.hapticClickable
@@ -101,7 +101,7 @@ fun DesignCategoryItem(
         }
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = getLocalizedCategoryName(category.name, category.icon),
+            text = getLocalizedCategoryName(category.name, category.icon, category.isDefault),
             style = MaterialTheme.typography.labelMedium,
             color = if (isSelected) {
                 if (isDark) Color.White else Color.Black

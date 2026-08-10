@@ -15,7 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.andersonps.cashly.R
 import com.andersonps.cashly.domain.model.TransactionType
-import com.andersonps.cashly.presentation.theme.*
+import com.andersonps.cashly.core.theme.*
 import com.andersonps.cashly.presentation.util.CurrencyUtils
 import com.andersonps.cashly.presentation.util.SoundEffectHelper
 

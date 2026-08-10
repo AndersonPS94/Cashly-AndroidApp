@@ -46,8 +46,8 @@ import com.andersonps.cashly.domain.model.supportedCurrencies
 import com.andersonps.cashly.presentation.components.DesignCategoryItem
 import com.andersonps.cashly.presentation.components.DesignSegmentedToggle
 import com.andersonps.cashly.presentation.components.IconMapper
-import com.andersonps.cashly.presentation.theme.LocalCurrencyCode
-import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.core.theme.LocalCurrencyCode
+import com.andersonps.cashly.core.theme.LocalIsDark
 import com.andersonps.cashly.presentation.util.SoundEffectHelper
 import com.andersonps.cashly.presentation.util.hapticClickable
 import com.andersonps.cashly.presentation.util.bounceClick

@@ -25,16 +25,19 @@
 ### 🚀 2026 Modern Features
 - **📂 Custom Categories & Subcategories**: Create, edit, and delete your own categories. Each category now supports an optional subcategory for granular control.
 - **🤖 AI-Agent Ready**: Fully compatible with Android 16 **AppFunctions**. Agents like Gemini can query summaries and log transactions via KDoc-mapped business logic.
+- **✨ Micro-interactions & Gestures**: Smooth **Swipe-to-Action** with spring-based scaling and rotation animations. Includes an automatic "Peek" tutorial for first-time users.
+- **📄 Pro Reporting**: Generate professional **PDF Monthly Reports** with spending distribution or export raw data to **CSV**.
+- **🏠 Home Screen Glance**: Custom **App Widget** built with Jetpack Glance for instant balance tracking.
 - **⚡ Energy Optimized**: Core calculations refactored to $O(N)$ complexity, ensuring minimal battery impact even with years of transaction history.
 - **💎 Compose Stability**: All domain models are `@Immutable` annotated for the Kotlin 2.3 compiler, ensuring 120Hz scrolling on ProMotion/LTPO displays.
 - **📱 True Adaptive UI**: Uses Navigation3 and Material 3 Adaptive Suite to provide native experiences on Phones, Tablets, and Foldables.
 
 ### ✨ Key Capabilities
-- **🔄 Recurring Transactions**: Automate logs for monthly bills, subscriptions, and regular income.
+- **🔄 Smart Automation**: **WorkManager** handles recurring transactions and real-time budget alerts in the background.
 - **📊 Real-time Dashboard**: Interactive **Vico Charts** with dynamic budget tracking and balance evolution.
 - **🔐 Biometric Security**: Native integration with Android BiometricPrompt for secure, encrypted access.
 - **🌍 Global by Default**: Support for 30+ locales and dynamic currency formatting (BRL, USD, EUR, etc.).
-- **🏗 Robust Architecture**: Strict adherence to Clean Architecture (Data, Domain, Presentation) with Unidirectional Data Flow (UDF).
+- **🏗 Robust Architecture**: Clean Architecture modularized into `:app`, `:core`, `:domain`, and `:data` for maximum scalability and testability.
 
 ### 🛠 Tech Stack
 - **Language**: Kotlin 2.3+ (Coroutines, Serialization)
@@ -54,18 +57,21 @@
 **Cashly** é um gerenciador de finanças pessoais de alta performance desenvolvido com foco no futuro. Utilizando os padrões mais recentes do Android 16/17, ele combina **Clean Architecture** com **Jetpack Compose** para entregar uma experiência de nível empresarial. É otimizado para eficiência energética (processamento $O(N)$) e está totalmente preparado para interações via IA através de **AppFunctions**.
 
 ### 🚀 Recursos Modernos (2026)
-- **📂 Categorias e Subcategorias Personalizadas**: Crie, edite e exclua suas próprias categorias. Cada categoria agora suporta uma subcategoria opcional para controle granular.
-- **🤖 Pronto para IA**: Totalmente compatível com **AppFunctions** do Android 16. Agentes como o Gemini podem consultar resumos e registrar transações via lógica de negócio mapeada.
-- **⚡ Otimização Energética**: Cálculos core refatorados para complexidade $O(N)$, garantindo impacto mínimo na bateria mesmo com anos de histórico.
-- **💎 Estabilidade do Compose**: Modelos de domínio anotados com `@Immutable` para o compilador Kotlin 2.3, garantindo scroll fluido a 120Hz.
-- **📱 UI Adaptativa Real**: Utiliza as suítes adaptativas do Material 3 para entregar experiências nativas em Celulares, Tablets e Dobráveis.
+- **📂 Categorias e Subcategorias Personalizadas**: Crie, edite e exclua suas próprias categorias com suporte a subcategorias opcionais.
+- **🤖 Pronto para IA**: Totalmente compatível com **AppFunctions** do Android 16 para interações com agentes como o Gemini.
+- **✨ Micro-interações e Gestos**: Sistema de **Swipe-to-Action** fluido com animações de escala e rotação baseadas em física (spring). Inclui tutorial de "Peek" automático.
+- **📄 Relatórios Pro**: Geração de **PDFs Mensais** profissionais com distribuição de gastos e exportação de dados brutos para **CSV**.
+- **🏠 Glance Widget**: Widget de tela inicial customizado para acompanhamento instantâneo de saldo e transações.
+- **⚡ Otimização Energética**: Cálculos core com complexidade $O(N)$, garantindo impacto mínimo na bateria.
+- **💎 Estabilidade do Compose**: Modelos de domínio `@Immutable`, garantindo scroll fluido a 120Hz.
+- **📱 UI Adaptativa Real**: Suporte nativo para Celulares, Tablets e Dobráveis via Material 3 Adaptive Suite.
 
 ### ✨ Principais Funcionalidades
-- **🔄 Transações Recorrentes**: Automatize registros de contas mensais, assinaturas e rendas fixas.
+- **🔄 Automação Inteligente**: **WorkManager** gerencia transações recorrentes e alertas de orçamento em tempo real em segundo plano.
 - **📊 Dashboard Interativo**: Gráficos **Vico** dinâmicos com acompanhamento de orçamento e evolução de saldo.
-- **🔐 Segurança Biométrica**: Integração nativa com Android BiometricPrompt para acesso seguro e criptografado.
-- **🌍 Global por Padrão**: Suporte a mais de 30 idiomas e formatação dinâmica de moedas (BRL, USD, EUR, etc.).
-- **🏗 Arquitetura Robusta**: Adesão estrita à Clean Architecture (Data, Domain, Presentation) com Fluxo de Dados Unidirecional (UDF).
+- **🔐 Segurança Biométrica**: Integração nativa com Android BiometricPrompt para acesso seguro.
+- **🌍 Global por Padrão**: Suporte a mais de 30 idiomas e formatação dinâmica de moedas.
+- **🏗 Arquitetura Robusta**: Clean Architecture modularizada em `:app`, `:core`, `:domain` e `:data` para máxima escalabilidade.
 
 ### 🛠 Stack Tecnológica
 - **Linguagem**: Kotlin 2.3+ (Coroutines, Serialization)
@@ -81,11 +87,12 @@
 ## 🏗 Project Structure / Estrutura do Projeto
 
 ```text
-app/src/main/java/com/andersonps/cashly/
-├── data/               # Implementations: Room, Retrofit, DataStore
-├── domain/             # Pure Business Logic: UseCases & Immutable Models
-├── presentation/       # UI: Compose Screens, ViewModels, Theme M3
-└── di/                 # Hilt Modules
+Cashly/
+├── app/                # UI Layer: Compose Screens, ViewModels, Theme, Widgets
+├── data/               # implementation Layer: Room, DataStore, Network implementations
+├── domain/             # Domain Layer: UseCases, Repository Interfaces, Immutable Models
+├── core/               # Shared Layer: Common Utils, UI Components, Theme foundation
+└── gradle/             # Version Catalog & Build Config
 ```
 
 ## 🧪 Testing Strategy / Estratégia de Testes

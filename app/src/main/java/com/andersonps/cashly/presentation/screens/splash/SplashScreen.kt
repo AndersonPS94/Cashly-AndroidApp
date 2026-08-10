@@ -23,8 +23,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.andersonps.cashly.R
-import com.andersonps.cashly.presentation.theme.LocalIsDark
+import com.andersonps.cashly.core.theme.LocalIsDark
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -65,7 +66,7 @@ fun SplashScreen(
                 animationSpec = tween(durationMillis = 1500, easing = LinearOutSlowInEasing)
             )
             
-            delay(500)
+            delay(500.milliseconds)
         }
 
         // Wait for animations to finish
