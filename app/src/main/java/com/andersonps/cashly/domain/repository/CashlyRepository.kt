@@ -13,6 +13,7 @@ interface CashlyRepository {
     suspend fun updateTransaction(transaction: Transaction)
     suspend fun deleteTransaction(transaction: Transaction)
     suspend fun addCategory(category: Category)
+    suspend fun updateCategory(category: Category)
     suspend fun deleteCategory(category: Category)
     suspend fun clearAllData()
 }

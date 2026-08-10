@@ -10,6 +10,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -45,7 +47,7 @@ import com.andersonps.cashly.presentation.util.hapticClickable
 @Composable
 fun CategoriesScreen(
     onNavigateBack: () -> Unit,
-    onAddCategory: () -> Unit,
+    onAddCategory: (Int?) -> Unit,
     onSettingsClick: () -> Unit,
     viewModel: CategoriesViewModel = hiltViewModel()
 ) {
@@ -111,7 +113,7 @@ fun CategoriesScreen(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     SoundEffectHelper.playClick(context)
-                    onAddCategory()
+                    onAddCategory(null)
                 },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = if (isDark) Color.Black else Color.White,
@@ -153,6 +155,12 @@ fun CategoriesScreen(
                             onClick = {
                                 categoryToEdit = category
                                 showBudgetDialog = true
+                            },
+                            onEdit = {
+                                onAddCategory(category.id)
+                            },
+                            onDelete = {
+                                viewModel.deleteCategory(category)
                             }
                         )
                     }
@@ -212,7 +220,9 @@ fun HeroCard() {
 @Composable
 fun CategoryItem(
     category: Category,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit
 ) {
     Surface(
         modifier = Modifier
@@ -255,6 +265,14 @@ fun CategoryItem(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
+                category.subcategory?.let { sub ->
+                    Text(
+                        text = sub,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f),
+                        fontWeight = FontWeight.Medium
+                    )
+                }
                 category.monthlyBudget?.let { budget ->
                     Text(
                         text = stringResource(R.string.monthly_budgets) + ": " + CurrencyUtils.formatCurrency(budget, LocalCurrencyCode.current),
@@ -263,18 +281,41 @@ fun CategoryItem(
                         fontWeight = FontWeight.SemiBold
                     )
                 }
-                Text(
-                    text = getMockSubtitle(localizedName),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                if (category.subcategory == null) {
+                    Text(
+                        text = getMockSubtitle(localizedName),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
             
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-            )
+            if (!category.isDefault) {
+                Row {
+                    IconButton(onClick = onEdit) {
+                        Icon(
+                            Icons.Default.Edit,
+                            contentDescription = stringResource(R.string.edit),
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                    IconButton(onClick = onDelete) {
+                        Icon(
+                            Icons.Default.Delete,
+                            contentDescription = stringResource(R.string.delete),
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+            } else {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                )
+            }
         }
     }
 }

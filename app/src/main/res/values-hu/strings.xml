@@ -29,7 +29,13 @@
     <string name="total_balance">TELJES EGYENLEG</string>
     <string name="income">Bevétel</string>
     <string name="expenses">Kiadás</string>
+    <string name="edit">Szerkesztés</string>
     <string name="delete">Törlés</string>
+
+    <string name="subcategory_label">Alkategória (opcionális)</string>
+    <string name="subcategory_placeholder">pl. nasik, benzin, edzőterem</string>
+    <string name="update_category_btn">Kategória frissítése</string>
+    <string name="edit_category_title">Kategória szerkesztése</string>
 
     
     <string name="preferred_currency">Preferált pénznem</string>

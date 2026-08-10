@@ -29,7 +29,13 @@
     <string name="total_balance">TOTAL SALDO</string>
     <string name="income">Pemasukan</string>
     <string name="expenses">Pengeluaran</string>
+    <string name="edit">Edit</string>
     <string name="delete">Hapus</string>
+
+    <string name="subcategory_label">Subkategori (Opsional)</string>
+    <string name="subcategory_placeholder">misal: Makanan ringan, Bensin, Gym</string>
+    <string name="update_category_btn">Perbarui Kategori</string>
+    <string name="edit_category_title">Edit Kategori</string>
 
     
     <string name="preferred_currency">Mata Uang Pilihan</string>

@@ -29,7 +29,13 @@
     <string name="total_balance">إجمالي الرصيد</string>
     <string name="income">الدخل</string>
     <string name="expenses">المصاريف</string>
+    <string name="edit">تعديل</string>
     <string name="delete">حذف</string>
+
+    <string name="subcategory_label">الفئة الفرعية (اختياري)</string>
+    <string name="subcategory_placeholder">مثل: وجبات خفيفة، غاز، صالة رياضية</string>
+    <string name="update_category_btn">تحديث الفئة</string>
+    <string name="edit_category_title">تعديل الفئة</string>
 
     
     <string name="preferred_currency">العملة المفضلة</string>

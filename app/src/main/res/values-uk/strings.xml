@@ -19,7 +19,13 @@
     <string name="total_balance">ЗАГАЛЬНИЙ БАЛАНС</string>
     <string name="income">Дохід</string>
     <string name="expenses">Витрати</string>
+    <string name="edit">Редагувати</string>
     <string name="delete">Видалити</string>
+
+    <string name="subcategory_label">Підкатегорія (необязательно)</string>
+    <string name="subcategory_placeholder">напр. закуски, бензин, спортзал</string>
+    <string name="update_category_btn">Оновити категорію</string>
+    <string name="edit_category_title">Редагувати категорію</string>
     <string name="preferred_currency">Бажана валюта</string>
     <string name="currency_description">Виберіть валюту для всіх ваших транзакцій та обмінних курсів.</string>
     <string name="app_theme">Тема додатка</string>

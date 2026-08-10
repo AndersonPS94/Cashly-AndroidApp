@@ -29,7 +29,13 @@
     <string name="total_balance">JUMLAH BAKI</string>
     <string name="income">Pendapatan</string>
     <string name="expenses">Perbelanjaan</string>
+    <string name="edit">Edit</string>
     <string name="delete">Padam</string>
+
+    <string name="subcategory_label">Subkategori (Pilihan)</string>
+    <string name="subcategory_placeholder">cth. Snek, Gas, Gim</string>
+    <string name="update_category_btn">Kemas Kini Kategori</string>
+    <string name="edit_category_title">Edit Kategori</string>
 
     
     <string name="preferred_currency">Mata Wang Pilihan</string>

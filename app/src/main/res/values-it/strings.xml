@@ -29,7 +29,13 @@
     <string name="total_balance">SALDO TOTALE</string>
     <string name="income">Entrate</string>
     <string name="expenses">Uscite</string>
+    <string name="edit">Modifica</string>
     <string name="delete">Elimina</string>
+
+    <string name="subcategory_label">Sottocategoria (opzionale)</string>
+    <string name="subcategory_placeholder">es. Snack, Benzina, Palestra</string>
+    <string name="update_category_btn">Aggiorna categoria</string>
+    <string name="edit_category_title">Modifica categoria</string>
 
     
     <string name="preferred_currency">Valuta Preferita</string>

@@ -28,7 +28,13 @@
     <string name="total_balance">TOTAL BALANCE</string>
     <string name="income">Income</string>
     <string name="expenses">Expenses</string>
+    <string name="edit">Edit</string>
     <string name="delete">Delete</string>
+
+    <string name="subcategory_label">Subcategory (Optional)</string>
+    <string name="subcategory_placeholder">e.g. Snacks, Gas, Gym</string>
+    <string name="update_category_btn">Update Category</string>
+    <string name="edit_category_title">Edit Category</string>
 
     <!-- Settings Screen -->
     <string name="preferred_currency">Preferred Currency</string>

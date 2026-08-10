@@ -29,7 +29,13 @@
     <string name="total_balance">BALANȚĂ TOTALĂ</string>
     <string name="income">Venituri</string>
     <string name="expenses">Cheltuieli</string>
+    <string name="edit">Editează</string>
     <string name="delete">Șterge</string>
+
+    <string name="subcategory_label">Subcategorie (opțional)</string>
+    <string name="subcategory_placeholder">de ex. Gustări, Benzină, Sală</string>
+    <string name="update_category_btn">Actualizează categoria</string>
+    <string name="edit_category_title">Editează categoria</string>
 
     
     <string name="preferred_currency">Monedă Preferată</string>

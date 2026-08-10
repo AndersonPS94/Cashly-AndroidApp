@@ -29,7 +29,13 @@
     <string name="total_balance">SAMLET SALDO</string>
     <string name="income">Indtægter</string>
     <string name="expenses">Udgifter</string>
+    <string name="edit">Rediger</string>
     <string name="delete">Slet</string>
+
+    <string name="subcategory_label">Underkategori (valgfrit)</string>
+    <string name="subcategory_placeholder">f.eks. Snacks, Gas, Fitness</string>
+    <string name="update_category_btn">Opdater kategori</string>
+    <string name="edit_category_title">Rediger kategori</string>
 
     
     <string name="preferred_currency">Foretrukken valuta</string>

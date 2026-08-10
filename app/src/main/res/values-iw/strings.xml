@@ -29,7 +29,13 @@
     <string name="total_balance">יתרה כוללת</string>
     <string name="income">הכנסות</string>
     <string name="expenses">הוצאות</string>
+    <string name="edit">ערוך</string>
     <string name="delete">מחיקה</string>
+
+    <string name="subcategory_label">תת-קטגוריה (אופציונלי)</string>
+    <string name="subcategory_placeholder">למשל חטיפים, גז, חדר כושר</string>
+    <string name="update_category_btn">עדכן קטגוריה</string>
+    <string name="edit_category_title">ערוך קטגוריה</string>
 
     
     <string name="preferred_currency">מטבע מועדף</string>

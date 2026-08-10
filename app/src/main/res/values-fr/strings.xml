@@ -29,7 +29,13 @@
     <string name="total_balance">SOLDE TOTAL</string>
     <string name="income">Revenus</string>
     <string name="expenses">Dépenses</string>
+    <string name="edit">Modifier</string>
     <string name="delete">Supprimer</string>
+
+    <string name="subcategory_label">Sous-catégorie (facultatif)</string>
+    <string name="subcategory_placeholder">ex. Snacks, Essence, Salle de sport</string>
+    <string name="update_category_btn">Mettre à jour la catégorie</string>
+    <string name="edit_category_title">Modifier la catégorie</string>
 
     
     <string name="preferred_currency">Devise Préférée</string>

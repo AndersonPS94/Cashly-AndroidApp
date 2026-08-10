@@ -29,7 +29,13 @@
     <string name="total_balance">KOKONAISSALDO</string>
     <string name="income">Tulot</string>
     <string name="expenses">Menot</string>
+    <string name="edit">Muokkaa</string>
     <string name="delete">Poista</string>
+
+    <string name="subcategory_label">Alakategoria (valinnainen)</string>
+    <string name="subcategory_placeholder">esim. Välipalat, Kaasu, Kuntosali</string>
+    <string name="update_category_btn">Päivitä kategoria</string>
+    <string name="edit_category_title">Muokkaa kategoriaa</string>
 
     
     <string name="preferred_currency">Ensisijainen valuutta</string>

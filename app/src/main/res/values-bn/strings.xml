@@ -29,7 +29,13 @@
     <string name="total_balance">মোট ব্যালেন্স</string>
     <string name="income">আয়</string>
     <string name="expenses">ব্যয়</string>
+    <string name="edit">সম্পাদনা করুন</string>
     <string name="delete">মুছুন</string>
+
+    <string name="subcategory_label">উপবিভাগ (ঐচ্ছিক)</string>
+    <string name="subcategory_placeholder">যেমন: স্ন্যাকস, গ্যাস, জিম</string>
+    <string name="update_category_btn">বিভাগ আপডেট করুন</string>
+    <string name="edit_category_title">বিভাগ সম্পাদনা করুন</string>
 
     
     <string name="preferred_currency">পছন্দের মুদ্রা</string>

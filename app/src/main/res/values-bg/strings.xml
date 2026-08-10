@@ -29,7 +29,13 @@
     <string name="total_balance">ОБЩ БАЛАНС</string>
     <string name="income">Приходи</string>
     <string name="expenses">Разходи</string>
+    <string name="edit">Редактиране</string>
     <string name="delete">Изтрий</string>
+
+    <string name="subcategory_label">Подкатегория (по избор)</string>
+    <string name="subcategory_placeholder">напр. закуски, газ, фитнес</string>
+    <string name="update_category_btn">Актуализиране на категорията</string>
+    <string name="edit_category_title">Редактиране на категорията</string>
 
     
     <string name="preferred_currency">Предпочитана валута</string>

@@ -29,7 +29,13 @@
     <string name="total_balance">कुल शेष</string>
     <string name="income">आय</string>
     <string name="expenses">व्यय</string>
+    <string name="edit">संपादित करें</string>
     <string name="delete">हटाएं</string>
+
+    <string name="subcategory_label">उपश्रेणी (वैकल्पिक)</string>
+    <string name="subcategory_placeholder">जैसे स्नैक्स, गैस, जिम</string>
+    <string name="update_category_btn">श्रेणी अपडेट करें</string>
+    <string name="edit_category_title">श्रेणी संपादित करें</string>
 
     
     <string name="preferred_currency">पसंदीदा मुद्रा</string>

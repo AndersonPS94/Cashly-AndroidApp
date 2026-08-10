@@ -10,7 +10,9 @@ fun CategoryEntity.toDomain(): Category {
         icon = icon,
         color = color,
         type = type,
-        monthlyBudget = monthlyBudget
+        monthlyBudget = monthlyBudget,
+        isDefault = isDefault,
+        subcategory = subcategory
     )
 }
 
@@ -21,6 +23,8 @@ fun Category.toEntity(): CategoryEntity {
         icon = icon,
         color = color,
         type = type,
-        monthlyBudget = monthlyBudget
+        monthlyBudget = monthlyBudget,
+        isDefault = isDefault,
+        subcategory = subcategory
     )
 }

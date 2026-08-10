@@ -19,5 +19,7 @@ sealed class Screen(val route: String, @StringRes val resourceId: Int, val icon:
     object AddTransaction : Screen("add_transaction?type={type}&id={id}", R.string.add_transaction, null) {
         fun createRoute(type: String = "EXPENSE", id: Int = -1) = "add_transaction?type=$type&id=$id"
     }
-    object AddCategory : Screen("add_category", R.string.add_category, null)
+    object AddCategory : Screen("add_category?id={id}", R.string.add_category, null) {
+        fun createRoute(id: Int = -1) = "add_category?id=$id"
+    }
 }

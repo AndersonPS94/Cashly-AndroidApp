@@ -9,7 +9,7 @@
   [![Target SDK](https://img.shields.io/badge/Target%20SDK-37-green.svg)](https://developer.android.com/about/dashboards)
   [![Material 3](https://img.shields.io/badge/Material-3-purple.svg)](https://m3.material.io)
   [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-  [![Version](https://img.shields.io/badge/Version-1.3-blue.svg)](https://github.com/AndersonPS94/Cashly-AndroidApp/releases)
+  [![Version](https://img.shields.io/badge/Version-1.4-blue.svg)](https://github.com/AndersonPS94/Cashly-AndroidApp/releases)
 
   [English](#english) • [Português](#português)
 </div>
@@ -23,6 +23,7 @@
 **Cashly** is a high-performance personal finance manager built with a "Future-First" mindset. Leveraging the latest Android 16/17 standards, it combines **Clean Architecture** with **Jetpack Compose** to deliver an enterprise-grade experience. It is optimized for energy efficiency ($O(N)$ processing) and is fully prepared for AI-driven interactions via **AppFunctions**.
 
 ### 🚀 2026 Modern Features
+- **📂 Custom Categories & Subcategories**: Create, edit, and delete your own categories. Each category now supports an optional subcategory for granular control.
 - **🤖 AI-Agent Ready**: Fully compatible with Android 16 **AppFunctions**. Agents like Gemini can query summaries and log transactions via KDoc-mapped business logic.
 - **⚡ Energy Optimized**: Core calculations refactored to $O(N)$ complexity, ensuring minimal battery impact even with years of transaction history.
 - **💎 Compose Stability**: All domain models are `@Immutable` annotated for the Kotlin 2.3 compiler, ensuring 120Hz scrolling on ProMotion/LTPO displays.
@@ -53,6 +54,7 @@
 **Cashly** é um gerenciador de finanças pessoais de alta performance desenvolvido com foco no futuro. Utilizando os padrões mais recentes do Android 16/17, ele combina **Clean Architecture** com **Jetpack Compose** para entregar uma experiência de nível empresarial. É otimizado para eficiência energética (processamento $O(N)$) e está totalmente preparado para interações via IA através de **AppFunctions**.
 
 ### 🚀 Recursos Modernos (2026)
+- **📂 Categorias e Subcategorias Personalizadas**: Crie, edite e exclua suas próprias categorias. Cada categoria agora suporta uma subcategoria opcional para controle granular.
 - **🤖 Pronto para IA**: Totalmente compatível com **AppFunctions** do Android 16. Agentes como o Gemini podem consultar resumos e registrar transações via lógica de negócio mapeada.
 - **⚡ Otimização Energética**: Cálculos core refatorados para complexidade $O(N)$, garantindo impacto mínimo na bateria mesmo com anos de histórico.
 - **💎 Estabilidade do Compose**: Modelos de domínio anotados com `@Immutable` para o compilador Kotlin 2.3, garantindo scroll fluido a 120Hz.

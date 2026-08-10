@@ -29,7 +29,13 @@
     <string name="total_balance">总余额</string>
     <string name="income">收入</string>
     <string name="expenses">支出</string>
+    <string name="edit">编辑</string>
     <string name="delete">删除</string>
+
+    <string name="subcategory_label">子类别 (可选)</string>
+    <string name="subcategory_placeholder">例如：零食、加油、健身房</string>
+    <string name="update_category_btn">更新类别</string>
+    <string name="edit_category_title">编辑类别</string>
 
     
     <string name="preferred_currency">首选货币</string>

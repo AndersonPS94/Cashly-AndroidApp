@@ -126,7 +126,9 @@ fun CashlyNavGraph(
         composable(Screen.Categories.route) {
             CategoriesScreen(
                 onNavigateBack = { navController.popBackStack() },
-                onAddCategory = { navController.navigate(Screen.AddCategory.route) },
+                onAddCategory = { id -> 
+                    navController.navigate(Screen.AddCategory.createRoute(id = id ?: -1))
+                },
                 onSettingsClick = { navController.navigate(Screen.Settings.route) }
             )
         }
@@ -135,8 +137,18 @@ fun CashlyNavGraph(
                 onNavigateBack = { navController.popBackStack() }
             )
         }
-        composable(Screen.AddCategory.route) {
+        composable(
+            route = Screen.AddCategory.route,
+            arguments = listOf(
+                navArgument("id") {
+                    type = NavType.IntType
+                    defaultValue = -1
+                }
+            )
+        ) { backStackEntry ->
+            val id = backStackEntry.arguments?.getInt("id") ?: -1
             AddCategoryScreen(
+                categoryId = id,
                 onNavigateBack = { navController.popBackStack() }
             )
         }

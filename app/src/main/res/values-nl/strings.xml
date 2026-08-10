@@ -29,7 +29,13 @@
     <string name="total_balance">TOTAAL SALDO</string>
     <string name="income">Inkomsten</string>
     <string name="expenses">Uitgaven</string>
+    <string name="edit">Bewerken</string>
     <string name="delete">Verwijderen</string>
+
+    <string name="subcategory_label">Subcategorie (optioneel)</string>
+    <string name="subcategory_placeholder">bijv. Snacks, Benzine, Sportschool</string>
+    <string name="update_category_btn">Categorie bijwerken</string>
+    <string name="edit_category_title">Categorie bewerken</string>
 
     
     <string name="preferred_currency">Voorkeursvaluta</string>

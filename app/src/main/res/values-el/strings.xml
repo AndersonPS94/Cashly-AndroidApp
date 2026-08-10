@@ -19,7 +19,13 @@
     <string name="total_balance">ΣΥΝΟΛΙΚΟ ΥΠΟΛΟΙΠΟ</string>
     <string name="income">Έσοδα</string>
     <string name="expenses">Έξοδα</string>
+    <string name="edit">Επεξεργασία</string>
     <string name="delete">Διαγραφή</string>
+
+    <string name="subcategory_label">Υποκατηγορία (προαιρετικό)</string>
+    <string name="subcategory_placeholder">π.χ. Σνακ, Φυσικό αέριο, Γυμναστήριο</string>
+    <string name="update_category_btn">Ενημέρωση κατηγορίας</string>
+    <string name="edit_category_title">Επεξεργασία κατηγορίας</string>
     <string name="preferred_currency">Προτιμώμενο Νόμισμα</string>
     <string name="currency_description">Επιλέξτε το νόμισμα για όλες τις συναλλαγές και τις ισοτιμίες σας.</string>
     <string name="app_theme">Θέμα Εφαρμογής</string>

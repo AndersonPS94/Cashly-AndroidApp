@@ -24,7 +24,13 @@
     <string name="total_balance">BALANCE TOTAL</string>
     <string name="income">Ingresos</string>
     <string name="expenses">Gastos</string>
+    <string name="edit">Editar</string>
     <string name="delete">Eliminar</string>
+
+    <string name="subcategory_label">Subcategoría (opcional)</string>
+    <string name="subcategory_placeholder">p. ej. Aperitivos, Gasolina, Gimnasio</string>
+    <string name="update_category_btn">Actualizar categoría</string>
+    <string name="edit_category_title">Editar categoría</string>
 
     <string name="preferred_currency">Moneda Preferida</string>
     <string name="currency_description">Elige la moneda para todas tus transacciones y tipos de cambio.</string>

@@ -13,6 +13,9 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import com.andersonps.cashly.domain.usecase.UpdateCategoryUseCase
+import com.andersonps.cashly.domain.usecase.DeleteCategoryUseCase
+
 data class CategoriesUiState(
     val categories: List<Category> = emptyList(),
     val selectedType: TransactionType = TransactionType.EXPENSE,
@@ -23,7 +26,9 @@ data class CategoriesUiState(
 @HiltViewModel
 class CategoriesViewModel @Inject constructor(
     private val getCategoriesUseCase: GetCategoriesUseCase,
-    private val addCategoryUseCase: AddCategoryUseCase
+    private val addCategoryUseCase: AddCategoryUseCase,
+    private val updateCategoryUseCase: UpdateCategoryUseCase,
+    private val deleteCategoryUseCase: DeleteCategoryUseCase
 ) : ViewModel() {
 
     private val _selectedType = MutableStateFlow(TransactionType.EXPENSE)
@@ -50,7 +55,7 @@ class CategoriesViewModel @Inject constructor(
         _selectedType.value = type
     }
 
-    fun addCategory(name: String, icon: String, color: Long, type: TransactionType, budget: Double? = null) {
+    fun addCategory(name: String, icon: String, color: Long, type: TransactionType, budget: Double? = null, subcategory: String? = null) {
         viewModelScope.launch {
             try {
                 addCategoryUseCase(
@@ -59,9 +64,30 @@ class CategoriesViewModel @Inject constructor(
                         icon = icon,
                         color = color,
                         type = type,
-                        monthlyBudget = budget
+                        monthlyBudget = budget,
+                        subcategory = subcategory
                     )
                 )
+            } catch (e: Exception) {
+                // Error handling
+            }
+        }
+    }
+
+    fun updateCategory(category: Category) {
+        viewModelScope.launch {
+            try {
+                updateCategoryUseCase(category)
+            } catch (e: Exception) {
+                // Error handling
+            }
+        }
+    }
+
+    fun deleteCategory(category: Category) {
+        viewModelScope.launch {
+            try {
+                deleteCategoryUseCase(category)
             } catch (e: Exception) {
                 // Error handling
             }
@@ -71,7 +97,7 @@ class CategoriesViewModel @Inject constructor(
     fun updateBudget(category: Category, newBudget: Double?) {
         viewModelScope.launch {
             try {
-                addCategoryUseCase(category.copy(monthlyBudget = newBudget))
+                updateCategoryUseCase(category.copy(monthlyBudget = newBudget))
             } catch (e: Exception) {
                 // Error handling
             }

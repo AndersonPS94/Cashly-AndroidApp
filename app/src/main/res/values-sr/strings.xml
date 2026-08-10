@@ -19,7 +19,13 @@
     <string name="total_balance">УКУПНИ САЛДО</string>
     <string name="income">Приходи</string>
     <string name="expenses">Трошкови</string>
+    <string name="edit">Уреди</string>
     <string name="delete">Обриши</string>
+
+    <string name="subcategory_label">Подкатегорија (опционо)</string>
+    <string name="subcategory_placeholder">нпр. грицкалице, бензин, теретана</string>
+    <string name="update_category_btn">Ажурирај категорију</string>
+    <string name="edit_category_title">Уреди категорију</string>
     <string name="preferred_currency">Жељена валута</string>
     <string name="currency_description">Одаберите валуту за све ваше трансакције и курсеве.</string>
     <string name="app_theme">Тема апликације</string>

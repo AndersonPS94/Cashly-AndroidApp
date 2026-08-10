@@ -19,7 +19,13 @@
     <string name="total_balance">TOPLAM BAKİYE</string>
     <string name="income">Gelir</string>
     <string name="expenses">Gider</string>
+    <string name="edit">Düzenle</string>
     <string name="delete">Sil</string>
+
+    <string name="subcategory_label">Alt Kategori (Opsiyonel)</string>
+    <string name="subcategory_placeholder">örn. Atıştırmalıklar, Benzin, Spor Salonu</string>
+    <string name="update_category_btn">Kategoriyi Güncelle</string>
+    <string name="edit_category_title">Kategoriyi Düzenle</string>
     <string name="preferred_currency">Tercih Edilen Para Birimi</string>
     <string name="currency_description">Tüm işlemleriniz ve döviz kurları için para birimini seçin.</string>
     <string name="app_theme">Uygulama Teması</string>

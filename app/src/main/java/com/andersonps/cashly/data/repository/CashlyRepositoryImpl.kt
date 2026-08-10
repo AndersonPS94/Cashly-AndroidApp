@@ -68,6 +68,12 @@ class CashlyRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun updateCategory(category: Category) {
+        withContext(ioDispatcher) {
+            categoryDao.updateCategory(category.toEntity())
+        }
+    }
+
     override suspend fun deleteCategory(category: Category) {
         withContext(ioDispatcher) {
             categoryDao.deleteCategory(category.toEntity())

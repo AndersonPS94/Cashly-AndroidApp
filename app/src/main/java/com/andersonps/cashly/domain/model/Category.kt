@@ -6,5 +6,7 @@ data class Category(
     val icon: String,
     val color: Long,
     val type: TransactionType = TransactionType.EXPENSE,
-    val monthlyBudget: Double? = null
+    val monthlyBudget: Double? = null,
+    val isDefault: Boolean = false,
+    val subcategory: String? = null
 )

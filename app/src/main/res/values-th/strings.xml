@@ -19,7 +19,13 @@
     <string name="total_balance">ยอดคงเหลือทั้งหมด</string>
     <string name="income">รายรับ</string>
     <string name="expenses">รายจ่าย</string>
+    <string name="edit">แก้ไข</string>
     <string name="delete">ลบ</string>
+
+    <string name="subcategory_label">หมวดย่อย (ไม่บังคับ)</string>
+    <string name="subcategory_placeholder">เช่น ของว่าง, ค่าน้ำมัน, ยิม</string>
+    <string name="update_category_btn">อัปเดตหมวดหมู่</string>
+    <string name="edit_category_title">แก้ไขหมวดหมู่</string>
     <string name="preferred_currency">สกุลเงินที่ต้องการ</string>
     <string name="currency_description">เลือกสกุลเงินสำหรับรายการและอัตราแลกเปลี่ยนทั้งหมดของคุณ</string>
     <string name="app_theme">ธีมแอป</string>

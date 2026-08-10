@@ -1,5 +1,6 @@
 package com.andersonps.cashly.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -13,5 +14,9 @@ data class CategoryEntity(
     val icon: String,
     val color: Long,
     val type: TransactionType,
-    val monthlyBudget: Double? = null
+    val monthlyBudget: Double? = null,
+    @ColumnInfo(defaultValue = "0")
+    val isDefault: Boolean = false,
+    @ColumnInfo(defaultValue = "NULL")
+    val subcategory: String? = null
 )

@@ -19,7 +19,13 @@
     <string name="total_balance">TOTALT SALDO</string>
     <string name="income">Inkomster</string>
     <string name="expenses">Utgifter</string>
+    <string name="edit">Redigera</string>
     <string name="delete">Radera</string>
+
+    <string name="subcategory_label">Underkategori (valfritt)</string>
+    <string name="subcategory_placeholder">t.ex. snacks, bensin, gym</string>
+    <string name="update_category_btn">Uppdatera kategori</string>
+    <string name="edit_category_title">Redigera kategori</string>
     <string name="preferred_currency">Föredragen valuta</string>
     <string name="currency_description">Välj valuta för alla dina transaktioner och växelkurser.</string>
     <string name="app_theme">App-tema</string>

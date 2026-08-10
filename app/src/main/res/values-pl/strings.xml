@@ -29,7 +29,13 @@
     <string name="total_balance">CAŁKOWITE SALDO</string>
     <string name="income">Przychody</string>
     <string name="expenses">Wydatki</string>
+    <string name="edit">Edytuj</string>
     <string name="delete">Usuń</string>
+
+    <string name="subcategory_label">Podkategoria (opcjonalnie)</string>
+    <string name="subcategory_placeholder">np. przekąski, benzyna, siłownia</string>
+    <string name="update_category_btn">Aktualizuj kategorię</string>
+    <string name="edit_category_title">Edytuj kategorię</string>
 
     
     <string name="preferred_currency">Preferowana waluta</string>

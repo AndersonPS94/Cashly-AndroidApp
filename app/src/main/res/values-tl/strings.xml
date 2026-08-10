@@ -19,7 +19,13 @@
     <string name="total_balance">KABUUANG BALANSE</string>
     <string name="income">Kita</string>
     <string name="expenses">Mga Gastos</string>
+    <string name="edit">I-edit</string>
     <string name="delete">Burahin</string>
+
+    <string name="subcategory_label">Subcategory (Opsyonal)</string>
+    <string name="subcategory_placeholder">hal. Snacks, Gas, Gym</string>
+    <string name="update_category_btn">I-update ang Kategorya</string>
+    <string name="edit_category_title">I-edit ang Kategorya</string>
     <string name="preferred_currency">Gustong Currency</string>
     <string name="currency_description">Piliin ang currency para sa lahat ng iyong transaksyon at exchange rates.</string>
     <string name="app_theme">Theme ng App</string>

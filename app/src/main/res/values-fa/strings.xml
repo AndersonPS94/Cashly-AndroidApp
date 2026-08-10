@@ -29,7 +29,13 @@
     <string name="total_balance">موجودی کل</string>
     <string name="income">درآمد</string>
     <string name="expenses">هزینه‌ها</string>
+    <string name="edit">ویرایش</string>
     <string name="delete">حذف</string>
+
+    <string name="subcategory_label">زیرمجموعه (اختیاری)</string>
+    <string name="subcategory_placeholder">به عنوان مثال تنقلات، بنزین، باشگاه</string>
+    <string name="update_category_btn">بروزرسانی دسته بندی</string>
+    <string name="edit_category_title">ویرایش دسته بندی</string>
 
     
     <string name="preferred_currency">ارز مورد نظر</string>

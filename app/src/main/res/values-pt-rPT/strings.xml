@@ -26,7 +26,13 @@
     <string name="total_balance">SALDO TOTAL</string>
     <string name="income">Rendimento</string>
     <string name="expenses">Gastos</string>
+    <string name="edit">Editar</string>
     <string name="delete">Apagar</string>
+
+    <string name="subcategory_label">Subcategoria (opcional)</string>
+    <string name="subcategory_placeholder">ex. Lanches, Gasolina, Ginásio</string>
+    <string name="update_category_btn">Atualizar categoria</string>
+    <string name="edit_category_title">Editar categoria</string>
 
     
     <string name="preferred_currency">Moeda Preferida</string>

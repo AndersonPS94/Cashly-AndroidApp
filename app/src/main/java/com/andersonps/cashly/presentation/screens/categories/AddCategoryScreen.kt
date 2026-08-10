@@ -40,17 +40,37 @@ import com.andersonps.cashly.presentation.util.hapticClickable
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddCategoryScreen(
+    categoryId: Int = -1,
     onNavigateBack: () -> Unit,
     viewModel: CategoriesViewModel = hiltViewModel()
 ) {
     val haptic = LocalHapticFeedback.current
     val isDark = LocalIsDark.current
+    val uiState by viewModel.uiState.collectAsState()
+    
     var name by remember { mutableStateOf("") }
+    var subcategory by remember { mutableStateOf("") }
     var budget by remember { mutableStateOf("") }
     var selectedIcon by remember { mutableStateOf("category") }
     var selectedType by remember { mutableStateOf(TransactionType.EXPENSE) }
-    var selectedColor by remember { mutableStateOf(if (selectedType == TransactionType.EXPENSE) 0xFFE74C3C else 0xFF2ECC71) }
+    var selectedColor by remember { mutableStateOf(0xFFE74C3C) }
+    
     val scrollState = rememberScrollState()
+
+    // Initialize state if editing
+    LaunchedEffect(uiState.categories, categoryId) {
+        if (categoryId != -1) {
+            val category = uiState.categories.find { it.id == categoryId }
+            category?.let {
+                name = it.name
+                subcategory = it.subcategory ?: ""
+                budget = it.monthlyBudget?.toString() ?: ""
+                selectedIcon = it.icon
+                selectedType = it.type
+                selectedColor = it.color
+            }
+        }
+    }
 
     val icons = listOf(
         "localcafe", "restaurant", "shopping", "transport", "bus",
@@ -88,7 +108,7 @@ fun AddCategoryScreen(
             TopAppBar(
                 title = { 
                     Text(
-                        stringResource(R.string.new_category_title), 
+                        if (categoryId == -1) stringResource(R.string.new_category_title) else stringResource(R.string.edit_category_title), 
                         style = MaterialTheme.typography.titleLarge, 
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -114,13 +134,30 @@ fun AddCategoryScreen(
                 Button(
                     onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        viewModel.addCategory(
-                            name, 
-                            selectedIcon, 
-                            selectedColor, 
-                            selectedType,
-                            budget.toDoubleOrNull()
-                        )
+                        if (categoryId == -1) {
+                            viewModel.addCategory(
+                                name, 
+                                selectedIcon, 
+                                selectedColor, 
+                                selectedType,
+                                budget.toDoubleOrNull(),
+                                subcategory.ifBlank { null }
+                            )
+                        } else {
+                            val category = uiState.categories.find { it.id == categoryId }
+                            category?.let {
+                                viewModel.updateCategory(
+                                    it.copy(
+                                        name = name,
+                                        subcategory = subcategory.ifBlank { null },
+                                        icon = selectedIcon,
+                                        color = selectedColor,
+                                        type = selectedType,
+                                        monthlyBudget = budget.toDoubleOrNull()
+                                    )
+                                )
+                            }
+                        }
                         onNavigateBack()
                     },
                     modifier = Modifier
@@ -133,7 +170,11 @@ fun AddCategoryScreen(
                     ),
                     enabled = name.isNotBlank()
                 ) {
-                    Text(stringResource(R.string.create_category_btn), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(
+                        if (categoryId == -1) stringResource(R.string.create_category_btn) else stringResource(R.string.update_category_btn), 
+                        style = MaterialTheme.typography.titleMedium, 
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             }
         }
@@ -153,7 +194,10 @@ fun AddCategoryScreen(
                 selectedType = selectedType,
                 onTypeSelected = { 
                     selectedType = it 
-                    selectedColor = if (it == TransactionType.EXPENSE) 0xFFE74C3C else 0xFF2ECC71
+                    // Only change color if it's a new category or we are explicitly changing types
+                    if (categoryId == -1) {
+                        selectedColor = if (it == TransactionType.EXPENSE) 0xFFE74C3C else 0xFF2ECC71
+                    }
                 }
             )
 
@@ -227,6 +271,24 @@ fun AddCategoryScreen(
                 value = name,
                 onValueChange = { name = it },
                 placeholder = { Text(stringResource(R.string.category_name_placeholder), color = Color.LightGray) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = if (isDark) Color(0xFF1E1E1E) else Color.White,
+                    unfocusedContainerColor = if (isDark) Color(0xFF1E1E1E) else Color.White,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent
+                )
+            )
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            // Subcategory Section
+            LabelText(stringResource(R.string.subcategory_label))
+            TextField(
+                value = subcategory,
+                onValueChange = { subcategory = it },
+                placeholder = { Text(stringResource(R.string.subcategory_placeholder), color = Color.LightGray) },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
                 colors = TextFieldDefaults.colors(

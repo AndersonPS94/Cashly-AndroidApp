@@ -29,7 +29,13 @@
     <string name="total_balance">CELKOVÝ ZŮSTATEK</string>
     <string name="income">Příjmy</string>
     <string name="expenses">Výdaje</string>
+    <string name="edit">Upravit</string>
     <string name="delete">Smazat</string>
+
+    <string name="subcategory_label">Podkategorie (volitelné)</string>
+    <string name="subcategory_placeholder">např. Svačiny, Plyn, Tělocvična</string>
+    <string name="update_category_btn">Aktualizovat kategorii</string>
+    <string name="edit_category_title">Upravit kategorii</string>
 
     
     <string name="preferred_currency">Preferovaná měna</string>

@@ -29,7 +29,13 @@
     <string name="total_balance">UKUPNI SALDO</string>
     <string name="income">Prihodi</string>
     <string name="expenses">Troškovi</string>
+    <string name="edit">Uredi</string>
     <string name="delete">Obriši</string>
+
+    <string name="subcategory_label">Podkategorija (opcionalno)</string>
+    <string name="subcategory_placeholder">npr. grickalice, benzin, teretana</string>
+    <string name="update_category_btn">Ažuriraj kategoriju</string>
+    <string name="edit_category_title">Uredi kategoriju</string>
 
     
     <string name="preferred_currency">Željena valuta</string>

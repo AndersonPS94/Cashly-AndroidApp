@@ -29,7 +29,13 @@
     <string name="total_balance">総残高</string>
     <string name="income">収入</string>
     <string name="expenses">支出</string>
+    <string name="edit">編集</string>
     <string name="delete">削除</string>
+
+    <string name="subcategory_label">サブカテゴリー (オプション)</string>
+    <string name="subcategory_placeholder">例: スナック、ガソリン、ジム</string>
+    <string name="update_category_btn">カテゴリーを更新</string>
+    <string name="edit_category_title">カテゴリーを編集</string>
 
     
     <string name="preferred_currency">希望の通貨</string>

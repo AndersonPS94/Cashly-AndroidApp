@@ -29,7 +29,13 @@
     <string name="total_balance">GESAMTSALDO</string>
     <string name="income">Einnahmen</string>
     <string name="expenses">Ausgaben</string>
+    <string name="edit">Bearbeiten</string>
     <string name="delete">Löschen</string>
+
+    <string name="subcategory_label">Unterkategorie (Optional)</string>
+    <string name="subcategory_placeholder">z.B. Snacks, Benzin, Fitness</string>
+    <string name="update_category_btn">Kategorie aktualisieren</string>
+    <string name="edit_category_title">Kategorie bearbeiten</string>
 
     
     <string name="preferred_currency">Bevorzugte Währung</string>

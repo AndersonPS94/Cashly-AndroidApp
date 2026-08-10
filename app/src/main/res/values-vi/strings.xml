@@ -19,7 +19,13 @@
     <string name="total_balance">TỔNG SỐ DƯ</string>
     <string name="income">Thu nhập</string>
     <string name="expenses">Chi phí</string>
+    <string name="edit">Chỉnh sửa</string>
     <string name="delete">Xóa</string>
+
+    <string name="subcategory_label">Danh mục phụ (Tùy chọn)</string>
+    <string name="subcategory_placeholder">ví dụ: Đồ ăn nhẹ, Xăng, Gym</string>
+    <string name="update_category_btn">Cập nhật danh mục</string>
+    <string name="edit_category_title">Chỉnh sửa danh mục</string>
     <string name="preferred_currency">Đơn vị tiền tệ ưu tiên</string>
     <string name="currency_description">Chọn đơn vị tiền tệ cho tất cả giao dịch và tỷ giá hối đoái của bạn.</string>
     <string name="app_theme">Chủ đề ứng dụng</string>
