@@ -4,7 +4,7 @@ data class Currency(
     val code: String,
     val name: String,
     val symbol: String,
-    val flag: String // Emoji flag or resource ID
+    val flag: String
 )
 
 val supportedCurrencies = listOf(

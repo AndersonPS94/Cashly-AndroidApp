@@ -1,19 +1,15 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.hilt)
-    alias(libs.plugins.ksp)
+    id("cashly.android.application")
+    id("cashly.android.compose")
+    id("cashly.android.hilt")
     alias(libs.plugins.kotlin.serialization)
 }
 
 android {
     namespace = "com.andersonps.cashly"
-    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.andersonps.cashly"
-        minSdk = 26
-        targetSdk = 37
         versionCode = 5
         versionName = "1.4"
 
@@ -43,12 +39,8 @@ android {
             }
         }
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
+    
     buildFeatures {
-        compose = true
         buildConfig = true
     }
 }
@@ -62,7 +54,6 @@ dependencies {
     implementation(project(":data"))
     implementation(project(":core"))
 
-    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material3.window.size)
@@ -84,9 +75,7 @@ dependencies {
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.androidx.glance.material3)
 
-    // Hilt
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
+    // Hilt Extension
     implementation(libs.hilt.navigation.compose)
     implementation(libs.androidx.hilt.work)
     ksp(libs.androidx.hilt.compiler)
@@ -120,7 +109,6 @@ dependencies {
     testImplementation(libs.androidx.test.ext.junit.ktx)
     testImplementation(libs.roborazzi)
     
-    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
