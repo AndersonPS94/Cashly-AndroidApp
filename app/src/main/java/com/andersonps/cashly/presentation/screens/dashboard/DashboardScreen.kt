@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -215,7 +216,7 @@ fun DashboardContent(
                         if (data.recentTransactions.isEmpty()) {
                             item { EmptyState(message = stringResource(R.string.no_transactions_yet)) }
                         } else {
-                            items(data.recentTransactions, key = { it.id }) { transaction ->
+                            itemsIndexed(data.recentTransactions, key = { _, transaction -> transaction.id }) { index, transaction ->
                                 val category = data.categorySpending.keys.find { it.id == transaction.categoryId }
                                 val generalCategoryName = stringResource(R.string.general_category)
                                 TransactionItem(
@@ -233,7 +234,8 @@ fun DashboardContent(
                                     onDelete = { onDeleteTransaction(transaction) },
                                     onEdit = { onEditTransaction(transaction.id) },
                                     isVisible = uiState.isBalanceVisible,
-                                    onClick = { onEditTransaction(transaction.id) }
+                                    onClick = { onEditTransaction(transaction.id) },
+                                    showHint = index == 0
                                 )
                             }
                         }
